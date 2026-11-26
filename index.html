@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Benar Advisory: independent AI governance research, advice and private tools</title>
+<meta name="description" content="Independent AI governance research and advice, from London: trackers of AI incidents, responses and policies in ASEAN and the EU, and free, on-device tools.">
+<meta name="theme-color" content="#1b5e4f">
+<link rel="canonical" href="https://aibenar.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Benar Advisory">
+<meta property="og:title" content="AI Benar Advisory: independent AI governance research, advice and private tools">
+<meta property="og:description" content="Independent AI governance research and advice, from London: trackers of AI incidents, responses and policies in ASEAN and the EU, and free, on-device tools.">
+<meta property="og:url" content="https://aibenar.dev/">
+<meta property="og:image" content="https://aibenar.dev/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Benar Advisory. Benar: Malay for true, correct, right.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<meta name="color-scheme" content="light dark">
+<style>
+:root{
+  --paper:#f7f8f6;
+  --surface:#ffffff;
+  --band:#eef1ee;
+  --ink:#15231f;
+  --muted:#52615b;
+  --rule:#dbe2dd;
+  --ledger:#1b5e4f;
+  --ledger-ink:#ffffff;
+  --gold:#8a6a1f;
+  --gold-bright:#c9a227;
+  --gold-soft:#f3ead0;
+  --link:#1b5e4f;
+  --serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#0f1714;
+    --surface:#15201c;
+    --band:#121c18;
+    --ink:#ecf2ef;
+    --muted:#a3b3ac;
+    --rule:#26342e;
+    --ledger:#63c3a9;
+    --ledger-ink:#0b1511;
+    --gold:#e2c15a;
+    --gold-bright:#e2c15a;
+    --gold-soft:#2c2816;
+    --link:#63c3a9;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold-bright);outline-offset:3px;border-radius:4px}
+
+.wrap{max-width:48rem;margin:0 auto;padding:0 1.5rem}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:1rem;top:1rem;background:var(--ink);color:var(--paper);padding:.55rem .85rem;border-radius:8px;z-index:50;text-decoration:none}
+
+/* Sticky top bar */
+.site-head{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.head-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.85rem}
+.brand{display:inline-flex;align-items:center;gap:.65rem;font:700 1.125rem/1 var(--serif);color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand:hover{text-decoration:none}
+.brand svg{width:2rem;height:2rem;flex:none;border-radius:8px}
+.brand em{font-style:normal;color:var(--muted);font-weight:600}
+.top-nav{display:flex;align-items:center;gap:1.15rem;font-size:.9375rem}
+.top-nav a{color:var(--muted);text-decoration:none;font-weight:600}
+.top-nav a:hover{color:var(--ink);text-decoration:underline}
+
+/* headings stop below the sticky header */
+main section{scroll-margin-top:4.5rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ext{font-size:.8em;margin-left:.18em;opacity:.75}
+.top-nav a[aria-current="true"]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold-bright);text-decoration-thickness:2px;text-underline-offset:.35em}
+h4.tool-title{margin:0}
+
+/* Dictionary lead */
+.entry{padding-block:3.25rem 0}
+.entry::after{content:"";display:block;border-bottom:1px solid var(--rule);margin-top:3rem}
+.headword{font:400 clamp(3.4rem,13vw,6.2rem)/.95 var(--serif);letter-spacing:-.02em;margin:0}
+.headword .syl{color:var(--gold-bright)}
+.gram{font-family:var(--serif);font-style:italic;color:var(--muted);margin:.85rem 0 0;font-size:1.15rem}
+.sense{font:1.55rem/1.35 var(--serif);margin:.55rem 0 0;max-width:30ch}
+.lede{margin:1.5rem 0 0;max-width:39rem;font-size:1.125rem;color:var(--ink)}
+
+/* Sections */
+main section{padding:2.75rem 0;border-bottom:1px solid var(--rule)}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin:0 0 .35rem}
+h2{font:700 1.65rem/1.2 var(--serif);margin:0 0 .45rem;letter-spacing:-.01em}
+h3{font:700 1.18rem/1.3 var(--serif);margin:0}
+.intro{margin:0 0 1.35rem;color:var(--muted);max-width:41rem}
+
+.cta{display:inline-flex;align-items:center;gap:.45rem;margin-top:.35rem;padding:.72rem 1.2rem;border:1.5px solid var(--ledger);border-radius:10px;background:var(--ledger);color:var(--ledger-ink);text-decoration:none;font-weight:700;font-size:.98rem;transition:opacity .15s,transform .15s}
+.cta:hover{opacity:.92;text-decoration:none}
+
+/* Trackers list */
+.works{list-style:none;margin:0;padding:0}
+.works li{padding:1.15rem 0;border-top:1px solid var(--rule)}
+.works li:first-child{border-top:0;padding-top:.2rem}
+.works a.title-link{font:700 1.18rem/1.3 var(--serif);text-decoration:none}
+.works a.title-link:hover{text-decoration:underline}
+.works p{margin:.35rem 0 0;color:var(--muted);max-width:41rem}
+.works .item-links{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;margin:.55rem 0 0;font-size:.9rem;font-weight:600}
+.works .item-links a{text-decoration:none}
+.works .item-links a:hover{text-decoration:underline}
+
+/* Tools groups & cards */
+.group-label{font:700 .88rem/1.3 var(--sans);letter-spacing:.03em;text-transform:uppercase;color:var(--muted);margin:1.75rem 0 .85rem}
+.group-label:first-of-type{margin-top:.5rem}
+.tool-grid{display:grid;grid-template-columns:1fr;gap:.9rem}
+.tool-card{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:1.15rem 1.25rem;transition:border-color .15s}
+.tool-card:hover{border-color:color-mix(in srgb,var(--ledger) 50%,var(--rule))}
+.tool-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.4rem .75rem}
+.tool-title{font:700 1.18rem/1.3 var(--serif);color:var(--ink)}
+.badge{display:inline-block;padding:.15rem .55rem;border-radius:999px;background:var(--gold-soft);color:#4d3f10;font-size:.76rem;font-weight:700;letter-spacing:.01em}
+@media (prefers-color-scheme:dark){.badge{background:var(--gold-bright);color:#1d1a0c}}
+.tool-sub{margin:.2rem 0 0;font-size:.92rem;font-weight:600;color:var(--ink)}
+.tool-desc{margin:.45rem 0 0;color:var(--muted);font-size:.98rem;max-width:42rem}
+.tool-links{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem 1.15rem;margin:.85rem 0 0;font-size:.93rem;font-weight:700}
+.tool-links a{text-decoration:none}
+.tool-links a:hover{text-decoration:underline}
+.tool-links a.repo-link{font-weight:600;color:var(--muted)}
+.tool-links a.repo-link:hover{color:var(--ink)}
+
+/* Contact */
+.contact-links{display:flex;flex-wrap:wrap;gap:.6rem 1.25rem;font-weight:700}
+
+/* Footer */
+footer{padding:2.25rem 0 4.5rem;color:var(--muted);font-size:.92rem}
+footer p{margin:.4rem 0;max-width:42rem}
+
+/* Floating bottom-right jump controls */
+.jump-dock{position:fixed;right:max(1rem,env(safe-area-inset-right,0px) + 1rem);bottom:max(1rem,env(safe-area-inset-bottom,0px) + 1rem);z-index:30;display:flex;flex-direction:column;gap:.4rem;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border:1px solid var(--rule);border-radius:999px;padding:.3rem;box-shadow:0 8px 24px -8px rgba(0,0,0,.28)}
+.jump-btn{width:2.5rem;height:2.5rem;border:0;border-radius:50%;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background-color .15s,color .15s,opacity .15s}
+.jump-btn:hover:not(:disabled){background:var(--ledger);color:var(--ledger-ink)}
+.jump-btn:disabled{opacity:.32;cursor:default}
+.jump-dock{opacity:0;visibility:hidden;transform:translateY(.5rem);transition:opacity .2s,transform .2s,visibility .2s}
+.jump-dock.dock-shown{opacity:1;visibility:visible;transform:none}
+@media (prefers-reduced-motion:reduce){.jump-dock{transition:none}}
+@media (max-width:600px){#jumpBottom{display:none}}
+@media print{.jump-dock,.site-head{display:none!important}}
+
+@media (max-width:520px){
+  .brand > span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .top-nav{gap:.7rem;font-size:.84rem}
+}
+@media (max-width:600px){
+  .top-nav{gap:.8rem;font-size:.875rem}
+  .entry{padding-block:2.25rem 0}
+  .entry::after{margin-top:2.25rem}
+  .sense{font-size:1.35rem}
+  .tool-card{padding:1rem 1.05rem}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/" aria-label="AI Benar Advisory, home">
+      <svg viewBox="0 0 128 128" aria-hidden="true">
+        <rect width="128" height="128" rx="30" fill="#1B5E4F"/>
+        <circle cx="64" cy="64" r="35" fill="none" stroke="#F7F8F6" stroke-width="7"/>
+        <g stroke="#F7F8F6" stroke-width="7" stroke-linecap="round">
+          <path d="M64 15v12M64 101v12M15 64h12M101 64h12"/>
+        </g>
+        <path transform="translate(0 -4)" fill="#C9A227" d="M70.6 47.6c-1.6-3-4.2-4.6-7.3-4.6-3.9 0-6.5 2.3-6.5 5.4 0 3.3 2.7 4.9 7.6 6.8 6.6 2.6 10.6 5.4 10.6 10.9 0 3.2-1.6 5.9-4.4 7.6 2 1.6 3.1 3.7 3.1 6.4 0 6.1-5.2 10.1-12.1 10.1-5.9 0-10.3-2.8-12.2-7.4l6.1-2.6c1 2.6 3.2 4.1 6 4.1 3.2 0 5.3-1.6 5.3-4.2 0-2.9-2.4-4.3-7.4-6.3-6.8-2.7-10.8-5.6-10.8-11.2 0-3.3 1.6-5.9 4.5-7.5-2-1.6-3.1-3.8-3.1-6.6 0-5.8 4.9-9.9 11.5-9.9 5.5 0 9.4 2.4 11.4 6.6zM58.3 60.9c-1.7.9-2.6 2.2-2.6 3.8 0 2.4 1.8 3.7 6 5.4 2.5 1 4.5 1.9 6 2.8 1.6-.9 2.5-2.2 2.5-3.8 0-2.5-2-3.8-6.1-5.5-2.3-.9-4.3-1.8-5.8-2.7z"/>
+      </svg>
+      <span>AI Benar <em>Advisory</em></span>
+    </a>
+    <nav class="top-nav" aria-label="Page sections">
+      <a href="#advisory">Advisory</a>
+      <a href="#trackers">Trackers</a>
+      <a href="#tools">Tools</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap entry">
+  <p class="headword" lang="ms"><span>be</span><span class="syl">·</span><span>nar</span></p>
+  <p class="gram">Malay, adjective</p>
+  <p class="sense">True; correct; right.</p>
+  <p class="lede">Independent research, compliance advice and on-device tools for AI governance and safety, based in London. Every claim is sourced so it can be checked, and every tool runs locally in your browser.</p>
+</div>
+
+<main id="main" class="wrap">
+  <section id="advisory" aria-labelledby="h-advice">
+    <p class="eyebrow">Practice</p>
+    <h2 id="h-advice">Advisory</h2>
+    <p class="intro">Practical AI, data protection and security compliance across Europe (EU and UK), Asia (including ASEAN, South Korea and Vietnam) and the Arab Gulf — delivered in English, Malay and Bahasa Indonesia.</p>
+    <a class="cta" href="/AI-Benar-Advisory/">Check out the advisory <span aria-hidden="true">&rarr;</span></a>
+  </section>
+
+  <section id="trackers" aria-labelledby="h-trackers">
+    <p class="eyebrow">Public Records</p>
+    <h2 id="h-trackers">Governance Trackers</h2>
+    <p class="intro">Open records of AI incidents, official responses and regulatory instruments, with a primary source for every entry. Free to use and reuse with credit.</p>
+    <ul class="works">
+      <li>
+        <a class="title-link" href="/ASEAN-AI-Governance-Tracker/">ASEAN AI Governance and Safety Tracker</a>
+        <p>Covers all eleven ASEAN members alongside AI safety and compute infrastructure: chips, data centres and verification mechanisms.</p>
+        <div class="item-links">
+          <a href="/ASEAN-AI-Governance-Tracker/">Open tracker</a>
+          <a href="https://github.com/suhaimizainalshah/ASEAN-AI-Governance-Tracker" target="_blank" rel="noopener noreferrer">Source code (GitHub)<span class="ext" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>
+        </div>
+      </li>
+      <li>
+        <a class="title-link" href="/EU-AI-Governance-Tracker/">EU AI Governance Tracker</a>
+        <p>Tracks incidents, national measures and regulatory implementation across the European Union and its 27 member states.</p>
+        <div class="item-links">
+          <a href="/EU-AI-Governance-Tracker/">Open tracker</a>
+          <a href="https://github.com/suhaimizainalshah/EU-AI-Governance-Tracker" target="_blank" rel="noopener noreferrer">Source code (GitHub)<span class="ext" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="tools" aria-labelledby="h-tools">
+    <p class="eyebrow">Built on Device</p>
+    <h2 id="h-tools">Free, Private Tools</h2>
+    <p class="intro">Everything runs locally in your browser or on your computer. There are no accounts, no tracking, and nothing you create, capture or inspect ever leaves your device.</p>
+
+    <h3 class="group-label">AI Compliance &amp; Verification</h3>
+    <div class="tool-grid">
+      <article class="tool-card">
+        <div class="tool-head">
+          <h4 class="tool-title">AI Benar</h4>
+          <span class="badge">Chrome Extension</span>
+        </div>
+        <p class="tool-sub">Privacy, AI Law and Security Checker</p>
+        <p class="tool-desc">A passive privacy, EU AI Act and security checker for any website, plus a readiness navigator for schools, charities, NGOs and non-profits. Explains issues in plain language, maps which statutory sections may apply across Europe, Vietnam, South Korea and ASEAN, and shows how to fix them on your device.</p>
+        <div class="tool-links">
+          <a href="https://chromewebstore.google.com/detail/ai-benar-privacy-ai-law-a/oeoohlpbkfhncnpbcdkkiefdfdajjicb?hl=en-GB" target="_blank" rel="noopener noreferrer">Add to Chrome<span class="ext" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>
+          <a href="/AI-Benar-Advisory/">AI Benar Advisory</a>
+          <a class="repo-link" href="https://github.com/suhaimizainalshah/ai-benar" target="_blank" rel="noopener noreferrer">Source code<span class="ext" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>
+        </div>
+      </article>
+
+      <article class="tool-card">
+        <div class="tool-head">
+          <h4 class="tool-title">AI Asli</h4>
+          <span class="badge">Chrome Extension &amp; Classroom</span>
+        </div>
+        <p class="tool-sub">AI Text, Image and Video Checker</p>
+        <p class="tool-desc">From the Malay <em>asli</em> (“genuine”). Highlights writing, images, GIFs and videos that are likely AI-generated, explains why on hover, and checks your own writing with tips to keep your natural voice. Runs entirely in your browser with no AI Asli servers, no accounts and no tracking.</p>
+        <div class="tool-links">
+          <a href="https://chromewebstore.google.com/detail/ai-asli-ai-text-image-and/gomiedpedkekedjfefelaonelhodflhl?hl=en-GB" target="_blank" rel="noopener noreferrer">Add to Chrome<span class="ext" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>
+          <a href="/ai-asli/classroom/">Classroom Activity</a>
+          <a class="repo-link" href="https://github.com/suhaimizainalshah/ai-asli" target="_blank" rel="noopener noreferrer">Source code<span class="ext" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="group-label">Creative Studios, Documents &amp; Browser Utilities</h3>
+    <div class="tool-grid">
+      <article class="tool-card">
+        <div class="tool-head">
+          <h4 class="tool-title">Little Light Lit</h4>
+          <span class="badge">Web Studio · Offline-Ready</span>
+        </div>
+        <p class="tool-desc">A suite of free creative studios for photos, photo strips, designs, video, audio, animation, interactive lessons and courses, zooming presentations, 360° media and 3D. No accounts, no file uploads, and works offline once loaded.</p>
+        <div class="tool-links">
+          <a href="/little-light-lit/">Open Little Light Lit</a>
+          <a class="repo-link" href="https://github.com/suhaimizainalshah/little-light-lit" target="_blank" rel="noopener noreferrer">Source code<span class="ext" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>
+        </div>
+      </article>
+
+      <article class="tool-card">
+        <div class="tool-head">
+          <h4 class="tool-title">If Leaves Weave</h4>
+          <span class="badge">Web Suite · Offline-Ready</span>
+        </div>
+        <p class="tool-desc">A family of free, private tools for documents, plans and people — like separate pages woven into one book. Includes browser-based PDF editing, redaction and boards with zero uploads and offline support once loaded.</p>
+        <div class="tool-links">
+          <a href="/if-leaves-weave/">Open If Leaves Weave</a>
+          <a class="repo-link" href="https://github.com/suhaimizainalshah/if-leaves-weave" target="_blank" rel="noopener noreferrer">Source code<span class="ext" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>
+        </div>
+      </article>
+
+      <article class="tool-card">
+        <div class="tool-head">
+          <h4 class="tool-title">Brain Boost Time®</h4>
+          <span class="badge">Chrome Extension · Web App</span>
+        </div>
+        <p class="tool-sub">Break Reminder, Class Timer and Name Picker</p>
+        <p class="tool-desc">Reminds you to take a break after an hour of active browsing, runs a full-screen melting bubble tea timer from the address bar (<code>bbt</code>), and picks names with a boba straw. Originally recognised with a Gold Innergy Award 2022 from the Ministry of Education, Singapore (Educational Technology Division), rebuilt for Chrome Manifest V3.</p>
+        <div class="tool-links">
+          <a href="https://chromewebstore.google.com/detail/brain-boost-timer-break-r/dlhhpenmepcfolhnelppelopdfkiahfk?hl=en-GB" target="_blank" rel="noopener noreferrer">Add to Chrome<span class="ext" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>
+          <a href="/brain-boost-timer/">Web Version</a>
+          <a class="repo-link" href="https://github.com/suhaimizainalshah/brain-boost-timer" target="_blank" rel="noopener noreferrer">Source code<span class="ext" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>
+        </div>
+      </article>
+
+      <article class="tool-card">
+        <div class="tool-head">
+          <h4 class="tool-title">Lassolve</h4>
+          <span class="badge">Chrome Extension</span>
+        </div>
+        <p class="tool-sub">Screenshot, Screen Recorder, Design Inspector &amp; Media Finder</p>
+        <p class="tool-desc">Capture, record and extract anything you can see. Puts area and full-page screenshots, screen recording, a design inspector, a data extractor and a media finder behind one button — with no accounts, no servers and no tracking.</p>
+        <div class="tool-links">
+          <a href="https://chromewebstore.google.com/detail/lassolve-screenshot-scree/fkaeegkkefahjmlfgcfgdifefamheaoc?hl=en-GB" target="_blank" rel="noopener noreferrer">Add to Chrome<span class="ext" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>
+          <a class="repo-link" href="https://github.com/suhaimizainalshah/lassolve" target="_blank" rel="noopener noreferrer">Source code<span class="ext" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>
+        </div>
+      </article>
+
+      <article class="tool-card">
+        <div class="tool-head">
+          <h4 class="tool-title">Kutipat</h4>
+          <span class="badge">Chrome Extension</span>
+        </div>
+        <p class="tool-sub">Private Web Data Scraper</p>
+        <p class="tool-desc">From the Malay <em>kutip</em> (“to collect”) and <em>tepat</em> (“precise”). Turns tables and lists on any web page into a spreadsheet across multiple pages in a Chrome side panel while you browse. Never logs which sites you visit, and nothing you collect leaves your browser.</p>
+        <div class="tool-links">
+          <a href="https://chromewebstore.google.com/detail/kutipat-private-web-data/ffoaajjgmcmbacddabcfkfdmoaadlkhb?hl=en-GB" target="_blank" rel="noopener noreferrer">Add to Chrome<span class="ext" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>
+          <a class="repo-link" href="https://github.com/suhaimizainalshah/kutipat" target="_blank" rel="noopener noreferrer">Source code<span class="ext" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="h-contact">
+    <p class="eyebrow">Get in Touch</p>
+    <h2 id="h-contact">Contact</h2>
+    <p class="intro">Suhaimi Zainal Shah, London.</p>
+    <p class="contact-links">
+      <a href="/AI-Benar-Advisory/#contact">Book a 20-minute call</a>
+      <a href="https://www.linkedin.com/in/suhaimizs/" rel="me" target="_blank">LinkedIn<span class="ext" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>
+      <a href="https://github.com/suhaimizainalshah" rel="me" target="_blank">GitHub<span class="ext" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>
+    </p>
+  </section>
+</main>
+
+<footer id="bottom" class="wrap">
+  <p>AI Benar Advisory is an independent practice. It is not affiliated with ASEAN, the European Union or any government.</p>
+  <p>This page sets no cookies. Visits are counted anonymously with GoatCounter, which records no personal data.</p>
+</footer>
+
+<div class="jump-dock" role="navigation" aria-label="Quick page jump">
+  <button type="button" class="jump-btn" id="jumpTop" aria-label="Jump to top" title="Jump to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+  <button type="button" class="jump-btn" id="jumpBottom" aria-label="Jump to bottom" title="Jump to bottom">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </button>
+</div>
+
+<script>
+(() => {
+  const topBtn = document.getElementById('jumpTop');
+  const bottomBtn = document.getElementById('jumpBottom');
+  const dock = document.querySelector('.jump-dock');
+  if (!topBtn || !bottomBtn || !dock) return;
+
+  const update = () => {
+    const y = window.scrollY || document.documentElement.scrollTop;
+    const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    topBtn.disabled = y <= 24;
+    bottomBtn.disabled = maxY - y <= 24;
+    dock.classList.toggle('dock-shown', y > Math.min(480, window.innerHeight * 0.6));   // only once you have scrolled
+  };
+
+  topBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0 });
+  });
+
+  bottomBtn.addEventListener('click', () => {
+    window.scrollTo({ top: document.documentElement.scrollHeight });
+  });
+
+  /* the logo: on the home page, back to the top with a clean address; elsewhere, an ordinary link home */
+  const brand = document.querySelector('.brand');
+  brand.addEventListener('click', e => {
+    if (location.pathname !== '/' && location.pathname !== '/index.html') return;
+    e.preventDefault(); history.replaceState(null, '', '/'); window.scrollTo({ top: 0 });
+    document.querySelectorAll('.top-nav a').forEach(a => a.removeAttribute('aria-current'));
+  });
+  /* the header shows which section you are in */
+  const links = [...document.querySelectorAll('.top-nav a')];
+  const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const mark = () => {
+    const y = window.scrollY + 120; let current = null;
+    sections.forEach(sec => { if (sec.offsetTop <= y) current = sec; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections[sections.length - 1];
+    links.forEach(a => a.getAttribute('href') === '#' + (current && current.id) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  };
+  window.addEventListener('scroll', mark, { passive: true }); mark();
+
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update, { passive: true });
+  update();
+})();
+</script>
+<script data-goatcounter="https://suhaimizs.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
