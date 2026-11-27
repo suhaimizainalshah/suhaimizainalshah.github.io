@@ -1,0 +1,17 @@
+---
+title: A clear title, with ’ for apostrophes
+date: 2026-12-01
+summary: One sentence for the blog list, the RSS feed and sharing previews.
+draft: yes
+---
+Write the post here, in plain Markdown.
+
+## A heading
+A paragraph with a [link to a source](https://example.org), **bold** and *italic*.
+
+- A list item
+- Another
+
+> A quote, kept short and credited.
+
+Copy this file to posts/YYYY-MM-DD-short-name.md, change the details, delete "draft: yes" when it's ready, then run  python3 build.py

@@ -21,6 +21,7 @@
 <link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/favicon.svg">
 <meta name="color-scheme" content="light dark">
+<link rel="alternate" type="application/rss+xml" title="AI Benar blog" href="/blog/feed.xml">
 <style>
 :root{
   --paper:#f7f8f6;
@@ -161,6 +162,8 @@ footer p{margin:.4rem 0;max-width:42rem}
   .sense{font-size:1.35rem}
   .tool-card{padding:1rem 1.05rem}
 }
+.foot-nav{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin:0 0 .75rem;font-weight:600}
+.foot-nav a{display:inline-block;min-height:32px;line-height:32px}
 </style>
 </head>
 <body id="top">
@@ -184,6 +187,7 @@ footer p{margin:.4rem 0;max-width:42rem}
       <a href="#trackers">Trackers</a>
       <a href="#tools">Tools</a>
       <a href="#contact">Contact</a>
+      <a href="/blog/">Blog</a>
     </nav>
   </div>
 </header>
@@ -222,6 +226,14 @@ footer p{margin:.4rem 0;max-width:42rem}
         <div class="item-links">
           <a href="/EU-AI-Governance-Tracker/">Open tracker</a>
           <a href="https://github.com/suhaimizainalshah/EU-AI-Governance-Tracker" target="_blank" rel="noopener noreferrer">Source code (GitHub)<span class="ext" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>
+        </div>
+      </li>
+      <li>
+        <a class="title-link" href="/ASEAN-AI-Governance-Atlas/">ASEAN AI Governance Atlas</a> <span class="badge">Archived</span>
+        <p>An archived 2021–2025 map of AI readiness, milestones, incidents and hazards across ASEAN, from a research sprint at LSE IDEAS. Not updated: for current records, use the ASEAN tracker.</p>
+        <div class="item-links">
+          <a href="/ASEAN-AI-Governance-Atlas/">Open the atlas</a>
+          <a href="https://github.com/suhaimizainalshah/ASEAN-AI-Governance-Atlas" target="_blank" rel="noopener noreferrer">Source code (GitHub)<span class="ext" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>
         </div>
       </li>
     </ul>
@@ -345,6 +357,7 @@ footer p{margin:.4rem 0;max-width:42rem}
 </main>
 
 <footer id="bottom" class="wrap">
+  <nav class="foot-nav" aria-label="Site"><a href="/blog/">Blog</a><a href="/sitemap/">Site map</a><a href="/blog/feed.xml">RSS feed</a></nav>
   <p>AI Benar Advisory is an independent practice. It is not affiliated with ASEAN, the European Union or any government.</p>
   <p>This page sets no cookies. Visits are counted anonymously with GoatCounter, which records no personal data.</p>
 </footer>
@@ -386,10 +399,10 @@ footer p{margin:.4rem 0;max-width:42rem}
   brand.addEventListener('click', e => {
     if (location.pathname !== '/' && location.pathname !== '/index.html') return;
     e.preventDefault(); history.replaceState(null, '', '/'); window.scrollTo({ top: 0 });
-    document.querySelectorAll('.top-nav a').forEach(a => a.removeAttribute('aria-current'));
+    document.querySelectorAll('.top-nav a[href^="#"]').forEach(a => a.removeAttribute('aria-current'));
   });
   /* the header shows which section you are in */
-  const links = [...document.querySelectorAll('.top-nav a')];
+  const links = [...document.querySelectorAll('.top-nav a[href^="#"]')];   // same-page sections only: Blog is another page
   const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
   const mark = () => {
     const y = window.scrollY + 120; let current = null;

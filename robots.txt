@@ -1,0 +1,6 @@
+# aibenar.dev: every site under this address is welcome to be indexed.
+# Search engines only read robots.txt at the root of the domain, so this file covers every project site too.
+User-agent: *
+Allow: /
+
+Sitemap: https://aibenar.dev/sitemap.xml
