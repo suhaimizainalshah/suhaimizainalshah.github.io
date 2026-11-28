@@ -165,6 +165,14 @@ footer p{margin:.4rem 0;max-width:42rem}
 }
 .foot-nav{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin:0 0 .75rem;font-weight:600}
 .foot-nav a{display:inline-block;min-height:32px;line-height:32px}
+/* 28 November 2026: how the trackers, crosswalk and tools fit together */
+.trio{list-style:none;padding:0;margin:1.25rem 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.trio li{display:grid;gap:.4rem;align-content:start;border-top:3px solid var(--gold-bright,#c9a227);padding-top:.9rem}
+.trio .n{font:700 2rem/1 var(--serif);color:var(--muted)}
+.trio h3{margin:0;font-family:var(--serif);font-size:1.2rem}
+.trio p{margin:0;color:var(--muted)}
+.trio a{font-weight:600}
+@media (max-width:760px){.trio{grid-template-columns:1fr}}
 </style>
 </head>
 <body id="top">
@@ -201,6 +209,17 @@ footer p{margin:.4rem 0;max-width:42rem}
 </div>
 
 <main id="main" class="wrap">
+
+  <section id="how" aria-labelledby="h-how">
+    <p class="eyebrow">How it fits together</p>
+    <h2 id="h-how">Track, map, build</h2>
+    <ol class="trio">
+      <li><span class="n" aria-hidden="true">1</span><h3>Track the rules</h3><p>Three public trackers follow AI laws, policies and incidents across ASEAN, the EU and the Middle East, North Africa and Türkiye, each with a source you can check.</p><a href="#trackers">See the trackers</a></li>
+      <li><span class="n" aria-hidden="true">2</span><h3>Map them</h3><p>The crosswalk lines rules up side by side, starting with the EU AI Act and the US NIST AI Risk Management Framework, so one programme can meet several.</p><a href="/AI-Benar-Advisory/crosswalk.html">Open the crosswalk</a></li>
+      <li><span class="n" aria-hidden="true">3</span><h3>Build privacy-first tools</h3><p>Free browser tools that put the rules into practice, and work on your device without accounts or tracking.</p><a href="#tools">See the tools</a></li>
+    </ol>
+  </section>
+
   <section id="advisory" aria-labelledby="h-advice">
     <p class="eyebrow">Practice</p>
     <h2 id="h-advice">Advisory</h2>
