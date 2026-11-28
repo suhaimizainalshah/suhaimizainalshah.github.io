@@ -24,7 +24,7 @@ SITE = "https://aibenar.dev"
 
 # Every page on aibenar.dev worth finding: (group, title, path or full address, description, in sitemap.xml?)
 PAGES = [
-    ("AI Benar", "Home", "/", "Independent AI governance research, advice and private, on-device tools, from London.", True),
+    ("AI Benar", "Home", "/", "Independent AI governance research, practical compliance guidance and private, on-device tools, from London.", True),
     ("AI Benar", "Blog", "/blog/", "Notes on AI governance and safety, the trackers and the tools.", True),
     ("AI Benar", "Site map", "/sitemap/", "Every page on aibenar.dev, and what each one is for.", True),
     ("Advisory", "AI Benar Advisory", "/AI-Benar-Advisory/", "Practical AI, data protection and security compliance across Europe, Asia and the Arab Gulf, in English, Malay and Bahasa Indonesia.", True),
@@ -44,6 +44,7 @@ PAGES = [
     ("Chrome extensions", "AI Asli: AI text, image and video checker", "https://chromewebstore.google.com/detail/ai-asli-ai-text-image-and/gomiedpedkekedjfefelaonelhodflhl?hl=en-GB", "In the Chrome Web Store.", False),
     ("Chrome extensions", "Brain Boost Timer", "https://chromewebstore.google.com/detail/brain-boost-timer-break-r/dlhhpenmepcfolhnelppelopdfkiahfk?hl=en-GB", "In the Chrome Web Store.", False),
     ("Chrome extensions", "Lassolve: screenshots, screen recording, design inspector and media finder", "https://chromewebstore.google.com/detail/lassolve-screenshot-scree/fkaeegkkefahjmlfgcfgdifefamheaoc?hl=en-GB", "In the Chrome Web Store.", False),
+    ("Chrome extensions", "AI Jawab: questionnaire answers", "/AI-Jawab/", "Answer security, privacy and AI questionnaires from your own approved answers, on your device. Coming soon to the Chrome Web Store.", True),
     ("Chrome extensions", "Kutipat: private web data scraper", "https://chromewebstore.google.com/detail/kutipat-private-web-data/ffoaajjgmcmbacddabcfkfdmoaadlkhb?hl=en-GB", "In the Chrome Web Store.", False),
     ("Source code", "All projects on GitHub", "https://github.com/suhaimizainalshah", "Every site and tool is open source.", False),
 ]
