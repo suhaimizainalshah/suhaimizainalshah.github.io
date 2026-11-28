@@ -32,7 +32,7 @@ PAGES = [
     ("Advisory", "Privacy notice", "/AI-Benar-Advisory/privacy.html", "How the advisory site handles information.", True),
     ("Governance trackers", "ASEAN AI Governance and Safety Tracker", "/ASEAN-AI-Governance-Tracker/", "AI incidents, official responses and policies across all eleven ASEAN members, with AI safety and compute. Updated weekly.", True),
     ("Governance trackers", "EU AI Governance Tracker", "/EU-AI-Governance-Tracker/", "Incidents, national measures and the AI Act's implementation across the EU and its 27 member states. Updated every two weeks.", True),
-    ("Governance trackers", "MENAT AI Governance and Safety Tracker", "/Middle-East-AI-Governance-Tracker/", "Laws, drafts, strategies, new institutions, computing deals and incidents across the Gulf states, Egypt, Israel, Jordan and Türkiye. Updated monthly.", True),
+    ("Governance trackers", "MENAT AI Governance and Safety Tracker", "/MENAT-AI-Governance-Tracker/", "Laws, drafts, strategies, new institutions, computing deals and incidents across the Gulf states, Egypt, Israel, Jordan and Türkiye. Updated monthly.", True),
     ("Governance trackers", "ASEAN AI Governance Atlas", "/ASEAN-AI-Governance-Atlas/", "An archived 2021–2025 map of AI readiness, milestones, incidents and hazards across ASEAN. Not updated: use the ASEAN tracker for current records.", True),
     ("Web tools", "Little Light Lit", "/little-light-lit/", "Free creative studios for photos, designs, video, audio, animation, lessons, presentations, 360° media and 3D.", True),
     ("Web tools", "If Leaves Weave", "/if-leaves-weave/", "Free, private tools for documents, plans and people, including PDF editing and redaction in the browser.", True),
