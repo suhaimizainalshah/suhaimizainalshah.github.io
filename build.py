@@ -18,6 +18,7 @@ import html
 import re
 import sys
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent
 SITE = "https://aibenar.dev"
@@ -179,7 +180,7 @@ def build():
            '<div class="post"><h2>How it works</h2><p>A feed reader collects new posts from the sites you follow in one place. '
            'Popular free ones include Feedly, Inoreader and NetNewsWire. Copy this address into your reader’s “add” or “follow” box:</p>'
            f'<p><code style="font-size:1rem;padding:.45rem .65rem;border:1px solid var(--line,#dbe2dd);border-radius:8px;display:inline-block;overflow-wrap:anywhere">{feed}</code></p>'
-           f'<p>Or follow in one step: <a href="https://feedly.com/i/subscription/feed/{feed}">follow in Feedly</a>.</p>'
+           f'<p>Or follow in one step: <a href="https://feedly.com/i/subscription/feed/{quote(feed, safe='')}">follow in Feedly</a>.</p>'
            '<h2>What you will get</h2><p>A short note when a post goes up: on AI law and governance, what the trackers are finding, and new tools. '
            'New posts appear from time to time, and nothing else is ever sent.</p>'
            '<p class="meta"><a href="/blog/">Back to the blog</a></p></div>')
