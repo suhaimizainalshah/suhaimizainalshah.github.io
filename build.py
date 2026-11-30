@@ -189,8 +189,8 @@ def build():
     # RSS (for feed readers; people are sent to /blog/subscribe/ instead)
     rss_items = "".join(f"<item><title>{html.escape(p['title'])}</title><link>{SITE}{p['path']}</link><guid isPermaLink=\"true\">{SITE}{p['path']}</guid>"
                         f"<pubDate>{rfc822(p['date'])}</pubDate><description>{html.escape(p['summary'])}</description></item>" for p in posts)
-    (ROOT / "blog" / "feed.xml").write_text('<?xml version="1.0" encoding="utf-8"?>\n<rss version="2.0"><channel><title>AI Benar blog</title>'
-                                            f'<link>{SITE}/blog/</link><description>Notes on AI governance and safety, the trackers and the tools.</description>'
+    (ROOT / "blog" / "feed.xml").write_text('<?xml version="1.0" encoding="utf-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
+                                            f'<atom:link href="{SITE}/blog/feed.xml" rel="self" type="application/rss+xml"/><title>AI Benar blog</title><link>{SITE}/blog/</link><description>Notes on AI governance and safety, the trackers and the tools.</description>'
                                             f'<language>en-gb</language>{rss_items}</channel></rss>\n', encoding="utf-8")
     # the site map for people
     groups = {}
