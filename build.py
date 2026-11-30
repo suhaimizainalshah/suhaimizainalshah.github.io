@@ -181,6 +181,7 @@ def build():
            'Popular free ones include Inoreader and NetNewsWire. Copy this address into your reader’s “add” or “follow” box:</p>'
            f'<p><code style="font-size:1rem;padding:.45rem .65rem;border:1px solid var(--line,#dbe2dd);border-radius:8px;display:inline-block;overflow-wrap:anywhere">{feed}</code></p>'
            f'<p>Or follow in one step: <a href="https://www.inoreader.com/feed/{quote(feed, safe='')}">follow in Inoreader</a>.</p>'
+           '<p>In Inoreader, choose <strong>Add new \u2192 Website</strong> \u2014 not \u201cWeb feed\u201d, which is for pages without RSS \u2014 paste the address above, then click <strong>Follow</strong>.</p>'
            '<h2>What you will get</h2><p>A short note when a post goes up: on AI law and governance, what the trackers are finding, and new tools. '
            'New posts appear from time to time, and nothing else is ever sent.</p>'
            '<p class="meta"><a href="/blog/">Back to the blog</a></p></div>')
@@ -191,7 +192,7 @@ def build():
                         f"<pubDate>{rfc822(p['date'])}</pubDate><description>{html.escape(p['summary'])}</description></item>" for p in posts)
     (ROOT / "blog" / "feed.xml").write_text('<?xml version="1.0" encoding="utf-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
                                             f'<atom:link href="{SITE}/blog/feed.xml" rel="self" type="application/rss+xml"/><title>AI Benar blog</title><link>{SITE}/blog/</link><description>Notes on AI governance and safety, the trackers and the tools.</description>'
-                                            f'<language>en-gb</language>{rss_items}</channel></rss>\n', encoding="utf-8")
+                                            f'<language>en-gb</language><image><url>{SITE}/blog-logo.png</url><title>AI Benar blog</title><link>{SITE}/blog/</link><width>144</width><height>144</height></image>{rss_items}</channel></rss>\n', encoding="utf-8")
     # the site map for people
     groups = {}
     for g, title, where, desc, _ in PAGES:
