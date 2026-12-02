@@ -1,10 +1,9 @@
 ---
 title: Machine-readable marking, in practice: how SHEworks flags AI-generated answers
-date: 2026-12-03
+date: 2026-12-02
 summary: The 2 December deadline is here. This is how one real prototype, SHEworks, marks its AI-generated answers in a machine-readable format: the exact flag, where it lives, and what it does not do.
-draft: yes
 ---
-The 2 December deadline has arrived. My last post explained the duty: generative AI already on the EU market before 2 August 2026 must mark its outputs in a machine-readable format by 2 December 2026, under Article 50(2) of the AI Act. This post shows the work, not the theory. It’s how one real prototype does it, and what the flag does and does not do.
+The 2 December deadline has arrived. My past post explained the duty: generative AI already on the EU market before 2 August 2026 must mark its outputs in a machine-readable format by 2 December 2026, under Article 50(2) of the AI Act. This post shows the work, not the theory. It’s how one real prototype does it, and what the flag does and does not do.
 
 The prototype is SHEworks, an AI coach for women in French workplaces, built in the QS Responsible AI Consortium with Lenovo and Orange. I lead a four-person team on it. The coach answers questions from a small library of research and fictionalised stories, using a local model that runs on the same computer, so nothing leaves it. When it answers, the answer is AI-generated text, even though the passages it quotes are human-written. That is why it needs the flag.
 
