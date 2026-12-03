@@ -26,6 +26,8 @@ Second, an attribute on the answer in the page:
 <article class="answer" data-ai-generated="true">
 ```
 
+![The two markings, and who reads each one. From SHEworks 8.10.18.](/assets/machine-readable-diagram.png)
+
 That is the whole implementation. A system that handles the answer afterwards can read the JSON field or the DOM attribute and know, without reading the words, that the text was artificially generated. That’s what “machine-readable” means: detectable by a machine, not just visible to a person.
 
 ## Where it lives, and where it does not
@@ -33,6 +35,8 @@ That is the whole implementation. A system that handles the answer afterwards ca
 The flag is on the answer route only, and on both of its returns (a single-part answer and a multi-part answer). It is not on the greeting, the meta replies, the empty reply, the safety replies, or the blocked reply. Those are fixed template text, written by a person and served as-is. They are not generated, so they do not get the flag. This is the distinction that matters: flag what the model generated, not every word the system shows.
 
 The flag also does not replace the visible notice. SHEworks already tells the user, in plain words on the page, that the introduction and the option summaries were written by an AI model and checked by code, and that the passages below are copied from the library. That is the visible side. The flag is the machine-readable side. Article 50 asks for both, in different places, and one does not substitute for the other.
+
+![The visible notice in SHEworks (Article 50(1)): ‘You are chatting with an AI tool, not a person.’ The flag is the machine-readable side; this is the human-visible side.](/assets/sheworks-visible-notice.png)
 
 ## What the flag does not do
 

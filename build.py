@@ -72,6 +72,14 @@ def inline(t):
     t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
     t = re.sub(r"(?<![*\w])\*([^*]+)\*(?![*\w])", r"<em>\1</em>", t)
 
+    def image(m):
+        alt, src = m.group(1), m.group(2)
+        if not re.match(r"^(https?://|/)", src):
+            raise ValueError(f"unsafe image: {src}")
+        attr = alt.replace('"', "&quot;")
+        return f'<figure><img src="{src}" alt="{attr}"><figcaption>{alt}</figcaption></figure>'
+    t = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)", image, t)
+
     def link(m):
         text, url = m.group(1), m.group(2)
         if not re.match(r"^(https?://|/|#|mailto:)", url):
