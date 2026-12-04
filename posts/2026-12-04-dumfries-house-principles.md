@@ -10,9 +10,9 @@ I welcome them. That is not a polite opening, it is a real one. A set of princip
 
 But welcome is not the same as satisfied. The principles are voluntary. They are not regulation, they carry no list of signatories, and there is no penalty for ignoring them. The King himself said they are not, and could never be, the final word on a subject evolving so rapidly. That honesty is part of their strength. It is also the reason they cannot be the end of the story.
 
-Jake Murphy, writing on LinkedIn on the day they were published, put the question exactly right. Ten principles. One fundamental question: how will we know they are being upheld? Principles alone do not constitute assurance, he wrote, and the next step must be to translate these principles into demonstrable practice. He had attended techUK's Digital Ethics Summit earlier that week, and he said the same theme kept recurring there: investment in AI must be accompanied by investment in AI assurance.
+[Jake Murphy](https://lnkd.in/p/eXF2NqGf), writing on LinkedIn on the day they were published, put the question exactly right. Ten principles. One fundamental question: how will we know they are being upheld? Principles alone do not constitute assurance, he wrote, and the next step must be to translate these principles into demonstrable practice. He had attended techUK's Digital Ethics Summit earlier that week, and he said the same theme kept recurring there: investment in AI must be accompanied by investment in AI assurance.
 
-He is right, and the reason he is right is that I have seen the same failure in three different forms. The first is oversight by invitation, Eva Russell's phrase. The checker can only check what the checked party offers up. The second is the passive human in the loop, a person who is nominally reviewing AI decisions but in practice is only approving them, because they have no time, no information and no incentive to actually check. The third is psychological safety, Mam Katty Njie's point: a human reviews every decision only works if that human can actually disagree.
+He is right, and the reason he is right is that I have seen the same failure in three different forms. The first is oversight by invitation, [Eva Russell](https://lnkd.in/p/eBYqyEH5)'s phrase. The checker can only check what the checked party offers up. The second is the passive human in the loop, a person who is nominally reviewing AI decisions but in practice is only approving them, because they have no time, no information and no incentive to actually check. The third is psychological safety, [Mam Katty Njie](https://lnkd.in/p/ewUQdAVb)'s point: a human reviews every decision only works if that human can actually disagree.
 
 The Dumfries House Principles are a test case for all three. A company can endorse every one of the ten principles and still fail every one of those tests. It can publish a statement about human accountability while its reviewers never override an AI recommendation. It can talk about transparency while no independent tester is allowed to choose what to test. It can celebrate education while its system is never tested with the young and disadvantaged people the principle names. None of that would be a lie. It would be governance theatre, however sincere.
 
@@ -29,6 +29,9 @@ Murphy ends his post with a question I want to keep. If we can measure the retur
 Links:
 
 - Ditchley Foundation, His Majesty The King convenes AI leaders: https://www.ditchley.com/news/his-majesty-the-king-convenes-ai-leaders-ditchley-facilitates
+- Jake Murphy, on LinkedIn, on the Dumfries House Principles: https://lnkd.in/p/eXF2NqGf
+- Eva Russell, on LinkedIn, on oversight by invitation: https://lnkd.in/p/eBYqyEH5
+- Mam Katty Njie, on LinkedIn, on psychological safety as an AI governance issue: https://lnkd.in/p/ewUQdAVb
 - My earlier post, Machine-readable marking, in practice: how SHEworks flags AI-generated answers: https://aibenar.dev/blog/2026-12-02-machine-readable-marking-in-practice/
 - ASEAN AI Governance Tracker: https://github.com/suhaimizainalshah/ASEAN-AI-Governance-Tracker
 
