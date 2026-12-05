@@ -105,6 +105,12 @@ h3{font:700 1.18rem/1.3 var(--serif);margin:0}
 .cta{display:inline-flex;align-items:center;gap:.45rem;margin-top:.35rem;padding:.72rem 1.2rem;border:1.5px solid var(--ledger);border-radius:10px;background:var(--ledger);color:var(--ledger-ink);text-decoration:none;font-weight:700;font-size:.98rem;transition:opacity .15s,transform .15s}
 .cta:hover{opacity:.92;text-decoration:none}
 
+/* Hero actions: the one action first, the trackers second (laws 3, 7, 13, 17) */
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.4rem;margin:1.6rem 0 0}
+.hero-actions .cta{margin-top:0}
+.hero-secondary{font-weight:700;font-size:.98rem;text-decoration:none}
+.hero-secondary:hover{text-decoration:underline}
+
 /* Trackers list */
 .works{list-style:none;margin:0;padding:0}
 .works li{padding:1.15rem 0;border-top:1px solid var(--rule)}
@@ -115,6 +121,17 @@ h3{font:700 1.18rem/1.3 var(--serif);margin:0}
 .works .item-links{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;margin:.55rem 0 0;font-size:.9rem;font-weight:600}
 .works .item-links a{text-decoration:none}
 .works .item-links a:hover{text-decoration:underline}
+
+/* Tracker stat figures: live proof, pulled out of the prose (laws 3, 6, 12) */
+.stats{display:flex;flex-wrap:wrap;gap:.35rem 2rem;list-style:none;margin:.75rem 0 0;padding:0}
+.stats li{display:flex;flex-direction:column;gap:.05rem}
+.stats strong{font:700 1.55rem/1.1 var(--serif);color:var(--ledger)}
+.stats span{font-size:.86rem;color:var(--muted)}
+
+/* Archived tracker: muted, reads as archive, not a live tracker (laws 11, 12) */
+.works li.archived{background:var(--band);border-radius:12px;padding:1.15rem 1.25rem}
+.works li.archived .title-link{color:var(--muted)}
+.works li.archived p{color:var(--muted)}
 
 /* Tools groups & cards */
 .group-label{font:700 .88rem/1.3 var(--sans);letter-spacing:.03em;text-transform:uppercase;color:var(--muted);margin:1.75rem 0 .85rem}
@@ -134,12 +151,21 @@ h3{font:700 1.18rem/1.3 var(--serif);margin:0}
 .tool-links a.repo-link{font-weight:600;color:var(--muted)}
 .tool-links a.repo-link:hover{color:var(--ink)}
 
+/* "More tools" disclosure: the four compliance tools show first (laws 5, 8, 13, 15) */
+details.more-tools{margin-top:1.75rem}
+details.more-tools summary{cursor:pointer}
+details.more-tools summary::marker{color:var(--gold)}
+details.more-tools .tool-grid{margin-top:.85rem}
+
 /* Contact */
 .contact-links{display:flex;flex-wrap:wrap;gap:.6rem 1.25rem;font-weight:700}
+.contact-links .cta{margin-top:0}
 
 /* Footer */
 footer{padding:2.25rem 0 4.5rem;color:var(--muted);font-size:.92rem}
 footer p{margin:.4rem 0;max-width:42rem}
+.foot-cta{margin:0 0 1.25rem}
+.foot-cta .cta{margin-top:0}
 
 /* Floating bottom-right jump controls */
 .jump-dock{position:fixed;right:max(1rem,env(safe-area-inset-right,0px) + 1rem);bottom:max(1rem,env(safe-area-inset-bottom,0px) + 1rem);z-index:30;display:flex;flex-direction:column;gap:.4rem;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border:1px solid var(--rule);border-radius:999px;padding:.3rem;box-shadow:0 8px 24px -8px rgba(0,0,0,.28)}
@@ -206,6 +232,10 @@ footer p{margin:.4rem 0;max-width:42rem}
   <p class="gram">Malay, adjective</p>
   <p class="sense">True; correct; right.</p>
   <p class="lede">Independent research, practical compliance guidance and on-device tools for AI governance and safety, based in London. Every claim is sourced so it can be checked, and every tool runs locally in your browser.</p>
+  <p class="hero-actions">
+    <a class="cta" href="/AI-Benar-Advisory/#contact">Book a free 20-minute call <span aria-hidden="true">&rarr;</span></a>
+    <a class="hero-secondary" href="#trackers">See the trackers <span aria-hidden="true">&rarr;</span></a>
+  </p>
 </div>
 
 <main id="main" class="wrap">
@@ -235,7 +265,12 @@ footer p{margin:.4rem 0;max-width:42rem}
     <ul class="works">
       <li>
         <a class="title-link" href="/ASEAN-AI-Governance-Tracker/">ASEAN AI Governance and Safety Tracker</a>
-        <p>Covers all eleven ASEAN members alongside AI safety and compute infrastructure: chips, data centres and verification mechanisms. Updated weekly. 69 incidents, 92 official responses, 104 instruments.</p>
+        <p>Covers all eleven ASEAN members alongside AI safety and compute infrastructure: chips, data centres and verification mechanisms. Updated weekly.</p>
+        <ul class="stats" aria-label="Tracker size">
+          <li><strong>69</strong><span>incidents</span></li>
+          <li><strong>92</strong><span>official responses</span></li>
+          <li><strong>104</strong><span>instruments</span></li>
+        </ul>
         <div class="item-links">
           <a href="/ASEAN-AI-Governance-Tracker/">Open tracker</a>
           <a href="https://github.com/suhaimizainalshah/ASEAN-AI-Governance-Tracker" target="_blank" rel="noopener noreferrer">Source code (GitHub)<span class="ext" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>
@@ -243,7 +278,12 @@ footer p{margin:.4rem 0;max-width:42rem}
       </li>
       <li>
         <a class="title-link" href="/EU-AI-Governance-Tracker/">EU AI Governance Tracker</a>
-        <p>Tracks incidents, national measures and regulatory implementation across the European Union and its 27 member states. Updated every two weeks. 18 incidents, 33 official responses, 68 instruments.</p>
+        <p>Tracks incidents, national measures and regulatory implementation across the European Union and its 27 member states. Updated every two weeks.</p>
+        <ul class="stats" aria-label="Tracker size">
+          <li><strong>18</strong><span>incidents</span></li>
+          <li><strong>33</strong><span>official responses</span></li>
+          <li><strong>68</strong><span>instruments</span></li>
+        </ul>
         <div class="item-links">
           <a href="/EU-AI-Governance-Tracker/">Open tracker</a>
           <a href="https://github.com/suhaimizainalshah/EU-AI-Governance-Tracker" target="_blank" rel="noopener noreferrer">Source code (GitHub)<span class="ext" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>
@@ -251,13 +291,17 @@ footer p{margin:.4rem 0;max-width:42rem}
       </li>
       <li>
         <a class="title-link" href="/MENAT-AI-Governance-Tracker/">MENAT AI Governance and Safety Tracker</a>
-        <p>Laws, drafts, strategies, new institutions, computing deals and incidents across 20 jurisdictions in the Middle East, North Africa and Türkiye, each with a source you can check. Updated monthly. 86 records across 20 jurisdictions.</p>
+        <p>Laws, drafts, strategies, new institutions, computing deals and incidents across 20 jurisdictions in the Middle East, North Africa and Türkiye, each with a source you can check. Updated monthly.</p>
+        <ul class="stats" aria-label="Tracker size">
+          <li><strong>86</strong><span>records</span></li>
+          <li><strong>20</strong><span>jurisdictions</span></li>
+        </ul>
         <div class="item-links">
           <a href="/MENAT-AI-Governance-Tracker/">Open tracker</a>
           <a href="https://github.com/suhaimizainalshah/MENAT-AI-Governance-Tracker" target="_blank" rel="noopener noreferrer">Source code (GitHub)<span class="ext" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>
         </div>
       </li>
-      <li>
+      <li class="archived">
         <a class="title-link" href="/ASEAN-AI-Governance-Atlas/">ASEAN AI Governance Atlas</a> <span class="badge">Archived</span>
         <p>An archived 2021–2025 map of AI readiness, milestones, incidents and hazards across ASEAN, from a research sprint at LSE IDEAS. Not updated: for current records, use the ASEAN tracker.</p>
         <div class="item-links">
@@ -275,7 +319,7 @@ footer p{margin:.4rem 0;max-width:42rem}
     <ul class="works">
       <li>
         <a class="title-link" href="/dissertation-flipbook/">Educational Stratification in the Rentier State</a>
-        <p>MSc International Social and Public Policy, LSE, awarded with Distinction. Dissertation: Educational Stratification in the Rentier State, a triple-difference analysis of TIMSS mathematics and science in Qatar and the UAE, 2011 to 2019, Distinction (73). At LSE IDEAS I coordinate Pakistan 2047, bringing together up to 20 expert thought leaders; it is private, and a similar foresight project for Singapore is public.</p>
+        <p>MSc International Social and Public Policy, LSE, awarded with Distinction, for a dissertation on educational stratification in Qatar and the UAE, a triple-difference analysis of TIMSS mathematics and science, 2011 to 2019, itself awarded Distinction (73); at LSE IDEAS I coordinate Pakistan 2047, bringing together up to 20 expert thought leaders.</p>
         <div class="item-links">
           <a href="/dissertation-flipbook/">Read the dissertation</a>
           <a href="/Singapore2065/">Singapore2065, a similar foresight project</a>
@@ -321,7 +365,7 @@ footer p{margin:.4rem 0;max-width:42rem}
         <img src="/assets/ai-benar-icon.png" alt="" width="56" height="56">
         <div class="tool-head">
           <h4 class="tool-title">AI Benar</h4>
-          <span class="badge">Chrome Extension</span>
+          <span class="badge">Chrome &amp; Firefox</span>
         </div>
         <p class="tool-sub">Privacy, AI Law and Security Checker</p>
         <p class="tool-desc">A passive privacy, EU AI Act and security checker for any website, plus a readiness navigator for schools, charities, NGOs and non-profits. Explains issues in plain language, maps which statutory sections may apply across Europe, Vietnam, South Korea and ASEAN, and shows how to fix them on your device.</p>
@@ -330,13 +374,14 @@ footer p{margin:.4rem 0;max-width:42rem}
           <a href="/AI-Benar-Advisory/">AI Benar Advisory</a>
           <a class="repo-link" href="https://github.com/suhaimizainalshah/ai-benar" target="_blank" rel="noopener noreferrer">Source code<span class="ext" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>
         </div>
+        <!-- Firefox (AMO) link to be added once the listing is live. -->
       </article>
 
       <article class="tool-card">
         <img src="/assets/ai-asli-icon.png" alt="" width="56" height="56">
         <div class="tool-head">
           <h4 class="tool-title">AI Asli</h4>
-          <span class="badge">Chrome Extension &amp; Classroom</span>
+          <span class="badge">Chrome &amp; Firefox · Classroom</span>
         </div>
         <p class="tool-sub">AI Text, Image and Video Checker</p>
         <p class="tool-desc">From the Malay <em>asli</em> (“genuine”). Highlights writing, images, GIFs and videos that are likely AI-generated, explains why on hover, and checks your own writing with tips to keep your natural voice. Runs entirely in your browser with no AI Asli servers, no accounts and no tracking.</p>
@@ -345,6 +390,7 @@ footer p{margin:.4rem 0;max-width:42rem}
           <a href="/ai-asli/classroom/">Classroom Activity</a>
           <a class="repo-link" href="https://github.com/suhaimizainalshah/ai-asli" target="_blank" rel="noopener noreferrer">Source code<span class="ext" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>
         </div>
+        <!-- Firefox (AMO) link to be added once the listing is live. -->
       </article>
 
       <article class="tool-card">
@@ -373,10 +419,25 @@ footer p{margin:.4rem 0;max-width:42rem}
           <a href="/AI-Benar-Advisory/tools/article-50-labelling-helper.html">Try the AI Hakikat Assistant</a>
         </div>
       </article>
+
+      <article class="tool-card">
+        <img src="/assets/selut-icon.png" alt="" width="56" height="56">
+        <div class="tool-head">
+          <h4 class="tool-title">Selut</h4>
+          <span class="badge">Firefox Add-on</span>
+        </div>
+        <p class="tool-sub">Privacy sludge checker</p>
+        <p class="tool-desc">How easy is it to say no to tracking? Selut checks consent banners, early tracking and the clicks to say no, on your device only.</p>
+        <div class="tool-links">
+          <a href="https://addons.mozilla.org/en-US/firefox/addon/selut-privacy-sludge-checker/" target="_blank" rel="noopener noreferrer">Add to Firefox<span class="ext" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>
+          <a class="repo-link" href="https://github.com/suhaimizainalshah/selut" target="_blank" rel="noopener noreferrer">Source code<span class="ext" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>
+        </div>
+      </article>
     </div>
 
-    <h3 class="group-label">Creative Studios, Documents &amp; Browser Utilities</h3>
-    <div class="tool-grid">
+    <details class="more-tools">
+      <summary class="group-label">More tools: creative studios, documents &amp; browser utilities</summary>
+      <div class="tool-grid">
       <article class="tool-card">
         <img src="/assets/little-light-lit-logo.jpg" alt="" width="56" height="56">
         <div class="tool-head">
@@ -445,7 +506,8 @@ footer p{margin:.4rem 0;max-width:42rem}
           <a class="repo-link" href="https://github.com/suhaimizainalshah/kutipat" target="_blank" rel="noopener noreferrer">Source code<span class="ext" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>
         </div>
       </article>
-    </div>
+      </div>
+    </details>
   </section>
 
   <section id="contact" aria-labelledby="h-contact">
@@ -453,8 +515,8 @@ footer p{margin:.4rem 0;max-width:42rem}
     <h2 id="h-contact">Contact</h2>
     <p class="intro">Suhaimi Zainal Shah, London.</p>
     <p class="contact-links">
+      <a class="cta" href="/AI-Benar-Advisory/#contact">Book a 20-minute call</a>
       <a href="mailto:suhaimizainalshah@gmail.com?subject=Re%3A%20AI%20Benar%20Advisory">Email</a>
-      <a href="/AI-Benar-Advisory/#contact">Book a 20-minute call</a>
       <a href="https://www.linkedin.com/in/suhaimizs/" rel="me" target="_blank">LinkedIn<span class="ext" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>
       <a href="https://github.com/suhaimizainalshah" rel="me" target="_blank">GitHub<span class="ext" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>
     </p>
@@ -462,6 +524,7 @@ footer p{margin:.4rem 0;max-width:42rem}
 </main>
 
 <footer id="bottom" class="wrap">
+  <p class="foot-cta"><a class="cta" href="/AI-Benar-Advisory/#contact">Book a free call <span aria-hidden="true">&rarr;</span></a></p>
   <nav class="foot-nav" aria-label="Site"><a href="/blog/">Blog</a><a href="/sitemap/">Site map</a><a href="/blog/subscribe/">Follow new posts</a></nav>
   <p>AI Benar Advisory is an independent practice, founded in London in 2026. It is not affiliated with ASEAN, the European Union or any government.</p>
   <p>This page sets no cookies. Visits are counted anonymously with GoatCounter, which records no personal data, and not at all if your browser sends Do Not Track or Global Privacy Control.</p>
