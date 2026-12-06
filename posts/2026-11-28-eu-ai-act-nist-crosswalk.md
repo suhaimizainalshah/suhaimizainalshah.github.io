@@ -1,9 +1,9 @@
 ---
 title: Mapping the EU AI Act to the US NIST AI framework: what a crosswalk reveals
-date: 2026-11-28
+date: 2026-12-06
 summary: A side-by-side reading of the EU AI Act’s obligations for high-risk AI and the US NIST AI Risk Management Framework, now extended to ASEAN, the Gulf states, South Korea, Vietnam and Singapore, with what overlaps, what doesn’t, and what the new 2027 dates mean.
 ---
-*Updated 6 December 2026: this post now adds crosswalks for ASEAN, the Gulf states, South Korea, Vietnam and Singapore. The ISO/IEC 42001 clause references are still to come.*
+*Updated 6 December 2026: this is an updated version of the post first published on 28 November 2026, now with crosswalks for ASEAN, the Gulf states, South Korea, Vietnam and Singapore. The ISO/IEC 42001 clause references are still to come.*
 
 Organisations that develop or use artificial intelligence across Europe and the United States face two quite different rulebooks. In the European Union, the AI Act is binding law. In the United States, the most widely cited reference is a voluntary framework. A reasonable question follows: does an organisation need two separate compliance programmes, or can one serve both? This post sets out what a first comparison of the two suggests, and introduces the [AI Benar crosswalk](/AI-Benar-Advisory/crosswalk.html) on which it is based.
 
