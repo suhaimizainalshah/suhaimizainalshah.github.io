@@ -2,6 +2,8 @@
 
 The front page of AI Benar Advisory. It links to the advisory, the governance trackers and the private, on-device tools, each maintained in its own repository.
 
+**Not a law firm, not legal advice.** AI Benar Advisory provides compliance and governance support, not legal advice. Where a client needs a legal opinion, they should consult a qualified lawyer in the relevant country.
+
 This repository is named **`suhaimizainalshah.github.io`**. When configured with the custom domain `aibenar.dev` (Settings → Pages), every other GitHub Pages site on this account moves under it automatically (for example, `aibenar.dev/ASEAN-AI-Governance-Tracker/`), and existing `github.io` links redirect.
 
 - `index.html`: the home page, linking to the advisory, trackers, Chrome extensions, web tools and source repositories.
@@ -36,3 +38,7 @@ No cookies and no external fonts. Visits are counted anonymously with GoatCounte
 ## How the sites connect
 The logo goes to the top of this page. Each tracker's name and logo go back to its own starting view, and its **AI Benar home** link comes back here.
 Links to your own sites use short addresses (`/little-light-lit/`), so they work on both github.io and aibenar.dev. Outside sites open in a new tab, marked ↗.
+
+## Licence
+
+The code in this repository is released under the MIT Licence; see [LICENSE](LICENSE). The site text is the author's own words.
