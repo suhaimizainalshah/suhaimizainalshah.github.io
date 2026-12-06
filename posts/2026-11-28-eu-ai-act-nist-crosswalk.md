@@ -1,8 +1,10 @@
 ---
 title: Mapping the EU AI Act to the US NIST AI framework: what a crosswalk reveals
 date: 2026-11-28
-summary: A side-by-side reading of the EU AI Act’s obligations for high-risk AI and the US NIST AI Risk Management Framework, with what overlaps, what doesn’t, and what the new 2027 dates mean.
+summary: A side-by-side reading of the EU AI Act’s obligations for high-risk AI and the US NIST AI Risk Management Framework, now extended to ASEAN, the Gulf states, South Korea, Vietnam and Singapore, with what overlaps, what doesn’t, and what the new 2027 dates mean.
 ---
+*Updated 6 December 2026: this post now adds crosswalks for ASEAN, the Gulf states, South Korea, Vietnam and Singapore. The ISO/IEC 42001 clause references are still to come.*
+
 Organisations that develop or use artificial intelligence across Europe and the United States face two quite different rulebooks. In the European Union, the AI Act is binding law. In the United States, the most widely cited reference is a voluntary framework. A reasonable question follows: does an organisation need two separate compliance programmes, or can one serve both? This post sets out what a first comparison of the two suggests, and introduces the [AI Benar crosswalk](/AI-Benar-Advisory/crosswalk.html) on which it is based.
 
 ## Two frameworks, briefly
@@ -26,7 +28,24 @@ In July 2026, the **Digital Omnibus on AI** (Regulation (EU) 2026/1744) amended 
 ## Limits of this comparison
 The matches in the crosswalk are made at the level of NIST’s categories, and in my own words. They indicate where to look, not that meeting one requirement satisfies the other. Whether, and how, the AI Act applies to a particular system depends on its facts. The crosswalk is practical compliance guidance, not legal advice, and is published as a dated beta so that it can be corrected and extended.
 
+## The crosswalk, extended
+
+The comparison above covers the EU and the US. The same exercise now extends to five more regions, chosen because they are the ones my advisory work and the trackers cover. The pattern is worth stating before the detail: **only South Korea and Vietnam have binding horizontal AI laws.** Everywhere else in this set governs through voluntary frameworks, with data protection law doing the binding work.
+
+| Region | Status | Risk approach | Transparency and labelling | Enforcement |
+|---|---|---|---|---|
+| ASEAN | Voluntary [Guide on AI Governance and Ethics](https://asean.org/wp-content/uploads/2024/02/ASEAN-Guide-on-AI-Governance-and-Ethics_beautified_201223_v2.pdf) (Feb 2024) | Risk-based; human in, over or out of the loop by risk | Disclose AI use; no labelling duty | None; member-state law applies |
+| UAE | No federal AI law; strategy and voluntary charter | None at federal level; DIFC uses data-protection risk | Guidance only | PDPL (UAE Data Office); DIFC Commissioner in the free zone |
+| Saudi Arabia | No AI law; SDAIA ethics principles (May 2025) | Four tiers: little or no, limited, high, unacceptable | Principle-level; deepfake guidance on watermarking | PDPL, enforceable since Sep 2024; no fines under the principles |
+| Qatar | No unified AI law; voluntary principles (2024) | Risk-based classification in the draft national policy | Guidance only | PDPL (2016); central bank guideline binds licensed financial firms |
+| South Korea | Binding law: AI Basic Act, in force 22 Jan 2026 | High-impact AI in ten listed areas | Binding: tell users AI is used; label realistic synthetic media | MSIT; fines capped at KRW 30 million; at least a one-year grace period |
+| Vietnam | Binding law: [Law on AI](https://www.vietnam.vn/en/dua-luat-tri-tue-nhan-tao-vao-cuoc-song-lap-khung-quan-tri-toan-dien-cho-ai), in force 1 Mar 2026 | Three tiers (high, medium, low); providers self-classify | Binding: machine-readable marking of AI-generated audio, images and video | Ministry of Science and Technology; penalty levels set by the Government |
+| Singapore | No AI statute; voluntary frameworks (2020, GenAI 2024) | Proportionate, not tiered by law | Guidance: content provenance is one of nine GenAI dimensions | None for the frameworks; PDPA is the binding layer; AI Verify tests voluntarily |
+
+Three things stand out. **First, the Gulf states are the mirror image of the EU.** None of the UAE, Saudi Arabia or Qatar has a comprehensive AI act, and claims of a "UAE AI Act" appear only on low-authority sites, not in any official channel. What binds is data protection law and, in the financial zones, the regulator: the DIFC's Regulation 10 and the Qatar Central Bank's AI guideline. **Second, the two binding laws are the closest to the EU, and still different.** South Korea's AI Basic Act runs on a stated minimum-regulation principle: high-impact systems carry duties, but there is no mandatory pre-market conformity assessment, only self-review and supervision after the fact. Vietnam's Law on AI is the closer analogue: high-risk systems need a conformity assessment, and its machine-readable marking duty for AI-generated audio, images and video is the nearest match to Article 50 anywhere outside the EU. **Third, transparency and labelling is the one duty that appears in every regime in this table**, binding only in South Korea and Vietnam, guidance everywhere else. No regime outside the EU has the AI Act's conformity-assessment, declaration, CE-marking and registration machinery, which is the same gap the original comparison found for NIST.
+
 ## Next steps
-The crosswalk will next add ISO/IEC 42001 clause references, then guidance from ASEAN and rules from the Gulf states, drawing on the records in the [ASEAN](/ASEAN-AI-Governance-Tracker/) and [MENAT](/MENAT-AI-Governance-Tracker/) trackers. Comparing regimes across regions, rather than one at a time, is where I believe such a map can be most useful.
+
+The ASEAN and Gulf step promised above is now done, in the table above, along with South Korea, Vietnam and Singapore. What remains is the ISO/IEC 42001 clause references, and then the same treatment for the remaining tracker regions as their laws land.
 
 [Read the AI Benar crosswalk (beta)](/AI-Benar-Advisory/crosswalk.html).

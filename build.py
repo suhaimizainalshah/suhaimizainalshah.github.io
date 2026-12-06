@@ -92,7 +92,21 @@ def inline(t):
 
 
 def markdown(md):
-    out, para, items, quote = [], [], [], []
+    out, para, items, quote, table = [], [], [], [], []
+
+    def render_table(rows):
+        def cells(line):
+            return [c.strip() for c in line.strip().strip("|").split("|")]
+        def is_sep(line):
+            cs = cells(line)
+            return len(cs) >= 1 and all(re.fullmatch(r":?-{3,}:?", c) for c in cs)
+        if len(rows) < 2 or not is_sep(rows[1]):
+            return "<p>" + inline(" ".join(rows)) + "</p>"
+        head = cells(rows[0])
+        h = "<table><thead><tr>" + "".join(f"<th>{inline(c)}</th>" for c in head) + "</tr></thead><tbody>"
+        for r in rows[2:]:
+            h += "<tr>" + "".join(f"<td>{inline(c)}</td>" for c in cells(r)) + "</tr>"
+        return h + "</tbody></table>"
 
     def flush():
         if para:
@@ -101,10 +115,18 @@ def markdown(md):
             out.append("<ul>" + "".join(f"<li>{inline(i)}</li>" for i in items) + "</ul>"); items.clear()
         if quote:
             out.append("<blockquote><p>" + inline(" ".join(quote)) + "</p></blockquote>"); quote.clear()
+        if table:
+            out.append(render_table(table)); table.clear()
     for line in md.splitlines():
         s = line.strip()
         if not s:
             flush(); continue
+        if s.startswith("|"):
+            if para or items or quote:
+                flush()
+            table.append(s); continue
+        if table:
+            flush()
         m = re.match(r"^(#{2,3})\s+(.*)", s)
         if m:
             flush(); n = len(m.group(1)); out.append(f"<h{n}>{inline(m.group(2))}</h{n}>"); continue
