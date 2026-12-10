@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&quot;Benar Tanya: ask an AI about the trackers&quot; | AI Benar</title>
+<meta name="description" content="&quot;Benar Tanya is a public MCP server over the ASEAN, EU and MENAT AI governance trackers. It answers questions from verified records, with the source attached, or it stays silent. It costs nothing to run.&quot;">
+<meta name="theme-color" content="#1b5e4f">
+<link rel="canonical" href="https://aibenar.dev/blog/2026-12-06-benar-tanya-ask-an-ai-about-the-trackers/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Benar Advisory">
+<meta property="og:title" content="&quot;Benar Tanya: ask an AI about the trackers&quot;">
+<meta property="og:description" content="&quot;Benar Tanya is a public MCP server over the ASEAN, EU and MENAT AI governance trackers. It answers questions from verified records, with the source attached, or it stays silent. It costs nothing to run.&quot;">
+<meta property="og:url" content="https://aibenar.dev/blog/2026-12-06-benar-tanya-ask-an-ai-about-the-trackers/">
+<meta property="og:image" content="https://aibenar.dev/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="AI Benar blog" href="/blog/feed.xml">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/" aria-label="AI Benar Advisory, home">
+      <svg viewBox="0 0 128 128" aria-hidden="true">
+        <rect width="128" height="128" rx="30" fill="#1B5E4F"/>
+        <circle cx="64" cy="64" r="35" fill="none" stroke="#F7F8F6" stroke-width="7"/>
+        <g stroke="#F7F8F6" stroke-width="7" stroke-linecap="round">
+          <path d="M64 15v12M64 101v12M15 64h12M101 64h12"/>
+        </g>
+        <path transform="translate(0 -4)" fill="#C9A227" d="M70.6 47.6c-1.6-3-4.2-4.6-7.3-4.6-3.9 0-6.5 2.3-6.5 5.4 0 3.3 2.7 4.9 7.6 6.8 6.6 2.6 10.6 5.4 10.6 10.9 0 3.2-1.6 5.9-4.4 7.6 2 1.6 3.1 3.7 3.1 6.4 0 6.1-5.2 10.1-12.1 10.1-5.9 0-10.3-2.8-12.2-7.4l6.1-2.6c1 2.6 3.2 4.1 6 4.1 3.2 0 5.3-1.6 5.3-4.2 0-2.9-2.4-4.3-7.4-6.3-6.8-2.7-10.8-5.6-10.8-11.2 0-3.3 1.6-5.9 4.5-7.5-2-1.6-3.1-3.8-3.1-6.6 0-5.8 4.9-9.9 11.5-9.9 5.5 0 9.4 2.4 11.4 6.6zM58.3 60.9c-1.7.9-2.6 2.2-2.6 3.8 0 2.4 1.8 3.7 6 5.4 2.5 1 4.5 1.9 6 2.8 1.6-.9 2.5-2.2 2.5-3.8 0-2.5-2-3.8-6.1-5.5-2.3-.9-4.3-1.8-5.8-2.7z"/>
+      </svg>
+      <span>AI Benar <em>Advisory</em></span>
+    </a>
+    <nav class="top-nav" aria-label="Page sections">
+      <a href="/#advisory">Advisory</a>
+      <a href="/#trackers">Trackers</a>
+      <a href="/#tools">Tools</a>
+      <a href="/#contact">Contact</a>
+      <a href="/blog/" aria-current="page">Blog</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+<article class="post"><p class="eyebrow">Blog</p><h1 class="post-title">&quot;Benar Tanya: ask an AI about the trackers&quot;</h1><p class="meta"><time datetime="2026-12-10">10 December 2026</time></p>
+<p>I keep three AI governance trackers. The ASEAN one lists 74 incidents, 100 responses and 112 instruments. The EU one has 18, 33 and 68. The MENAT one has 86 records across 20 jurisdictions. They are public, they are verified, and almost nobody reads them. A JSON file is not something a person opens to answer a question. People ask in plain language: what happened with deepfake scams in Singapore? Ask a chatbot and the usual result is confident, fluent and half invented.</p>
+<p>Benar Tanya is my answer to that. The name is Malay for to ask, and it pairs with AI Jawab, my other tool, which answers questionnaires. It is a public MCP server: a small service any AI app can query. It knows three things: how to search the trackers, how to fetch one record by its id, and how to report the live counts. It has no model of its own. Your model's words, the tracker's facts. That split is the whole design.</p>
+<p>The rule it lives by is cite or stay silent. Every answer has to come from a verified tracker record, with the source attached, or the server says exactly one sentence, "No matching record in the trackers," and stops. There is no browsing, no guessing, no filling in from training data. Silence is a feature, not a failure mode. A tracker that invents a law is worse than a tracker that admits it has no record.</p>
+<p>I connected it to Perplexity first, because that is where I could test it without asking an admin. The connector page states the promise in one line: every answer comes from a verified tracker record with its source, or it stays silent. Perplexity lists the three tools under Read-only tools. The server can only read; it cannot change anything.</p>
+<p><figure><img src="/assets/benar-tanya-perplexity-connector.png" alt="The Benar Tanya connector in Perplexity: Connected, with the three tools under Read-only tools, all allowed."><figcaption>The Benar Tanya connector in Perplexity: Connected, with the three tools under Read-only tools, all allowed.</figcaption></figure></p>
+<p>Then I asked it questions. The first was the obvious one: what does the ASEAN tracker say about deepfake scams in Singapore? It came back with three verified incidents, the police response that recovered US$499,000, and the Scams (Countermeasures) Act 2026, each with its source, and it added, unprompted, that the tracker does not link that law to the cases.</p>
+<p>The second question was harder, and it convinced me the idea works. I asked how deepfake management differs across the EU, ASEAN and MENAT. It searched all three trackers and summarised the differences in a table: one binding law for the whole EU, country by country elsewhere, labelling required EU-wide and only in Vietnam in ASEAN. Then the caveat that matters most: the comparison only covers what the trackers record, and the MENAT tracker has far fewer deepfake records than the other two.</p>
+<p><figure><img src="/assets/benar-tanya-perplexity-answer.png" alt="Asked how deepfake management differs across the EU, ASEAN and MENAT, Benar Tanya compared all three trackers in a table, then noted the MENAT tracker has far fewer deepfake records."><figcaption>Asked how deepfake management differs across the EU, ASEAN and MENAT, Benar Tanya compared all three trackers in a table, then noted the MENAT tracker has far fewer deepfake records.</figcaption></figure></p>
+<p>Perplexity is only where I tested it. The server does not belong to Perplexity, or to any one company. MCP is an open standard, so the same server answers the same way in Claude, ChatGPT, VS Code, Cursor and anything else that speaks the protocol: one address, no account, no sign-in. That is the point of building on a standard instead of a single product. If one app changes its rules, the trackers are still there, and the server still answers from them.</p>
+<p>It costs nothing to run. It sits on Cloudflare Workers Free: no database, no paid bindings, nothing stored. Each question is answered from the trackers' public files, fetched fresh and cached for an hour. There is a fairness limit of 60 requests a minute per visitor, and a hard ceiling of 100,000 requests a day, after which requests fail. They are never billed, because there is no payment method attached to any of this. A free public research tool should not be able to surprise its owner with a bill.</p>
+<p>To use it, add this block to Claude Desktop, VS Code or Cursor, or add it as a custom connector in Perplexity:</p>
+<p>``<code>json { "mcpServers": { "benar-tanya": { "url": "https://benar-tanya.suhaimizainalshah.workers.dev/mcp" } } } </code>``</p>
+<p>VS Code and Cursor take the same block: add an MCP server with type <code>http</code> and the same URL. The live status page is at <a href="https://benar-tanya.suhaimizainalshah.workers.dev/" target="_blank" rel="noopener noreferrer">benar-tanya.suhaimizainalshah.workers.dev<span class="ext" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>.</p>
+<p>It will not do everything. It can only answer what is in the trackers, and the trackers have backlogs: 107 items waiting in ASEAN, 45 in the EU. A question about a case that has not been verified yet will come back silent, and that silence means the record is not there, not that nothing happened. It has no chat front end of its own: the model that writes the answers has to be paid for by someone, and that is a decision I have not made yet.</p>
+<p>Pull requests add the same block to all three tracker READMEs, so a reader who finds a tracker finds the server too. The next step is listing it in the official MCP Registry, the directory other directories read from. After that, the question is whether researchers actually use it. If you try it, tell me what you asked and what it said. The useful test of a tool like this is not whether it works in my hands. It is whether it answers honestly in yours.</p>
+<p class="meta"><a href="/blog/">More posts</a></p></article>
+</main>
+<footer id="bottom" class="wrap">
+  <nav class="foot-nav" aria-label="Site"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/sitemap/">Site map</a><a href="/blog/subscribe/">Follow new posts</a></nav>
+  <p>AI Benar Advisory is an independent practice, founded in London in 2026. It is not affiliated with ASEAN, the European Union or any government.</p>
+  <p>This page sets no cookies. Visits are counted anonymously with GoatCounter, which records no personal data, and not at all if your browser sends Do Not Track or Global Privacy Control.</p>
+</footer>
+<script>/* Anonymous visit counting with GoatCounter: no cookies, no personal data, and nothing at all if the browser sends Do Not Track or Global Privacy Control. */
+(function () { if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl || !/^https?:$/.test(location.protocol)) return;
+  var s = document.createElement('script'); s.async = true; s.src = 'https://gc.zgo.at/count.js'; s.setAttribute('data-goatcounter', 'https://suhaimizs.goatcounter.com/count'); document.head.appendChild(s); })();</script>
+</body>
+</html>
