@@ -80,8 +80,8 @@ h4.tool-title{margin:0}
 /* Dictionary lead */
 .entry{padding-block:3.25rem 0}
 .entry::after{content:"";display:block;border-bottom:1px solid var(--rule);margin-top:3rem}
-.headword{font:400 clamp(3.4rem,13vw,6.2rem)/.95 var(--serif);letter-spacing:-.02em;margin:0}
-.headword::after{content:"";display:block;width:4rem;height:3px;background:var(--gold-bright);margin-top:1.1rem}
+.headword{font:400 clamp(3.4rem,13vw,6.2rem)/.95 var(--serif);letter-spacing:-.02em;margin:0;width:max-content}
+.headword::after{content:"";display:block;width:100%;height:3px;background:var(--gold-bright);margin-top:1.1rem}
 .headword .syl{color:var(--gold-bright)}
 .gram{font-family:var(--serif);font-style:italic;color:var(--muted);margin:.85rem 0 0;font-size:1.15rem}
 .sense{font:1.55rem/1.35 var(--serif);margin:.55rem 0 0;max-width:30ch}
@@ -99,8 +99,8 @@ h3{font:700 1.18rem/1.3 var(--serif);margin:0}
 
 /* Trackers list */
 .works{list-style:none;margin:0;padding:0}
-.works li{padding:1.15rem 0;border-top:1px solid var(--rule)}
-.works li:first-child{border-top:0;padding-top:.2rem}
+.works>li{padding:1.15rem 0;border-top:1px solid var(--rule)}
+.works>li:first-child{border-top:0;padding-top:.2rem}
 .works a.title-link{font:700 1.18rem/1.3 var(--serif);text-decoration:none}
 .works a.title-link:hover{text-decoration:underline}
 .works p{margin:.35rem 0 0;color:var(--muted);max-width:41rem}
