@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benar Tanya — How it works</title>
+<style>
+  :root{
+    --paper:#f7f4ec; --card:#fffdf7; --ink:#1c2b21; --muted:#5a6b5e;
+    --green:#1d5c3f; --green-soft:#e3efe7; --gold:#b98a1e; --gold-soft:#f3e8c8;
+    --line:#d8d2c2; --shadow:0 2px 10px rgba(28,43,33,.08);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;font-size:16px}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 18px 40px}
+  header{border-bottom:3px solid var(--green);padding-bottom:14px;margin-bottom:6px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:34px;margin:0 0 4px;color:var(--green)}
+  h1 .dot{color:var(--gold)}
+  .sub{margin:0;color:var(--muted);font-size:17px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+  .chip{display:inline-block;background:var(--green-soft);color:var(--green);
+    border:1px solid #bcd8c6;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600}
+  .chip.gold{background:var(--gold-soft);color:#7a5c0e;border-color:#e3cf9a}
+  .hint{color:var(--muted);font-size:14px;margin:10px 0 18px}
+  .hint b{color:var(--ink)}
+
+  /* ---- flow ---- */
+  .flowwrap{position:relative}
+  .flow{display:grid;grid-template-columns:1fr 44px 1.25fr 44px 1fr;gap:0;align-items:stretch}
+  .col{display:flex;flex-direction:column;gap:12px}
+  .colhead{font-family:Georgia,serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--muted);text-align:center;margin:0 0 2px}
+  .colhead b{color:var(--green)}
+  .arrow{display:flex;align-items:center;justify-content:center;color:var(--gold);
+    font-size:30px;font-weight:700;user-select:none}
+  .node{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);
+    border-radius:12px;padding:12px 14px;cursor:pointer;box-shadow:var(--shadow);
+    transition:border-color .15s, box-shadow .15s, transform .15s;font:inherit;color:inherit}
+  .node:hover,.node:focus-visible{border-color:var(--green);box-shadow:0 4px 16px rgba(29,92,63,.18);outline:none}
+  .node.pinned{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft), var(--shadow)}
+  .node .t{font-weight:700;font-size:15px;display:block}
+  .node .d{font-size:13.5px;color:var(--muted);display:block;margin-top:2px}
+  .node .n{font-size:13px;color:var(--green);font-weight:700;display:block;margin-top:6px}
+  .hero{background:var(--green);color:#fff;border-color:var(--green)}
+  .hero .t{font-family:Georgia,serif;font-size:19px}
+  .hero .d{color:#cfe6d6}
+  .hero .url{font-size:13px;color:#ffe9a8;word-break:break-all;display:block;margin-top:6px}
+  .hero:hover,.hero:focus-visible{border-color:var(--gold)}
+  .toolrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .tool{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.45);color:#fff;
+    border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:600;cursor:pointer;font:inherit}
+  .tool:hover,.tool:focus-visible{background:rgba(255,255,255,.28);outline:none}
+  .tool.pinned{background:var(--gold);border-color:var(--gold);color:#241a00}
+  .rules{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .rule{background:rgba(255,255,255,.12);border:1px dashed rgba(255,255,255,.5);color:#eaf5ec;
+    border-radius:8px;padding:4px 9px;font-size:12.5px}
+  .stage{transition:box-shadow .3s, border-color .3s}
+  .stage.lit{border-color:var(--gold);box-shadow:0 0 0 4px var(--gold-soft), 0 4px 16px rgba(185,138,30,.25)}
+  #dot{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--gold);
+    border:3px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.35);left:0;top:0;
+    transform:translate(-50%,-50%);opacity:0;transition:left .55s ease, top .55s ease, opacity .3s;
+    pointer-events:none;z-index:5}
+
+  /* ---- gap strip ---- */
+  .gap{margin-top:22px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);
+    padding:14px 16px;box-shadow:var(--shadow)}
+  .gap h2{font-family:Georgia,serif;font-size:17px;margin:0 0 10px;color:var(--green)}
+  .gapflow{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;align-items:stretch;gap:0}
+  .gap .arrow{font-size:24px}
+  .gap .node{text-align:center}
+  .gap .node .t{font-size:14px}
+  .gapnote{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+  .gapnote b{color:var(--ink)}
+
+  /* ---- detail panel ---- */
+  .detail{margin-top:18px;border-left:4px solid var(--gold);background:var(--card);
+    border-radius:0 12px 12px 0;padding:14px 18px;box-shadow:var(--shadow);min-height:86px}
+  .detail h2{font-family:Georgia,serif;font-size:18px;margin:0 0 4px;color:var(--green)}
+  .detail p{margin:0;font-size:15px}
+  .detail .src{font-size:13px;color:var(--muted);margin-top:6px}
+
+  /* ---- demo ---- */
+  .demo{margin-top:22px;border:1.5px solid var(--green);border-radius:12px;background:var(--green-soft);
+    padding:16px 18px}
+  .demo h2{font-family:Georgia,serif;font-size:18px;margin:0 0 4px;color:var(--green)}
+  .demo p{margin:0 0 12px;font-size:14.5px}
+  .demobtns{display:flex;flex-wrap:wrap;gap:10px}
+  .demobtn{background:var(--green);color:#fff;border:none;border-radius:999px;padding:9px 16px;
+    font-size:14.5px;font-weight:600;cursor:pointer;font:inherit}
+  .demobtn:hover{background:#174a32}
+  .demobtn.alt{background:#fff;color:var(--green);border:1.5px solid var(--green)}
+  .demobtn.alt:hover{background:var(--green-soft)}
+  .result{margin-top:14px;background:#fff;border-radius:10px;border:1px solid var(--line);
+    padding:13px 15px;display:none}
+  .result.show{display:block}
+  .result h3{margin:0 0 4px;font-size:15.5px}
+  .result.ok h3{color:var(--green)}
+  .result.silent h3{color:#7a5c0e}
+  .result p{margin:0;font-size:14.5px}
+  .result code{background:#f0ece0;border-radius:5px;padding:1px 6px;font-size:13.5px}
+  .fine{font-size:12.5px;color:var(--muted);margin-top:10px}
+
+  footer{margin-top:24px;border-top:1px solid var(--line);padding-top:14px;font-size:14px}
+  footer .guards{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  footer .guards span{background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:3px 11px;font-size:13px}
+  footer a{color:var(--green);font-weight:600}
+  footer ul{margin:6px 0 0;padding-left:20px}
+  footer li{margin:3px 0}
+
+  @media (max-width:760px){
+    .flow{grid-template-columns:1fr}
+    .arrow{transform:rotate(90deg);padding:2px 0}
+    .gapflow{grid-template-columns:1fr}
+    .gap .arrow{transform:rotate(90deg);padding:2px 0}
+    h1{font-size:27px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Benar Tanya<span class="dot">.</span></h1>
+    <p class="sub">Ask an AI about the trackers. Every claim cites a record, or it stays silent.</p>
+    <div class="chips">
+      <span class="chip">Live: benar-tanya.suhaimizainalshah.workers.dev</span>
+      <span class="chip gold">Version 1.1.0</span>
+      <span class="chip">Public MCP server</span>
+    </div>
+  </header>
+
+  <p class="hint"><b>Hover</b> any box to see what it does. <b>Click</b> to pin it. <b>Try a sample question</b> below to watch the two paths: answered, and silent.</p>
+
+  <div class="flowwrap" id="flowwrap">
+    <div id="dot" aria-hidden="true"></div>
+    <div class="flow">
+      <div class="col stage" id="stage-client">
+        <p class="colhead"><b>1.</b> Who asks</p>
+        <button class="node" data-detail="client-perplexity">
+          <span class="t">Perplexity</span>
+          <span class="d">Asks in plain words, gets cited answers. Tested and working.</span>
+        </button>
+        <button class="node" data-detail="client-claude">
+          <span class="t">Claude and MCP Inspector</span>
+          <span class="d">The developer route for testing the server.</span>
+        </button>
+        <button class="node" data-detail="client-vscode">
+          <span class="t">VS Code and MCP clients</span>
+          <span class="d">Any app that speaks MCP can connect.</span>
+        </button>
+      </div>
+
+      <div class="arrow" aria-hidden="true">&#8594;</div>
+
+      <div class="col stage" id="stage-server">
+        <p class="colhead"><b>2.</b> Benar Tanya</p>
+        <button class="node hero" data-detail="server">
+          <span class="t">Benar Tanya MCP server</span>
+          <span class="d">Cloudflare Worker. Answers only from the three trackers, and only with citations.</span>
+          <span class="url">benar-tanya.suhaimizainalshah.workers.dev/mcp</span>
+          <span class="toolrow">
+            <span class="tool" data-detail="tool-search" role="button" tabindex="0">search_trackers</span>
+            <span class="tool" data-detail="tool-get" role="button" tabindex="0">get_record</span>
+            <span class="tool" data-detail="tool-status" role="button" tabindex="0">tracker_status</span>
+          </span>
+          <span class="rules">
+            <span class="rule">Cite or stay silent</span>
+            <span class="rule">60 requests a minute per IP</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="arrow" aria-hidden="true">&#8594;</div>
+
+      <div class="col stage" id="stage-tracker">
+        <p class="colhead"><b>3.</b> What it searches</p>
+        <button class="node" data-detail="tracker-asean">
+          <span class="t">ASEAN tracker</span>
+          <span class="d">All 11 ASEAN states plus regional action. Updated every Tuesday.</span>
+          <span class="n">74 incidents &middot; 100 responses &middot; 112 instruments</span>
+        </button>
+        <button class="node" data-detail="tracker-eu">
+          <span class="t">EU tracker</span>
+          <span class="d">25 of 27 member states. Updated on the 3rd Tuesday.</span>
+          <span class="n">18 incidents &middot; 33 responses &middot; 68 instruments</span>
+        </button>
+        <button class="node" data-detail="tracker-menat">
+          <span class="t">MENAT tracker</span>
+          <span class="d">20 jurisdictions. Updated on the 1st Tuesday.</span>
+          <span class="n">86 records</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="gap stage" id="stage-gap">
+      <h2>When there is no answer: the gap log</h2>
+      <div class="gapflow">
+        <button class="node" data-detail="gap-silent">
+          <span class="t">Silent answer</span>
+          <span class="d">&ldquo;No matching record in the trackers.&rdquo;</span>
+        </button>
+        <div class="arrow" aria-hidden="true">&#8594;</div>
+        <button class="node" data-detail="gap-d1">
+          <span class="t">D1 database</span>
+          <span class="d">benar-tanya-gaps. Query text only, no IP.</span>
+        </button>
+        <div class="arrow" aria-hidden="true">&#8594;</div>
+        <button class="node" data-detail="gap-report">
+          <span class="t">Monday GAPS.md</span>
+          <span class="d">Ranked by count, 09:00 Istanbul.</span>
+        </button>
+      </div>
+      <p class="gapnote"><b>Only the query text is kept.</b> No IP address, no user agent, no identifier. The most asked gaps show what the trackers should cover next.</p>
+    </div>
+  </div>
+
+  <div class="detail" id="detail" aria-live="polite">
+    <h2 id="detail-title">How to read this</h2>
+    <p id="detail-body">Hover over any box to see what it does. Click a box to keep its detail pinned here. The three tools inside the green card are clickable too.</p>
+  </div>
+
+  <div class="demo">
+    <h2>Try a sample question</h2>
+    <p>Watch the question travel through the diagram. One finds records, one finds nothing, and the server treats them differently.</p>
+    <div class="demobtns">
+      <button class="demobtn" id="btn-answered">What AI governance measures has Singapore introduced?</button>
+      <button class="demobtn alt" id="btn-silent">What are the AI governance rules for a Mars colony?</button>
+    </div>
+    <div class="result" id="result" aria-live="polite"></div>
+    <p class="fine">Illustration, not a live query. The real server answers through MCP, and the counts above are the live tracker totals as of 10 December 2026.</p>
+  </div>
+
+  <footer>
+    <div class="guards">
+      <span>Cite or stay silent</span>
+      <span>60 requests a minute per IP</span>
+      <span>No IP address logged</span>
+      <span>Cloudflare free tier: 100,000 requests a day, fails rather than bills</span>
+    </div>
+    <ul>
+      <li><a href="https://aibenar.dev/">Back to aibenar.dev home</a></li>
+      <li><a href="https://aibenar.dev/blog/2026-12-06-benar-tanya-ask-an-ai-about-the-trackers/">Read the launch post</a></li>
+      <li><a href="https://benar-tanya.suhaimizainalshah.workers.dev">Live status page</a></li>
+      <li><a href="https://github.com/suhaimizainalshah/ASEAN-AI-Governance-Tracker">ASEAN tracker</a> &middot; <a href="https://github.com/suhaimizainalshah/EU-AI-Governance-Tracker">EU tracker</a> &middot; <a href="https://github.com/suhaimizainalshah/MENAT-AI-Governance-Tracker">MENAT tracker</a></li>
+    </ul>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var details = {
+    "client-perplexity": ["Perplexity", "Asks Benar Tanya through MCP and gets answers with citations. Tested on 6 December 2026, it returned cited tracker answers. The most proven client so far."],
+    "client-claude": ["Claude and MCP Inspector", "The developer route for testing the server. MCP Inspector talks to the /mcp endpoint directly. His university Claude Pro plan blocks custom connectors, so this is a testing route rather than a daily one."],
+    "client-vscode": ["VS Code and MCP clients", "Any app that speaks MCP can connect. The server is public, so any compatible client can ask it about the three trackers."],
+    "server": ["Benar Tanya MCP server", "A public MCP server running on Cloudflare Workers, live at benar-tanya.suhaimizainalshah.workers.dev. Version 1.1.0. It answers only from the three trackers, and only with citations. It never answers from general knowledge."],
+    "tool-search": ["search_trackers", "Search all three trackers by keyword or topic. Returns matching records with their citations. This is the tool that answers most questions."],
+    "tool-get": ["get_record", "Fetch one record by its ID, for the full detail behind a search result."],
+    "tool-status": ["tracker_status", "Counts and freshness for each tracker, so a client can say how current the answer is."],
+    "tracker-asean": ["ASEAN AI Governance Tracker", "74 incidents, 100 responses, 112 instruments, backlog 107. All 11 ASEAN states plus regional action. Updated every Tuesday."],
+    "tracker-eu": ["EU AI Governance Tracker", "18 incidents, 33 responses, 68 instruments, backlog 45. 25 of 27 member states. Updated on the 3rd Tuesday of the month, and the 5th when there is one."],
+    "tracker-menat": ["MENAT AI Governance Tracker", "86 records across 20 jurisdictions. Updated on the 1st Tuesday of the month."],
+    "gap-silent": ["The silent answer", "When no record matches, the server replies with exactly: \u201cNo matching record in the trackers.\u201d It never guesses, and it never answers from general knowledge."],
+    "gap-d1": ["D1 gap log", "Silent queries are logged anonymously in the benar-tanya-gaps database. Only the query text, the tracker filter, a count and timestamps are kept. No IP address, no user agent, no identifier."],
+    "gap-report": ["Monday GAPS.md", "Every Monday at 09:00 Istanbul, a GitHub Action ranks the silent queries by count and commits GAPS.md to the repo. The most asked gaps show what the trackers should cover next."]
+  };
+  var defaultTitle = "How to read this";
+  var defaultBody = "Hover over any box to see what it does. Click a box to keep its detail pinned here. The three tools inside the green card are clickable too.";
+  var titleEl = document.getElementById("detail-title");
+  var bodyEl = document.getElementById("detail-body");
+  var pinned = null;
+
+  function showDetail(key){
+    var d = details[key];
+    if(!d) return;
+    titleEl.textContent = d[0];
+    bodyEl.textContent = d[1];
+  }
+  function showDefault(){
+    titleEl.textContent = defaultTitle;
+    bodyEl.textContent = defaultBody;
+  }
+  function clearPins(){
+    document.querySelectorAll(".pinned").forEach(function(el){ el.classList.remove("pinned"); });
+  }
+
+  document.querySelectorAll("[data-detail]").forEach(function(el){
+    el.addEventListener("mouseenter", function(){ if(!pinned) showDetail(el.getAttribute("data-detail")); });
+    el.addEventListener("focus", function(){ if(!pinned) showDetail(el.getAttribute("data-detail")); });
+    el.addEventListener("mouseleave", function(){ if(!pinned) showDefault(); });
+    el.addEventListener("click", function(e){
+      e.stopPropagation();
+      var key = el.getAttribute("data-detail");
+      if(pinned === key){ pinned = null; clearPins(); showDefault(); return; }
+      pinned = key; clearPins(); el.classList.add("pinned"); showDetail(key);
+    });
+    if(el.classList.contains("tool")){
+      el.addEventListener("keydown", function(e){
+        if(e.key === "Enter" || e.key === " "){ e.preventDefault(); el.click(); }
+      });
+    }
+  });
+
+  /* ---- sample question demo ---- */
+  var dot = document.getElementById("dot");
+  var wrap = document.getElementById("flowwrap");
+  var result = document.getElementById("result");
+  var sleep = function(ms){ return new Promise(function(r){ setTimeout(r, ms); }); };
+
+  function moveDotTo(el){
+    var w = wrap.getBoundingClientRect();
+    var r = el.getBoundingClientRect();
+    dot.style.left = (r.left - w.left + r.width / 2) + "px";
+    dot.style.top = (r.top - w.top + r.height / 2) + "px";
+  }
+  function light(id){
+    document.querySelectorAll(".stage.lit").forEach(function(s){ s.classList.remove("lit"); });
+    var s = document.getElementById(id);
+    if(s) s.classList.add("lit");
+    return s;
+  }
+  function unlight(){
+    document.querySelectorAll(".stage.lit").forEach(function(s){ s.classList.remove("lit"); });
+  }
+
+  async function runDemo(kind){
+    result.className = "result";
+    result.innerHTML = "";
+    dot.style.opacity = "1";
+    var client = document.getElementById("stage-client");
+    var server = document.getElementById("stage-server");
+    var tracker = document.getElementById("stage-tracker");
+    var gap = document.getElementById("stage-gap");
+    moveDotTo(client); light("stage-client");
+    await sleep(650);
+    moveDotTo(server); light("stage-server");
+    await sleep(650);
+    if(kind === "answered"){
+      moveDotTo(tracker); light("stage-tracker");
+      await sleep(650);
+      moveDotTo(server); light("stage-server");
+      await sleep(500);
+      result.className = "result show ok";
+      result.innerHTML = "<h3>Answered, with citations</h3><p>The ASEAN tracker holds Singapore\u2019s AI governance records, so this question finds matches. The server replies with a short summary, and every claim points to a tracker record. If it could not cite a claim, it would leave that claim out.</p>";
+    } else {
+      moveDotTo(gap); light("stage-gap");
+      await sleep(650);
+      result.className = "result show silent";
+      result.innerHTML = "<h3>Silent, and logged as a gap</h3><p>No record matches a Mars colony, so the server replies with exactly: <code>No matching record in the trackers.</code> The question is logged anonymously to the gap log, query text only, and it will appear in Monday\u2019s GAPS.md if people keep asking it.</p>";
+    }
+    await sleep(900);
+    dot.style.opacity = "0";
+    unlight();
+  }
+
+  document.getElementById("btn-answered").addEventListener("click", function(){ runDemo("answered"); });
+  document.getElementById("btn-silent").addEventListener("click", function(){ runDemo("silent"); });
+})();
+</script>
+</body>
+</html>
