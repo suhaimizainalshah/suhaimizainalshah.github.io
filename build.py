@@ -28,6 +28,7 @@ PAGES = [
     ("AI Benar", "Home", "/", "Independent AI governance research, practical compliance guidance and private, on-device tools, from London.", True),
     ("AI Benar", "Blog", "/blog/", "Notes on AI governance and safety, the trackers and the tools.", True),
     ("AI Benar", "AI Governance Portfolio", "/portfolio/", "Governing AI in practice: five real pieces of work, mapped to NIST AI RMF, ISO/IEC 42001 and the EU AI Act.", True),
+    ("AI Benar", "Benar Tanya: how it works", "/benar-tanya/architecture.html", "An interactive diagram: how a question travels from an app, through the MCP server, to the three trackers, and what happens when there is no answer.", True),
     ("AI Benar", "Follow new posts", "/blog/subscribe/", "How to follow the blog in a feed reader.", True),
     ("AI Benar", "Site map", "/sitemap/", "Every page on aibenar.dev, and what each one is for.", True),
     ("Advisory", "AI Benar Advisory", "/AI-Benar-Advisory/", "Practical AI, data protection and security compliance across Europe, Asia and the Arab Gulf, in English, Malay and Bahasa Indonesia.", True),

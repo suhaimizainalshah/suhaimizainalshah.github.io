@@ -8,6 +8,8 @@ I keep three AI governance trackers. The ASEAN one lists 74 incidents, 100 respo
 
 Benar Tanya is my answer to that. The name is Malay for to ask, and it pairs with AI Jawab, my other tool, which answers questionnaires. It is a public MCP server: a small service any AI app can query. It knows three things: how to search the trackers, how to fetch one record by its id, and how to report the live counts. It has no model of its own. Your model's words, the tracker's facts. That split is the whole design.
 
+If you would rather see the picture than the paragraph, there is an interactive diagram that shows how a question travels from an app, through the server, to the trackers, and what happens when there is no answer: [how Benar Tanya works](/benar-tanya/architecture.html).
+
 The rule it lives by is cite or stay silent. Every answer has to come from a verified tracker record, with the source attached, or the server says exactly one sentence, "No matching record in the trackers," and stops. There is no browsing, no guessing, no filling in from training data. Silence is a feature, not a failure mode. A tracker that invents a law is worse than a tracker that admits it has no record.
 
 I connected it to Perplexity first, because that is where I could test it without asking an admin. The connector page states the promise in one line: every answer comes from a verified tracker record with its source, or it stays silent. Perplexity lists the three tools under Read-only tools. The server can only read; it cannot change anything.

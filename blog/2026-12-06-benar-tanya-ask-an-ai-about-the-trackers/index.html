@@ -47,6 +47,7 @@
 <article class="post"><p class="eyebrow">Blog</p><h1 class="post-title">&quot;Benar Tanya: ask an AI about the trackers&quot;</h1><p class="meta"><time datetime="2026-12-10">10 December 2026</time></p>
 <p>I keep three AI governance trackers. The ASEAN one lists 74 incidents, 100 responses and 112 instruments. The EU one has 18, 33 and 68. The MENAT one has 86 records across 20 jurisdictions. They are public, they are verified, and almost nobody reads them. A JSON file is not something a person opens to answer a question. People ask in plain language: what happened with deepfake scams in Singapore? Ask a chatbot and the usual result is confident, fluent and half invented.</p>
 <p>Benar Tanya is my answer to that. The name is Malay for to ask, and it pairs with AI Jawab, my other tool, which answers questionnaires. It is a public MCP server: a small service any AI app can query. It knows three things: how to search the trackers, how to fetch one record by its id, and how to report the live counts. It has no model of its own. Your model's words, the tracker's facts. That split is the whole design.</p>
+<p>If you would rather see the picture than the paragraph, there is an interactive diagram that shows how a question travels from an app, through the server, to the trackers, and what happens when there is no answer: <a href="/benar-tanya/architecture.html">how Benar Tanya works</a>.</p>
 <p>The rule it lives by is cite or stay silent. Every answer has to come from a verified tracker record, with the source attached, or the server says exactly one sentence, "No matching record in the trackers," and stops. There is no browsing, no guessing, no filling in from training data. Silence is a feature, not a failure mode. A tracker that invents a law is worse than a tracker that admits it has no record.</p>
 <p>I connected it to Perplexity first, because that is where I could test it without asking an admin. The connector page states the promise in one line: every answer comes from a verified tracker record with its source, or it stays silent. Perplexity lists the three tools under Read-only tools. The server can only read; it cannot change anything.</p>
 <p><figure><img src="/assets/benar-tanya-perplexity-connector.png" alt="The Benar Tanya connector in Perplexity: Connected, with the three tools under Read-only tools, all allowed."><figcaption>The Benar Tanya connector in Perplexity: Connected, with the three tools under Read-only tools, all allowed.</figcaption></figure></p>
@@ -63,9 +64,10 @@
 <p class="meta"><a href="/blog/">More posts</a></p></article>
 </main>
 <footer id="bottom" class="wrap">
-  <nav class="foot-nav" aria-label="Site"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/sitemap/">Site map</a><a href="/blog/subscribe/">Follow new posts</a></nav>
+  <nav class="foot-nav" aria-label="Site"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/portfolio/">Portfolio</a><a href="/sitemap/">Site map</a><a href="/blog/subscribe/">Follow new posts</a></nav>
   <p>AI Benar Advisory is an independent practice, founded in London in 2026. It is not affiliated with ASEAN, the European Union or any government.</p>
   <p>This page sets no cookies. Visits are counted anonymously with GoatCounter, which records no personal data, and not at all if your browser sends Do Not Track or Global Privacy Control.</p>
+  <p>Set in Fraunces and system sans. Built by hand.</p>
 </footer>
 <script>/* Anonymous visit counting with GoatCounter: no cookies, no personal data, and nothing at all if the browser sends Do Not Track or Global Privacy Control. */
 (function () { if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl || !/^https?:$/.test(location.protocol)) return;
