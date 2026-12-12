@@ -9,8 +9,15 @@
   var LAT = CITIES[0].lat, LON = CITIES[0].lon, R = Math.PI / 180, W = 1600, H = 900;
   var CX = W * 0.68, CY = H * 0.16, SCALE = W * 0.47;          // the zenith sits upper right; the horizon lies well beyond the frame
   var REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Malay names for a few well-known star patterns (please check before publishing)
-  var MALAY = { 'Orion': 'Bintang Tiga, for its belt', 'Scorpius': 'Bintang Kala', 'Ursa Major': 'Bintang Biduk' };
+  // Malay names for a few well-known star patterns, confirmed by a native speaker (December 2026).
+  // Bintang Biduk is strictly an asterism: the seven brightest stars of Ursa Major, the Big Dipper.
+  // Each pattern is found by one of its stars: Alnilam (the middle of Orion's belt), Antares (Scorpius) and Dubhe (the Big Dipper).
+  var MALAY = [
+    { star: 'Alnilam', text: 'Orion, known in Malay as Belantik or Waluku, with its belt, Bintang Tiga' },
+    { star: 'Antares', text: 'Scorpius, known in Malay as Bintang Kala' },
+    { star: 'Dubhe', text: 'the Big Dipper, known in Malay as Bintang Biduk' }
+  ];
+  MALAY.forEach(function (m) { for (var k in SKY.n) if (SKY.n[k][0] === m.star) m.i = +k; });
 
   function days(t) { return t / 86400000 + 2440587.5 - 2451545.0; }
   function lst(d) { return ((280.46061837 + 360.98564736629 * d + LON) % 360 + 360) % 360; }
@@ -65,10 +72,13 @@
     if (note && best) {
       var t = new Intl.DateTimeFormat('en-GB', { timeZone: pick.city.tz, hour: '2-digit', minute: '2-digit' }).format(now);
       var zone = pick.city.name === 'Singapore' ? 'Singapore time' : new Intl.DateTimeFormat('en-GB', { timeZone: pick.city.tz, timeZoneName: 'short' }).formatToParts(now).filter(function (x) { return x.type === 'timeZoneName'; })[0].value;
-      var malay = MALAY[best.con] ? ' (in Malay, ' + MALAY[best.con] + ')' : '';
+      // a Malay star pattern well above the horizon (the highest, if more than one is up)
+      var up = MALAY.filter(function (m) { return m.i != null; }).map(function (m) { var a = altaz(SKY.s[m.i][0], SKY.s[m.i][1], L); return { text: m.text, alt: a[0] }; })
+        .filter(function (m) { return m.alt > 12; }).sort(function (a, b) { return b.alt - a.alt; })[0];
+      var malay = up ? ' Also in view: ' + up.text + '.' : '';
       var why = !pick.chosen && pick.city.name === 'Singapore' && pick.dark ? ', where it is night while London has daylight' : '';
       var lead = 'Right now: the sky over ' + pick.city.name + ' at ' + t + ' ' + zone + why + '. ';
-      var star = 'The brightest star above the horizon is ' + best.name + ', in ' + best.con + malay + '.';
+      var star = 'The brightest star above the horizon is ' + best.name + ', in ' + best.con + '.' + malay;
       var day = pick.dark ? '' : pick.chosen ? ' It is daylight in ' + pick.city.name + ' just now, so these stars are hidden by the sun.' : ' It is daylight in both London and Singapore just now, so these stars are hidden by the sun.';
       note.textContent = lead + star + day;
     }
