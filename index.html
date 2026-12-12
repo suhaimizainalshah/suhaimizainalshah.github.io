@@ -217,8 +217,107 @@ footer p{margin:.4rem 0;max-width:42rem}
 .trio a{font-weight:600}
 @media (max-width:760px){.trio{grid-template-columns:1fr}}
 </style>
+<style id="refine">
+/* ===== Refinement (December 2026): the gold dot as signature, a background field behind the hero, quieter chrome ===== */
+:root{
+  --ledger-deep:#0f3d33;           /* extended palette: deep ledger, for depth behind the hero */
+  --sea:#2f8f7a;                   /* sea glass, the secondary green (light mode) */
+  --brass-mist:#f3ead0;            /* soft gold surfaces */
+  --field-line:rgba(27,94,79,.075);
+  --field-major:rgba(27,94,79,.12);
+  --field-glow:rgba(201,162,39,.16);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --glow:.8;                       /* glow strength, 0 to 1; visitors can change it in the sky panel */
+}
+@media (prefers-color-scheme:dark){
+  :root{--ledger-deep:#0b2a23;--sea:#63c3a9;--brass-mist:#2c2816;
+        --field-line:rgba(99,195,169,.06);--field-major:rgba(99,195,169,.1);--field-glow:rgba(226,193,90,.12)}
+}
+body{position:relative;isolation:isolate}
+
+/* Background field: sits behind the hero, fades out before the first section ends */
+.field{position:absolute;inset:0 0 auto 0;height:min(1100px,150vh);z-index:-1;pointer-events:none;overflow:hidden;
+  -webkit-mask-image:linear-gradient(#000 0 38%,transparent 92%);mask-image:linear-gradient(#000 0 38%,transparent 92%)}
+.field::before{content:"";position:absolute;inset:0;background:radial-gradient(40rem 26rem at 22% 22%,var(--field-glow),transparent 70%);opacity:var(--glow)}
+.field>*{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s var(--ease-out)}
+.f-sky{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.35) 42%,#000 72%);mask-image:linear-gradient(90deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.35) 42%,#000 72%)}   /* quieter behind the text */
+.f-sky line{stroke:var(--field-major);stroke-width:.85}
+.f-sky circle.n{fill:var(--field-major)}
+.f-sky circle.g{fill:var(--gold-bright);opacity:calc(.35 + .4 * var(--glow))}
+.f-sky circle.tw{animation:twinkle 5s ease-in-out var(--d) infinite}
+.f-sky.paused circle.tw{animation-play-state:paused}
+@keyframes twinkle{0%,100%{opacity:calc(.35 + .4 * var(--glow))}50%{opacity:.2}}
+.f-sky{opacity:1}
+.site-head{background:color-mix(in srgb,var(--paper) 94%,transparent)}
+
+/* The gold dot of be·nar: glows once as the page opens */
+.headword .syl{display:inline-block;animation:dot-in .9s var(--ease-out) .25s both}
+@keyframes dot-in{0%{opacity:0;transform:translateY(-.25em);text-shadow:none}55%{opacity:1;transform:none;text-shadow:0 0 calc(.45em * var(--glow)) var(--gold-bright)}100%{text-shadow:0 0 0 transparent}}
+
+/* Section headings carry the dot instead of an all-caps label; as each scrolls into view, the dot rings once and a gold line draws, then both fade */
+main section>h2{position:relative;padding-left:.95em}
+main section>h2::before{content:"";position:absolute;left:.08em;top:.5em;width:.36em;height:.36em;border-radius:50%;background:var(--gold-bright)}
+main section>h2::after{content:"";position:absolute;left:.08em;top:.5em;width:.36em;height:.36em;border-radius:50%;opacity:0;box-shadow:0 0 0 0 var(--gold-bright)}
+main section>h2 .sweep{position:absolute;left:.95em;right:0;bottom:-.3em;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--gold-bright),color-mix(in srgb,var(--gold-bright) 40%,transparent) 70%,transparent);transform:scaleX(0);transform-origin:left;opacity:0}
+main section.lit>h2::after{animation:ring 1.6s var(--ease-out) 1}
+main section.lit>h2::before{animation:swell .9s var(--ease-out) 1}
+main section.lit>h2 .sweep{animation:sweep 2.8s var(--ease-out) forwards}
+@keyframes ring{0%{opacity:var(--glow);box-shadow:0 0 0 0 color-mix(in srgb,var(--gold-bright) 80%,transparent)}100%{opacity:0;box-shadow:0 0 0 calc(1.7em * var(--glow)) transparent}}
+@keyframes swell{0%,100%{transform:scale(1)}35%{transform:scale(calc(1 + .7 * var(--glow)));box-shadow:0 0 calc(.6em * var(--glow)) var(--gold-bright)}}
+@keyframes sweep{0%{transform:scaleX(0);opacity:1}40%{transform:scaleX(1);opacity:1}72%{opacity:1}100%{transform:scaleX(1);opacity:0}}
+html.still .headword .syl,html.still main section.lit>h2::after,html.still main section.lit>h2::before,html.still main section.lit>h2 .sweep,html.still .f-sky circle.tw{animation:none}
+@media (prefers-reduced-motion:reduce){
+  .headword .syl{animation:none}
+  main section.lit>h2::after,main section.lit>h2::before,main section.lit>h2 .sweep,.f-sky circle.tw,  .field>*{transition:none}
+}
+
+/* Quieter chrome: sentence case instead of all caps; full borders instead of a side bar; a drawn icon for external links */
+.group-label{text-transform:none;letter-spacing:0;font:600 1rem/1.3 var(--serif);font-style:italic;color:var(--muted)}
+.badge{text-transform:none;letter-spacing:0;font-weight:600;font-size:.8rem;color:var(--sea)}
+.tool-card{border-left:1px solid var(--rule);border-radius:10px;background:linear-gradient(180deg,color-mix(in srgb,var(--ledger) 4%,var(--surface)),var(--surface) 55%)}
+.tool-card:hover{border-color:color-mix(in srgb,var(--gold-bright) 55%,var(--rule))}
+.ext{display:inline-block;width:.72em;height:.72em;margin-left:.28em;font-size:.95em;line-height:1;text-indent:200%;overflow:hidden;white-space:nowrap;vertical-align:-.04em;background:currentColor;opacity:.7;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M3.5 8.5l5-5M4.5 3.5h4v4'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M3.5 8.5l5-5M4.5 3.5h4v4'/%3E%3C/svg%3E") center/contain no-repeat}
+::selection{background:var(--brass-mist);color:var(--ink)}
+
+/* Hierarchy in the tracker and research lists: the name leads, the numbers read as data, the links stay green for action */
+.works a.title-link{color:var(--ink)}
+.works a.title-link:hover{color:var(--ledger);text-decoration-color:var(--gold-bright);text-decoration-thickness:2px}
+.stats{margin-top:.9rem;gap:.35rem 1.5rem}
+.stats strong{font:600 1.9rem/1 var(--serif);color:var(--ink);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.01em}
+.stats span{font-size:.82rem;color:var(--muted);margin-top:.2rem}
+.works .item-links a:not(:first-child){color:var(--muted)}
+.works .item-links a:not(:first-child):hover{color:var(--ink)}
+/* The sky footnote */
+.sky-note{font-family:var(--serif);font-style:italic;color:var(--muted)}
+
+/* The sky panel in the footer: which city is showing, a button for the other one, glow and animation */
+.sky-panel{margin:1.4rem 0 1rem;padding:1rem 1.1rem;border:1px solid var(--rule);border-radius:12px;background:color-mix(in srgb,var(--ledger) 4%,var(--surface))}
+.sky-panel p{margin:0;max-width:42rem}
+.sky-quote{margin:0 0 .75rem}
+.sky-quote blockquote{margin:0;padding:0}
+.sky-quote blockquote p{font:italic 500 1.25rem/1.35 var(--serif);color:var(--ink);text-wrap:balance}
+.sky-quote figcaption{margin-top:.2rem;font-size:.86rem;line-height:1.45;color:var(--muted)}
+.sky-story{color:var(--ink)}
+.sky-panel .sky-note{margin-top:.4rem}
+.sky-panel .sky-ask{margin-top:1.1rem;font:600 .95rem/1.3 var(--sans);color:var(--ink)}
+.sky-now{display:inline-flex;align-items:center;gap:.45rem;font-weight:700;color:var(--ink)}
+.sky-now::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--gold-bright)}
+.sky-row{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.1rem;margin-top:.7rem;font-size:.9rem}
+.sky-cities{margin-top:.45rem}
+.sky-settings{margin-top:.9rem;padding-top:.8rem;border-top:1px solid var(--rule)}
+.sky-btn{display:inline-flex;align-items:center;gap:.4rem;font:600 .9rem/1 var(--sans);color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:.5rem .85rem;cursor:pointer}
+.sky-btn:hover{border-color:var(--gold-bright)}
+.sky-btn svg{width:1rem;height:1rem;color:var(--gold-bright)}
+.sky-link{background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.sky-row label{display:inline-flex;align-items:center;gap:.45rem;color:var(--muted)}
+.sky-row input[type=range]{accent-color:var(--gold-bright);width:7rem}
+.sky-row input[type=checkbox]{accent-color:var(--ledger);width:1rem;height:1rem}
+</style>
 </head>
 <body id="top">
+<div class="field" aria-hidden="true"><svg class="f-sky" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMin slice"></svg></div>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-head">
@@ -250,15 +349,14 @@ footer p{margin:.4rem 0;max-width:42rem}
   <p class="sense">True; correct; right.</p>
   <p class="lede">Independent research, practical compliance guidance and on-device tools for AI governance and safety, based in London. Every claim is sourced so it can be checked, and every tool runs locally in your browser.</p>
   <p class="hero-actions">
-    <a class="cta" href="/AI-Benar-Advisory/#contact">Book a free 20-minute call <span aria-hidden="true">&rarr;</span></a>
-    <a class="hero-secondary" href="#trackers">See the trackers <span aria-hidden="true">&rarr;</span></a>
+    <a class="cta" href="/AI-Benar-Advisory/#contact">Book a free 20-minute call</a>
+    <a class="hero-secondary" href="#trackers">See the trackers</a>
   </p>
 </div>
 
 <main id="main" class="wrap">
 
   <section id="how" aria-labelledby="h-how">
-    <p class="eyebrow">How it fits together</p>
     <h2 id="h-how">Track, map, build</h2>
     <ol class="trio">
       <li><span class="n" aria-hidden="true">1</span><h3>Track the rules</h3><p>Three public trackers follow AI laws, policies and incidents across ASEAN, the EU and the Middle East, North Africa and Türkiye, each with a source you can check.</p><a href="#trackers">See the trackers</a></li>
@@ -268,16 +366,14 @@ footer p{margin:.4rem 0;max-width:42rem}
   </section>
 
   <section id="advisory" aria-labelledby="h-advice">
-    <p class="eyebrow">Practice</p>
     <h2 id="h-advice">Advisory</h2>
     <p class="intro">Practical AI, data protection and security compliance across Europe (EU and UK), Asia (including ASEAN, South Korea and Vietnam) and the Arab Gulf — delivered in English, Malay and Bahasa Indonesia.</p>
     <p class="intro" style="margin-top:1rem">AI Benar Advisory is an independent consultancy, not a law firm. It gives practical guidance and support on meeting AI, data protection and security rules — not legal advice.</p>
-    <a class="cta" href="/AI-Benar-Advisory/">Check out the advisory <span aria-hidden="true">&rarr;</span></a>
+    <a class="cta" href="/AI-Benar-Advisory/">Check out the advisory</a>
     <p class="intro" style="margin-top:1rem">Also free: the <a href="/AI-Benar-Advisory/crosswalk.html">AI Benar crosswalk (beta)</a>, a side-by-side map of the EU AI Act and the US NIST AI Risk Management Framework.</p>
   </section>
 
   <section id="trackers" aria-labelledby="h-trackers">
-    <p class="eyebrow">Public Records</p>
     <h2 id="h-trackers">Governance Trackers</h2>
     <p class="intro">Open records of AI incidents, official responses and regulatory instruments, with a primary source for every entry. Free to use and reuse with credit.</p>
     <ul class="works">
@@ -323,7 +419,6 @@ footer p{margin:.4rem 0;max-width:42rem}
   </section>
 
   <section id="research" aria-labelledby="h-research">
-    <p class="eyebrow">Research</p>
     <h2 id="h-research">Research and selected work</h2>
     <p class="intro">The research behind the trackers and the tools: an LSE dissertation, a responsible AI consortium project, an evaluation of anonymisation, and simulation games for teaching.</p>
     <p>The five pieces, pulled together on one page: <a href="/portfolio/">AI Governance Portfolio</a>.</p>
@@ -366,7 +461,6 @@ footer p{margin:.4rem 0;max-width:42rem}
   </section>
 
   <section id="tools" aria-labelledby="h-tools">
-    <p class="eyebrow">Built on Device</p>
     <h2 id="h-tools">Free, Private Tools</h2>
     <p class="intro">Everything runs locally in your browser or on your computer. There are no accounts, no tracking, and nothing you create, capture or inspect ever leaves your device.</p>
 
@@ -522,7 +616,6 @@ footer p{margin:.4rem 0;max-width:42rem}
   </section>
 
   <section id="contact" aria-labelledby="h-contact">
-    <p class="eyebrow">Get in Touch</p>
     <h2 id="h-contact">Contact</h2>
     <p class="intro">Suhaimi Zainal Shah, London.</p>
     <p class="contact-links">
@@ -535,11 +628,30 @@ footer p{margin:.4rem 0;max-width:42rem}
 </main>
 
 <footer id="bottom" class="wrap">
-  <p class="foot-cta"><a class="cta" href="/AI-Benar-Advisory/#contact">Book a free call <span aria-hidden="true">&rarr;</span></a></p>
+  <p class="foot-cta"><a class="cta" href="/AI-Benar-Advisory/#contact">Book a free call</a></p>
   <nav class="foot-nav" aria-label="Site"><a href="/blog/">Blog</a><a href="/portfolio/">Portfolio</a><a href="/sitemap/">Site map</a><a href="/blog/subscribe/">Follow new posts</a></nav>
   <p>AI Benar Advisory is an independent practice, founded in London in 2026. It is not a law firm, and it is not affiliated with ASEAN, the European Union or any government.</p>
   <p>This page sets no cookies. Visits are counted anonymously with GoatCounter, which records no personal data, and not at all if your browser sends Do Not Track or Global Privacy Control.</p>
   <p>Set in Fraunces and system sans. Built by hand.</p>
+  <div class="sky-panel" id="sky-panel">
+    <figure class="sky-quote">
+      <blockquote cite="https://quoteinvestigator.com/2015/01/19/stars-shine/"><p>“Only when it is dark enough can you see the stars.”</p></blockquote>
+      <figcaption>Martin Luther King Jr., “I’ve Been to the Mountaintop”, Memphis, 3 April 1968, after an idea of Thomas Carlyle’s</figcaption>
+    </figure>
+    <p class="sky-story">It is one of my favourite lines, and this page takes it at its word. The stars behind the title are a real night sky: over London, where I’m based, or Singapore, where I’m originally from, whichever is dark when you visit.</p>
+    <p id="sky-note" class="sky-note">Right now: the sky is drawn as you visit.</p>
+    <p class="sky-ask">Curious about the other location?</p>
+    <div class="sky-row sky-cities">
+      <span class="sky-now" id="sky-now" aria-live="polite">Showing London</span>
+      <button class="sky-btn" id="sky-swap" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>See Singapore’s sky</span></button>
+      <button class="sky-link" id="sky-auto" type="button" hidden>Back to automatic</button>
+    </div>
+    <div class="sky-row sky-settings">
+      <label for="sky-glow">Glow</label><input id="sky-glow" type="range" min="0" max="100" step="5" value="80">
+      <label><input id="sky-motion" type="checkbox" checked> Animation</label>
+    </div>
+  </div>
+  <p>Star positions from <a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener noreferrer">d3-celestial<span class="ext" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a> by Olaf Frohn, under the BSD licence.</p>
 </footer>
 
 <div class="jump-dock" role="navigation" aria-label="Quick page jump">
@@ -600,5 +712,20 @@ footer p{margin:.4rem 0;max-width:42rem}
 <script>/* Anonymous visit counting with GoatCounter: no cookies, no personal data, and nothing at all if the browser sends Do Not Track or Global Privacy Control. */
 (function () { if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl || !/^https?:$/.test(location.protocol)) return;
   var s = document.createElement('script'); s.async = true; s.src = 'https://gc.zgo.at/count.js'; s.setAttribute('data-goatcounter', 'https://suhaimizs.goatcounter.com/count'); document.head.appendChild(s); })();</script>
+<script id="refine-js">
+/* Light each section's heading dot once, as it scrolls into view. Content is always visible: this only adds the gold ring and line. */
+(function(){
+  var heads=[].slice.call(document.querySelectorAll('main section>h2'));
+  heads.forEach(function(h){ var s=document.createElement('span'); s.className='sweep'; s.setAttribute('aria-hidden','true'); h.appendChild(s); });
+  if(!('IntersectionObserver' in window)) return;
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('lit'); io.unobserve(e.target); } });
+  },{rootMargin:'0px 0px -22% 0px',threshold:.15});
+  heads.forEach(function(h){ io.observe(h.parentElement); });
+})();
+
+</script>
+<script src="/assets/sky-data.js" defer></script>
+<script src="/assets/sky.js" defer></script>
 </body>
 </html>
