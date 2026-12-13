@@ -15,6 +15,7 @@ A post starts with a few lines of details between --- lines, then the text in Ma
     Paragraphs, ## headings, - lists, > quotes, **bold**, *italic*, [links](https://example.org) and `code`.
 """
 import html
+import json
 import re
 import sys
 from pathlib import Path
@@ -58,13 +59,32 @@ TEMPLATE = (ROOT / "templates" / "page.html").read_text(encoding="utf-8")
 HEADER = (ROOT / "templates" / "header.html").read_text(encoding="utf-8")
 
 
-def page(path, title, description, body, og_type="website", og_title=None, blog=False):
+def page(path, title, description, body, og_type="website", og_title=None, blog=False, extra_head=""):
     head = HEADER.replace("{blog_current}", ' aria-current="page"' if blog else "")
     out = TEMPLATE
     for k, v in {"{title}": html.escape(title), "{description}": html.escape(description), "{path}": path, "{og_type}": og_type,
-                 "{og_title}": html.escape(og_title or title), "{header}": head, "{body}": body}.items():
+                 "{og_title}": html.escape(og_title or title), "{header}": head, "{body}": body, "{extra_head}": extra_head}.items():
         out = out.replace(k, v)
     return out
+
+
+def article_schema(p):
+    """Article structured data for one post, from its front matter only."""
+    data = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": p["title"],
+        "description": p["summary"],
+        "datePublished": p["date"],
+        "inLanguage": "en-GB",
+        "mainEntityOfPage": SITE + p["path"],
+        "image": SITE + "/share.png",
+        "author": {"@type": "Person", "name": "Suhaimi Bin Zainal Shah"},
+        "publisher": {"@type": "Organization", "name": "AI Benar Advisory", "url": SITE + "/"},
+    }
+    blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    return (f'<meta property="article:published_time" content="{p["date"]}">\n'
+            f'<script type="application/ld+json">{blob}</script>\n')
 
 
 # ---- a small, safe Markdown subset ----
@@ -196,7 +216,7 @@ def build():
                 f'<p class="meta"><a href="/blog/">More posts</a></p></article>')
         d = ROOT / "blog" / p["slug"]
         d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(page(p["path"], p["title"] + " | AI Benar", p["summary"], body, "article", p["title"], blog=True), encoding="utf-8")
+        (d / "index.html").write_text(page(p["path"], p["title"] + " | AI Benar", p["summary"], body, "article", p["title"], blog=True, extra_head=article_schema(p)), encoding="utf-8")
     # the blog's front page
     items = "".join(f'<li><a class="title-link" href="{p["path"]}">{html.escape(p["title"])}</a>'
                     f'<p class="meta"><time datetime="{p["date"]}">{long_date(p["date"])}</time></p><p>{html.escape(p["summary"])}</p></li>' for p in posts)
