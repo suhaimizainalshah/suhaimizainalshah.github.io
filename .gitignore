@@ -1,0 +1,17 @@
+# Secrets and credentials: never commit these
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa*
+credentials*.json
+
+# Local and generated files
+.DS_Store
+__pycache__/
+*.pyc
+node_modules/
+*.log
