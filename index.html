@@ -21,6 +21,8 @@
 <link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/favicon.svg">
 <meta name="color-scheme" content="light dark">
+<script>/* Apply a saved theme choice before first paint; otherwise the system setting decides. */
+try{var t=localStorage.getItem("aibenar-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="alternate" type="application/rss+xml" title="AI Benar blog" href="/blog/feed.xml">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"AI Benar","alternateName":"AI Benar Advisory","url":"https://aibenar.dev/","logo":"https://aibenar.dev/favicon.svg","foundingDate":"2026-11","foundingLocation":{"@type":"Place","name":"London, United Kingdom"},"founder":{"@type":"Person","name":"Suhaimi Zainal Shah"},"sameAs":["https://github.com/suhaimizainalshah"]}</script>
 <style>
@@ -42,6 +44,7 @@
   unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 :root{
+  color-scheme:light;
   --paper:#f7f8f6;
   --surface:#ffffff;
   --band:#eef1ee;
@@ -57,8 +60,11 @@
   --serif:"Fraunces",Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
+/* Dark palette: the system setting decides until the visitor picks a theme
+   with the header toggle, which sets data-theme on <html> and wins. */
 @media (prefers-color-scheme:dark){
-  :root{
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
     --paper:#0f1714;
     --surface:#15201c;
     --band:#121c18;
@@ -72,6 +78,21 @@
     --gold-soft:#2c2816;
     --link:#63c3a9;
   }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0f1714;
+  --surface:#15201c;
+  --band:#121c18;
+  --ink:#ecf2ef;
+  --muted:#a3b3ac;
+  --rule:#26342e;
+  --ledger:#63c3a9;
+  --ledger-ink:#0b1511;
+  --gold:#e2c15a;
+  --gold-bright:#e2c15a;
+  --gold-soft:#2c2816;
+  --link:#63c3a9;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -95,6 +116,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .top-nav{display:flex;align-items:center;gap:1.15rem;font-size:.9375rem}
 .top-nav a{color:var(--muted);text-decoration:none;font-weight:600}
 .top-nav a:hover{color:var(--ink);text-decoration:underline}
+.theme-toggle{flex:none;width:2.75rem;height:2.75rem;display:grid;place-items:center;border:1px solid var(--rule);border-radius:50%;background:var(--surface);color:var(--ink);cursor:pointer;padding:0}
+.theme-toggle:hover{border-color:var(--ledger);color:var(--ledger)}
+.theme-toggle svg{width:1.25rem;height:1.25rem}
+.theme-toggle .icon-sun{display:none}
+:root[data-theme="dark"] .theme-toggle .icon-sun{display:block}
+:root[data-theme="dark"] .theme-toggle .icon-moon{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .theme-toggle .icon-sun{display:block}:root:not([data-theme="light"]) .theme-toggle .icon-moon{display:none}}
 
 /* headings stop below the sticky header */
 main section{scroll-margin-top:4.5rem}
@@ -197,7 +225,9 @@ footer p{margin:.4rem 0;max-width:42rem}
 
 @media (max-width:520px){
   .brand > span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .top-nav{gap:.7rem;font-size:.84rem}
+  .site-head .wrap{padding:0 1rem}
+  .head-row{gap:.4rem}
+  .top-nav{gap:.3rem;font-size:.68rem}
 }
 @media (max-width:600px){
   .top-nav{gap:.8rem;font-size:.875rem}
@@ -230,9 +260,11 @@ footer p{margin:.4rem 0;max-width:42rem}
   --glow:.8;                       /* glow strength, 0 to 1; visitors can change it in the sky panel */
 }
 @media (prefers-color-scheme:dark){
-  :root{--ledger-deep:#0b2a23;--sea:#63c3a9;--brass-mist:#2c2816;
+  :root:not([data-theme="light"]){--ledger-deep:#0b2a23;--sea:#63c3a9;--brass-mist:#2c2816;
         --field-line:rgba(99,195,169,.06);--field-major:rgba(99,195,169,.1);--field-glow:rgba(226,193,90,.12)}
 }
+:root[data-theme="dark"]{--ledger-deep:#0b2a23;--sea:#63c3a9;--brass-mist:#2c2816;
+        --field-line:rgba(99,195,169,.06);--field-major:rgba(99,195,169,.1);--field-glow:rgba(226,193,90,.12)}
 body{position:relative;isolation:isolate}
 
 /* Background field: sits behind the hero, fades out before the first section ends */
@@ -342,6 +374,10 @@ html.still .headword .syl,html.still main section.lit>h2::after,html.still main 
       <a href="#contact">Contact</a>
       <a href="/blog/">Blog</a>
     </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.4 10.4 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8Z" fill="currentColor"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2.5v2.2m0 14.6v2.2M2.5 12h2.2m14.6 0h2.2M5 5l1.6 1.6m10.8 10.8L19 19M19 5l-1.6 1.6M6.6 17.4 5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+    </button>
   </div>
 </header>
 
@@ -730,5 +766,7 @@ html.still .headword .syl,html.still main section.lit>h2::after,html.still main 
 </script>
 <script src="/assets/sky-data.js" defer></script>
 <script src="/assets/sky.js" defer></script>
+<script>/* Dark/light toggle: the system theme applies until the visitor chooses; the choice is remembered on this device only. */
+(function(){var b=document.getElementById("theme-toggle");if(!b)return;var root=document.documentElement;var mq=window.matchMedia("(prefers-color-scheme: dark)");function effective(){return root.dataset.theme||(mq.matches?"dark":"light");}function paint(){var d=effective()==="dark";b.setAttribute("aria-pressed",d?"true":"false");b.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",d?"#0f1714":"#1b5e4f");}b.addEventListener("click",function(){var next=effective()==="dark"?"light":"dark";root.dataset.theme=next;try{localStorage.setItem("aibenar-theme",next);}catch(e){}paint();});if(mq.addEventListener)mq.addEventListener("change",paint);paint();})();</script>
 </body>
 </html>

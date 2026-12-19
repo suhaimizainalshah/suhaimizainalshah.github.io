@@ -61,7 +61,7 @@ def page(path, title, description, body, og_type="website", og_title=None, blog=
     head = HEADER.replace("{blog_current}", ' aria-current="page"' if blog else "")
     out = TEMPLATE
     for k, v in {"{title}": html.escape(title), "{description}": html.escape(description), "{path}": path, "{og_type}": og_type,
-                 "{og_title}": html.escape(og_title or title), "{header}": head, "{body}": body}.items():
+                 "{og_title}": html.escape(og_title or title), "{header}": head, "{body}": body, "{extra_head}": ""}.items():
         out = out.replace(k, v)
     return out
 
