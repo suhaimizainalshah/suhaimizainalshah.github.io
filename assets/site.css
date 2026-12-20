@@ -79,7 +79,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .skip:focus{left:1rem;top:1rem;background:var(--ink);color:var(--paper);padding:.55rem .85rem;border-radius:8px;z-index:50;text-decoration:none}
 
 /* Sticky top bar */
-.site-head{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule)}
+.site-head{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 94%,transparent);border-bottom:1px solid var(--rule)}
 .head-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.85rem}
 .brand{display:inline-flex;align-items:center;gap:.65rem;white-space:nowrap;font:700 1.125rem/1 var(--serif);color:var(--ink);text-decoration:none;letter-spacing:-.01em}
 .brand:hover{text-decoration:none}
@@ -100,7 +100,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 main section{scroll-margin-top:4.5rem}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ext{font-size:.8em;margin-left:.18em;opacity:.75}
-.top-nav a[aria-current="true"]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold-bright);text-decoration-thickness:2px;text-underline-offset:.35em}
+.top-nav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold-bright);text-decoration-thickness:2px;text-underline-offset:.35em}
 h4.tool-title{margin:0}
 
 /* Dictionary lead */
