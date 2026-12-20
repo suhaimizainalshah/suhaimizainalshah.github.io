@@ -3,26 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Benar Advisory: independent AI governance research, practical compliance guidance and private tools</title>
-<meta name="description" content="Independent AI governance research and practical compliance guidance, from London: trackers of AI incidents, responses and policies in ASEAN and the EU, and free, on-device tools.">
+<title>AI Benar Advisory | AI governance research, compliance guidance and private tools</title>
+<meta name="description" content="Independent AI governance research and practical compliance guidance from London: ASEAN, EU and MENAT trackers of AI incidents, responses and policies, a portfolio of public-sector and AI work, and free on-device tools.">
 <meta name="theme-color" content="#1b5e4f">
 <link rel="canonical" href="https://aibenar.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI Benar Advisory">
-<meta property="og:title" content="AI Benar Advisory: independent AI governance research, practical compliance guidance and private tools">
-<meta property="og:description" content="Independent AI governance research and practical compliance guidance, from London: trackers of AI incidents, responses and policies in ASEAN and the EU, and free, on-device tools.">
+<meta property="og:title" content="AI Benar Advisory | AI governance research, compliance guidance and private tools">
+<meta property="og:description" content="Independent AI governance research and practical compliance guidance from London: ASEAN, EU and MENAT trackers of AI incidents, responses and policies, a portfolio of public-sector and AI work, and free on-device tools.">
 <meta property="og:url" content="https://aibenar.dev/">
 <meta property="og:image" content="https://aibenar.dev/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="AI Benar Advisory. Benar: Malay for true, correct, right.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Benar Advisory | AI governance research, compliance guidance and private tools">
+<meta name="twitter:description" content="Independent AI governance research and practical compliance guidance from London: ASEAN, EU and MENAT trackers of AI incidents, responses and policies, a portfolio of public-sector and AI work, and free on-device tools.">
+<meta name="twitter:image" content="https://aibenar.dev/share.png">
+<meta property="og:locale" content="en_GB">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/favicon.svg">
 <meta name="color-scheme" content="light dark">
 <link rel="alternate" type="application/rss+xml" title="AI Benar blog" href="/blog/feed.xml">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"AI Benar","alternateName":"AI Benar Advisory","url":"https://aibenar.dev/","logo":"https://aibenar.dev/favicon.svg","foundingDate":"2026-11","foundingLocation":{"@type":"Place","name":"London, United Kingdom"},"founder":{"@type":"Person","name":"Suhaimi Zainal Shah"},"sameAs":["https://github.com/suhaimizainalshah"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://aibenar.dev/#website","url":"https://aibenar.dev/","name":"AI Benar Advisory","inLanguage":"en-GB","publisher":{"@id":"https://aibenar.dev/#org"}},{"@type":"Organization","@id":"https://aibenar.dev/#org","name":"AI Benar","alternateName":"AI Benar Advisory","url":"https://aibenar.dev/","logo":"https://aibenar.dev/favicon.svg","foundingDate":"2026-11","foundingLocation":{"@type":"Place","name":"London, United Kingdom"},"founder":{"@id":"https://aibenar.dev/#person"},"sameAs":["https://github.com/suhaimizainalshah"]},{"@type":"Person","@id":"https://aibenar.dev/#person","name":"Suhaimi Bin Zainal Shah","url":"https://aibenar.dev/#portfolio","jobTitle":"AI governance specialist","worksFor":{"@id":"https://aibenar.dev/#org"},"alumniOf":{"@type":"CollegeOrUniversity","name":"London School of Economics and Political Science"},"sameAs":["https://github.com/suhaimizainalshah"]}]}</script>
 <style>
 /* Fraunces, self-hosted: the font files live in /assets/fonts/ (latin subset, variable weight 400-700). */
 @font-face{
@@ -319,11 +323,11 @@ html.still .headword .syl,html.still main section.lit>h2::after,html.still main 
 
 /* ===== Portfolio improvement (20 Dec 2026): icon grid, wordmark chips, role tabs, provenance, circuit hero, ripples ===== */
 .position-line{font:600 1.2rem/1.4 var(--serif);margin:1.1rem 0 0;max-width:34ch}
-.position-line .place{color:var(--gold)}
+.position-line .place{color:var(--ledger)}
 /* Circuit traces behind the hero: static SVG, one slow dash drift, off under reduced motion or html.still */
-.f-circuit{opacity:.5}
+.f-circuit{opacity:.32}
 .f-circuit path{stroke:var(--field-major);stroke-width:1.2;fill:none}
-.f-circuit circle{fill:var(--gold-bright);opacity:.55}
+.f-circuit circle{fill:var(--ledger);opacity:.3}
 .f-circuit .flow{stroke-dasharray:6 14;animation:circuit-flow 14s linear infinite}
 @keyframes circuit-flow{to{stroke-dashoffset:-400}}
 html.still .f-circuit .flow{animation:none}
@@ -331,36 +335,36 @@ html.still .f-circuit .flow{animation:none}
 /* Wordmark chips: text-only employer marks, deliberately not official logos */
 .chips{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;margin:1rem 0 0;padding:0}
 .chip{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;padding:.5rem .9rem;border:1px solid var(--rule);border-radius:999px;background:var(--surface);font-weight:700;font-size:.93rem;color:var(--ink);text-decoration:none}
-.chip:hover{border-color:color-mix(in srgb,var(--gold-bright) 55%,var(--rule));text-decoration:none}
+.chip:hover{border-color:color-mix(in srgb,var(--ledger) 50%,var(--rule));text-decoration:none}
 .chip svg{width:1.15rem;height:1.15rem;color:var(--ledger);flex:none}
 .chip small{font-weight:600;color:var(--muted)}
 .chips-note{margin:.6rem 0 0;font-size:.86rem;color:var(--muted)}
 /* Icon grid */
 .icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.8rem;list-style:none;margin:1.1rem 0 0;padding:0}
 .icon-tile{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;min-height:44px;padding:.9rem;border:1px solid var(--rule);border-radius:12px;background:var(--surface);text-decoration:none;color:var(--ink);font-weight:700;font-size:.92rem;line-height:1.3}
-.icon-tile:hover{border-color:color-mix(in srgb,var(--gold-bright) 55%,var(--rule))}
-.icon-tile img{width:2.6rem;height:2.6rem}
+.icon-tile:hover{border-color:color-mix(in srgb,var(--ledger) 50%,var(--rule))}
+.icon-tile svg{width:2.6rem;height:2.6rem;color:var(--ledger);flex:none}
 .icon-tile small{font-weight:600;color:var(--muted);font-size:.8rem}
 /* Role tabs */
 .role-card{border:1px solid var(--rule);border-radius:12px;background:var(--surface);padding:1.2rem;margin-top:1rem}
-.role-head{display:flex;flex-wrap:wrap;gap:.4rem .9rem;align-items:baseline;justify-content:space-between}
+.role-head{display:flex;flex-wrap:wrap;gap:.4rem .9rem;align-items:baseline;justify-content:space-between;padding-bottom:.7rem;border-bottom:1px solid var(--rule)}
 .role-head h3{font-size:1.3rem}
 .role-dates{color:var(--muted);font-weight:600;font-size:.9rem}
 .tablist{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 0}
 .tab-btn{position:relative;overflow:hidden;min-height:44px;padding:.55rem .95rem;border:1px solid var(--rule);border-radius:999px;background:var(--paper);color:var(--muted);font:700 .9rem var(--sans);cursor:pointer}
-.tab-btn[aria-selected="true"]{background:var(--ledger);color:var(--ledger-ink);border-color:var(--ledger)}
+.tab-btn[aria-selected="true"]{background:color-mix(in srgb,var(--ledger) 13%,var(--surface));color:var(--ink);border-color:var(--ledger);box-shadow:inset 0 -2px 0 var(--ledger)}
 .tab-panel{margin-top:1rem}
 .tab-panel p{margin:.4rem 0;max-width:42rem}
 .tab-panel ul{margin:.4rem 0;padding-left:1.2rem;max-width:42rem}
 .impact-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1rem;margin:.6rem 0 0}
-.impact-nums strong{font:600 1.7rem/1.1 var(--serif);display:block}
+.impact-nums strong{font:600 1.7rem/1.1 var(--serif);display:block;color:var(--ink)}
 .impact-nums span{font-size:.85rem;color:var(--muted)}
 .provenance{margin:.35rem 0 0;font-size:.82rem;color:var(--muted);font-style:italic}
 /* Ripples: click feedback and one soft ring as a section arrives; both off under reduced motion / html.still */
-.ripple-ink{position:absolute;border-radius:50%;background:color-mix(in srgb,var(--gold-bright) 35%,transparent);transform:scale(0);pointer-events:none;animation:ripple .55s var(--ease-out) forwards}
+.ripple-ink{position:absolute;border-radius:50%;background:color-mix(in srgb,var(--ledger) 20%,transparent);transform:scale(0);pointer-events:none;animation:ripple .55s var(--ease-out) forwards}
 @keyframes ripple{to{transform:scale(1);opacity:0}}
 main section{position:relative}
-.section-ring{position:absolute;left:1.2rem;top:2.2rem;width:.6rem;height:.6rem;border-radius:50%;border:2px solid var(--gold-bright);opacity:0;pointer-events:none}
+.section-ring{position:absolute;left:1.2rem;top:2.2rem;width:.6rem;height:.6rem;border-radius:50%;border:2px solid var(--ledger);opacity:0;pointer-events:none}
 main section.ringed .section-ring{animation:section-ring 1.4s var(--ease-out) 1}
 @keyframes section-ring{0%{opacity:.7;transform:scale(.4)}100%{opacity:0;transform:scale(14)}}
 html.still .ripple-ink,html.still .section-ring{display:none}
@@ -437,19 +441,45 @@ html.still .ripple-ink,html.still .section-ring{display:none}
 
     <h3 class="group-label">Products and trackers</h3>
     <ul class="icon-grid">
-      <li><a class="icon-tile" href="/ASEAN-AI-Governance-Tracker/"><img src="/assets/logos/asean-tracker.svg" alt="">ASEAN Tracker<small>Incidents, responses, instruments</small></a></li>
-      <li><a class="icon-tile" href="/EU-AI-Governance-Tracker/"><img src="/assets/logos/eu-tracker.svg" alt="">EU Tracker<small>Incidents and implementation</small></a></li>
-      <li><a class="icon-tile" href="/MENAT-AI-Governance-Tracker/"><img src="/assets/logos/menat-tracker.svg" alt="">MENAT Tracker<small>20 jurisdictions</small></a></li>
-      <li><a class="icon-tile" href="#tools"><img src="/assets/logos/benar-tanya.svg" alt="">Benar Tanya<small>Cite-or-stay-silent MCP server</small></a></li>
-      <li><a class="icon-tile" href="https://naik.aibenar.dev"><img src="/assets/logos/naik.svg" alt="">Naik<small>Youth pathways coach</small></a></li>
-      <li><a class="icon-tile" href="/AI-Benar-Advisory/"><img src="/assets/logos/ai-benar-advisory.svg" alt="">AI Benar Advisory<small>Compliance guidance</small></a></li>
-      <li><a class="icon-tile" href="#tools"><img src="/assets/logos/tapis.svg" alt="">Tapis<small>Privacy filter</small></a></li>
-      <li><a class="icon-tile" href="#tools"><img src="/assets/logos/selut.svg" alt="">Selut<small>Consent sludge checker</small></a></li>
-      <li><a class="icon-tile" href="#tools"><img src="/assets/logos/ai-asli.svg" alt="">AI Asli<small>AI content checker</small></a></li>
-      <li><a class="icon-tile" href="#tools"><img src="/assets/logos/ai-jawab.svg" alt="">AI Jawab<small>Questionnaire answers</small></a></li>
-      <li><a class="icon-tile" href="/little-light-lit/"><img src="/assets/logos/little-light-lit.svg" alt="">Little Light Lit<small>Creative studios</small></a></li>
-      <li><a class="icon-tile" href="#role-moe"><img src="/assets/logos/brain-boost-time.svg" alt="">Brain Boost Time<small>Classroom breaks, MOE</small></a></li>
-      <li><a class="icon-tile" href="#tools"><img src="/assets/logos/protractor-protector.svg" alt="">Protractor Protector<small>On-screen protractor</small></a></li>
+      <li><a class="icon-tile" href="/ASEAN-AI-Governance-Tracker/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="4"/><path d="M14 32h36M32 6c8 8 8 44 0 52M32 6c-8 8-8 44 0 52" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="32" r="4" fill="currentColor" fill-opacity=".55"/>
+</svg>ASEAN Tracker<small>Incidents, responses, instruments</small></a></li>
+      <li><a class="icon-tile" href="/EU-AI-Governance-Tracker/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="50.0" cy="32.0" r="2.6" fill="currentColor" fill-opacity=".55"/><circle cx="47.6" cy="41.0" r="2.6" fill="currentColor" fill-opacity=".55"/><circle cx="41.0" cy="47.6" r="2.6" fill="currentColor" fill-opacity=".55"/><circle cx="32.0" cy="50.0" r="2.6" fill="currentColor" fill-opacity=".55"/><circle cx="23.0" cy="47.6" r="2.6" fill="currentColor" fill-opacity=".55"/><circle cx="16.4" cy="41.0" r="2.6" fill="currentColor" fill-opacity=".55"/><circle cx="14.0" cy="32.0" r="2.6" fill="currentColor" fill-opacity=".55"/><circle cx="16.4" cy="23.0" r="2.6" fill="currentColor" fill-opacity=".55"/><circle cx="23.0" cy="16.4" r="2.6" fill="currentColor" fill-opacity=".55"/><circle cx="32.0" cy="14.0" r="2.6" fill="currentColor" fill-opacity=".55"/><circle cx="41.0" cy="16.4" r="2.6" fill="currentColor" fill-opacity=".55"/><circle cx="47.6" cy="23.0" r="2.6" fill="currentColor" fill-opacity=".55"/><circle cx="32" cy="32" r="4" fill="currentColor"/>
+</svg>EU Tracker<small>Incidents and implementation</small></a></li>
+      <li><a class="icon-tile" href="/MENAT-AI-Governance-Tracker/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<path d="M32 6l7 18 19 1-15 12 5 19-16-11-16 11 5-19-15-12 19-1z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="30" r="4" fill="currentColor" fill-opacity=".55"/>
+</svg>MENAT Tracker<small>20 jurisdictions</small></a></li>
+      <li><a class="icon-tile" href="#tools"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<path d="M10 12h44v30H28l-12 10v-10h-6z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M20 24h24M20 32h16" stroke="currentColor" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
+</svg>Benar Tanya<small>Cite-or-stay-silent MCP server</small></a></li>
+      <li><a class="icon-tile" href="https://naik.aibenar.dev"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<path d="M10 50c12-2 14-10 22-14 8-4 12-10 22-12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="14" r="5" fill="currentColor" fill-opacity=".55"/><path d="M14 56h36" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+</svg>Naik<small>Youth pathways coach</small></a></li>
+      <li><a class="icon-tile" href="/AI-Benar-Advisory/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M32 12v6M32 46v6M12 32h6M46 32h6" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="32" r="5" fill="currentColor" fill-opacity=".55"/>
+</svg>AI Benar Advisory<small>Compliance guidance</small></a></li>
+      <li><a class="icon-tile" href="#tools"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<path d="M8 18h48M8 32h48M8 46h48" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="22" cy="18" r="4" fill="currentColor" fill-opacity=".55"/><circle cx="42" cy="32" r="4" fill="currentColor" fill-opacity=".55"/><circle cx="28" cy="46" r="4" fill="currentColor" fill-opacity=".55"/>
+</svg>Tapis<small>Privacy filter</small></a></li>
+      <li><a class="icon-tile" href="#tools"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<path d="M32 8l18 6v14c0 12-8 21-18 26C22 49 14 40 14 28V14z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M24 32l6 6 10-12" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>Selut<small>Consent sludge checker</small></a></li>
+      <li><a class="icon-tile" href="#tools"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<path d="M32 8l6 16 17 1-13 11 4 17-14-10-14 10 4-17-13-11 17-1z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="30" r="4" fill="currentColor" fill-opacity=".55"/>
+</svg>AI Asli<small>AI content checker</small></a></li>
+      <li><a class="icon-tile" href="#tools"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<rect x="10" y="10" width="44" height="44" rx="8" fill="none" stroke="currentColor" stroke-width="4"/><path d="M20 24h24M20 34h16M20 44h20" stroke="currentColor" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
+</svg>AI Jawab<small>Questionnaire answers</small></a></li>
+      <li><a class="icon-tile" href="/little-light-lit/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<path d="M32 10v6M18 16l4 4M46 16l-4 4" stroke="currentColor" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/><path d="M24 34a8 8 0 1 1 16 0c0 4-2 5-2 9H26c0-4-2-5-2-9z" fill="none" stroke="currentColor" stroke-width="4"/><path d="M27 50h10" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+</svg>Little Light Lit<small>Creative studios</small></a></li>
+      <li><a class="icon-tile" href="#role-moe"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<circle cx="32" cy="34" r="20" fill="none" stroke="currentColor" stroke-width="4"/><path d="M32 24v10l7 5" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/><path d="M24 8h16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+</svg>Brain Boost Time<small>Classroom breaks, MOE</small></a></li>
+      <li><a class="icon-tile" href="#tools"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<path d="M8 48a24 24 0 0 1 48 0z" fill="none" stroke="currentColor" stroke-width="4"/><path d="M32 48L46 30M32 48V26M32 48L18 30" stroke="currentColor" stroke-opacity=".55" stroke-width="3"/><circle cx="32" cy="48" r="3" fill="currentColor"/>
+</svg>Protractor Protector<small>On-screen protractor</small></a></li>
     </ul>
 
     <article class="role-card" id="role-moe">
