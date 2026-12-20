@@ -2,6 +2,8 @@
 title: Mapping the EU AI Act to the US NIST AI framework: what a crosswalk reveals
 date: 2026-12-06
 summary: A side-by-side reading of the EU AI Act’s obligations for high-risk AI and the US NIST AI Risk Management Framework, now extended to ASEAN, the Gulf states, South Korea, Vietnam and Singapore, with what overlaps, what doesn’t, and what the new 2027 dates mean.
+seo_title: EU AI Act, NIST AI RMF and ISO 42001 Crosswalk | AI Benar
+seo_description: How EU AI Act high-risk duties map to the NIST AI Risk Management Framework, extended to ASEAN, the Gulf, South Korea, Vietnam and Singapore.
 ---
 *Updated 6 December 2026: this is an updated version of the post first published on 28 November 2026, now with crosswalks for ASEAN, the Gulf states, South Korea, Vietnam and Singapore. The ISO/IEC 42001 clause references are still to come.*
 
