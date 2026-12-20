@@ -25,7 +25,7 @@
 <link rel="alternate" type="application/rss+xml" title="AI Benar blog" href="/blog/feed.xml">
 <meta name="color-scheme" content="light dark">
 <script>/* Apply a saved theme choice before first paint; otherwise the system setting decides. */
-try{var t=localStorage.getItem("aibenar-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
+document.documentElement.classList.add("js");try{var t=localStorage.getItem("aibenar-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Benar Tanya: ask an AI about the trackers", "description": "Benar Tanya is a public MCP server over the ASEAN, EU and MENAT AI governance trackers. It answers questions from verified records, with the source attached, or it stays silent. It costs nothing to run.", "datePublished": "2026-12-10", "inLanguage": "en-GB", "url": "https://aibenar.dev/blog/2026-12-06-benar-tanya-ask-an-ai-about-the-trackers/", "mainEntityOfPage": "https://aibenar.dev/blog/2026-12-06-benar-tanya-ask-an-ai-about-the-trackers/", "image": "https://aibenar.dev/share.png", "author": {"@type": "Person", "name": "Suhaimi Bin Zainal Shah", "url": "https://aibenar.dev/#portfolio"}, "publisher": {"@type": "Organization", "name": "AI Benar Advisory", "url": "https://aibenar.dev/", "logo": {"@type": "ImageObject", "url": "https://aibenar.dev/favicon.svg"}}}</script>
 </head>
@@ -44,8 +44,13 @@ try{var t=localStorage.getItem("aibenar-theme");if(t==="dark"||t==="light")docum
       </svg>
       <span>AI Benar <em>Advisory</em></span>
     </a>
-    <nav class="top-nav" aria-label="Page sections">
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <nav class="top-nav" id="site-nav" aria-label="Page sections">
       <a href="/#advisory">Advisory</a>
+      <a href="/#portfolio">Experience</a>
+      <a href="/portfolio/">Portfolio</a>
       <a href="/#trackers">Trackers</a>
       <a href="/#tools">Tools</a>
       <a href="/#contact">Contact</a>
@@ -88,5 +93,7 @@ try{var t=localStorage.getItem("aibenar-theme");if(t==="dark"||t==="light")docum
   var s = document.createElement('script'); s.async = true; s.src = 'https://gc.zgo.at/count.js'; s.setAttribute('data-goatcounter', 'https://suhaimizs.goatcounter.com/count'); document.head.appendChild(s); })();</script>
 <script>/* Dark/light toggle: the system theme applies until the visitor chooses; the choice is remembered on this device only. */
 (function(){var b=document.getElementById("theme-toggle");if(!b)return;var root=document.documentElement;var mq=window.matchMedia("(prefers-color-scheme: dark)");function effective(){return root.dataset.theme||(mq.matches?"dark":"light");}function paint(){var d=effective()==="dark";b.setAttribute("aria-pressed",d?"true":"false");b.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",d?"#0f1714":"#1b5e4f");}b.addEventListener("click",function(){var next=effective()==="dark"?"light":"dark";root.dataset.theme=next;try{localStorage.setItem("aibenar-theme",next);}catch(e){}paint();});if(mq.addEventListener)mq.addEventListener("change",paint);paint();})();</script>
+<script>/* Mobile menu: hamburger below 820px; without JavaScript the nav links stay visible. */
+(function(){var b=document.getElementById("nav-toggle"),n=document.getElementById("site-nav");if(!b||!n)return;function isOpen(){return n.classList.contains("open");}function set(open){n.classList.toggle("open",open);b.setAttribute("aria-expanded",open?"true":"false");b.setAttribute("aria-label",open?"Close menu":"Menu");if(open){var f=n.querySelector("a");if(f)f.focus();}}b.addEventListener("click",function(){set(!isOpen());});n.addEventListener("click",function(e){if(e.target.closest("a"))set(false);});document.addEventListener("click",function(e){if(isOpen()&&!e.target.closest(".site-head"))set(false);});document.addEventListener("keydown",function(e){if(!isOpen())return;if(e.key==="Escape"){set(false);b.focus();}if(e.key==="Tab"){var items=[b].concat([].slice.call(n.querySelectorAll("a")));var first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});window.addEventListener("resize",function(){if(window.innerWidth>820&&isOpen())set(false);});})();</script>
 </body>
 </html>
