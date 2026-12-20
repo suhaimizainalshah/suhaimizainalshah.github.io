@@ -31,6 +31,7 @@ PAGES = [
     ("AI Benar", "AI Governance Portfolio", "/portfolio/", "Governing AI in practice: five real pieces of work, mapped to NIST AI RMF, ISO/IEC 42001 and the EU AI Act.", True),
     ("AI Benar", "Follow new posts", "/blog/subscribe/", "How to follow the blog in a feed reader.", True),
     ("AI Benar", "Site map", "/sitemap/", "Every page on aibenar.dev, and what each one is for.", True),
+    ("AI Benar", "Benar Tanya: how it works", "/benar-tanya/architecture.html", "How a question travels from an app, through the server, to the trackers' verified records, and what happens when there is no answer.", True),
     ("Advisory", "AI Benar Advisory", "/AI-Benar-Advisory/", "Practical AI, data protection and security compliance across Europe, Asia and the Arab Gulf, in English, Malay and Bahasa Indonesia.", True),
     ("Advisory", "Article 50 labelling helper", "/AI-Benar-Advisory/tools/article-50-labelling-helper.html", "A free helper for the EU AI Act's transparency labels for AI-generated content.", True),
     ("Advisory", "Privacy notice", "/AI-Benar-Advisory/privacy.html", "How the advisory site handles information.", True),
