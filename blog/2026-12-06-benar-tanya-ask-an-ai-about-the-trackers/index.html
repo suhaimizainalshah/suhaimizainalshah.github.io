@@ -13,13 +13,21 @@
 <meta property="og:description" content="Benar Tanya is a public MCP server over the ASEAN, EU and MENAT AI governance trackers. It answers questions from verified records, with the source attached, or it stays silent. It costs nothing to run.">
 <meta property="og:url" content="https://aibenar.dev/blog/2026-12-06-benar-tanya-ask-an-ai-about-the-trackers/">
 <meta property="og:image" content="https://aibenar.dev/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Benar Advisory. Benar: Malay for true, correct, right.">
+<meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Benar Tanya: ask an AI about the trackers">
+<meta name="twitter:description" content="Benar Tanya is a public MCP server over the ASEAN, EU and MENAT AI governance trackers. It answers questions from verified records, with the source attached, or it stays silent. It costs nothing to run.">
+<meta name="twitter:image" content="https://aibenar.dev/share.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="AI Benar blog" href="/blog/feed.xml">
 <meta name="color-scheme" content="light dark">
 <script>/* Apply a saved theme choice before first paint; otherwise the system setting decides. */
 try{var t=localStorage.getItem("aibenar-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Benar Tanya: ask an AI about the trackers", "description": "Benar Tanya is a public MCP server over the ASEAN, EU and MENAT AI governance trackers. It answers questions from verified records, with the source attached, or it stays silent. It costs nothing to run.", "datePublished": "2026-12-10", "inLanguage": "en-GB", "url": "https://aibenar.dev/blog/2026-12-06-benar-tanya-ask-an-ai-about-the-trackers/", "mainEntityOfPage": "https://aibenar.dev/blog/2026-12-06-benar-tanya-ask-an-ai-about-the-trackers/", "image": "https://aibenar.dev/share.png", "author": {"@type": "Person", "name": "Suhaimi Bin Zainal Shah", "url": "https://aibenar.dev/#portfolio"}, "publisher": {"@type": "Organization", "name": "AI Benar Advisory", "url": "https://aibenar.dev/", "logo": {"@type": "ImageObject", "url": "https://aibenar.dev/favicon.svg"}}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -53,6 +61,7 @@ try{var t=localStorage.getItem("aibenar-theme");if(t==="dark"||t==="light")docum
 <article class="post"><p class="eyebrow">Blog</p><h1 class="post-title">Benar Tanya: ask an AI about the trackers</h1><p class="meta"><time datetime="2026-12-10">10 December 2026</time></p>
 <p>I keep three AI governance trackers. The ASEAN one lists 74 incidents, 100 responses and 112 instruments. The EU one has 18, 33 and 68. The MENAT one has 86 records across 20 jurisdictions. They are public, they are verified, and almost nobody reads them. A JSON file is not something a person opens to answer a question. People ask in plain language: what happened with deepfake scams in Singapore? Ask a chatbot and the usual result is confident, fluent and half invented.</p>
 <p>Benar Tanya is my answer to that. The name is Malay for to ask, and it pairs with AI Jawab, my other tool, which answers questionnaires. It is a public MCP server: a small service any AI app can query. It knows three things: how to search the trackers, how to fetch one record by its id, and how to report the live counts. It has no model of its own. Your model's words, the tracker's facts. That split is the whole design.</p>
+<p>If you would rather see the picture than the paragraph, there is an interactive diagram that shows how a question travels from an app, through the server, to the trackers, and what happens when there is no answer: <a href="/benar-tanya/architecture.html">how Benar Tanya works</a>.</p>
 <p>The rule it lives by is cite or stay silent. Every answer has to come from a verified tracker record, with the source attached, or the server says exactly one sentence, "No matching record in the trackers," and stops. There is no browsing, no guessing, no filling in from training data. Silence is a feature, not a failure mode. A tracker that invents a law is worse than a tracker that admits it has no record.</p>
 <p>I connected it to Perplexity first, because that is where I could test it without asking an admin. The connector page states the promise in one line: every answer comes from a verified tracker record with its source, or it stays silent. Perplexity lists the three tools under Read-only tools. The server can only read; it cannot change anything.</p>
 <p><figure><img src="/assets/benar-tanya-perplexity-connector.png" alt="The Benar Tanya connector in Perplexity: Connected, with the three tools under Read-only tools, all allowed."><figcaption>The Benar Tanya connector in Perplexity: Connected, with the three tools under Read-only tools, all allowed.</figcaption></figure></p>

@@ -3,20 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Benar Advisory: independent AI governance research, practical compliance guidance and private tools</title>
-<meta name="description" content="Independent AI governance research and practical compliance guidance, from London: trackers of AI incidents, responses and policies in ASEAN and the EU, and free, on-device tools.">
+<title>AI Benar Advisory | AI governance research, compliance guidance and private tools</title>
+<meta name="description" content="Independent AI governance research and practical compliance guidance from London: ASEAN, EU and MENAT trackers of AI incidents, responses and policies, a portfolio of public-sector and AI work, and free on-device tools.">
 <meta name="theme-color" content="#1b5e4f">
 <link rel="canonical" href="https://aibenar.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI Benar Advisory">
-<meta property="og:title" content="AI Benar Advisory: independent AI governance research, practical compliance guidance and private tools">
-<meta property="og:description" content="Independent AI governance research and practical compliance guidance, from London: trackers of AI incidents, responses and policies in ASEAN and the EU, and free, on-device tools.">
+<meta property="og:title" content="AI Benar Advisory | AI governance research, compliance guidance and private tools">
+<meta property="og:description" content="Independent AI governance research and practical compliance guidance from London: ASEAN, EU and MENAT trackers of AI incidents, responses and policies, a portfolio of public-sector and AI work, and free on-device tools.">
 <meta property="og:url" content="https://aibenar.dev/">
 <meta property="og:image" content="https://aibenar.dev/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="AI Benar Advisory. Benar: Malay for true, correct, right.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Benar Advisory | AI governance research, compliance guidance and private tools">
+<meta name="twitter:description" content="Independent AI governance research and practical compliance guidance from London: ASEAN, EU and MENAT trackers of AI incidents, responses and policies, a portfolio of public-sector and AI work, and free on-device tools.">
+<meta name="twitter:image" content="https://aibenar.dev/share.png">
+<meta property="og:locale" content="en_GB">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/favicon.svg">
@@ -24,7 +28,7 @@
 <script>/* Apply a saved theme choice before first paint; otherwise the system setting decides. */
 try{var t=localStorage.getItem("aibenar-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="alternate" type="application/rss+xml" title="AI Benar blog" href="/blog/feed.xml">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"AI Benar","alternateName":"AI Benar Advisory","url":"https://aibenar.dev/","logo":"https://aibenar.dev/favicon.svg","foundingDate":"2026-11","foundingLocation":{"@type":"Place","name":"London, United Kingdom"},"founder":{"@type":"Person","name":"Suhaimi Zainal Shah"},"sameAs":["https://github.com/suhaimizainalshah"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://aibenar.dev/#website","url":"https://aibenar.dev/","name":"AI Benar Advisory","inLanguage":"en-GB","publisher":{"@id":"https://aibenar.dev/#org"}},{"@type":"Organization","@id":"https://aibenar.dev/#org","name":"AI Benar","alternateName":"AI Benar Advisory","url":"https://aibenar.dev/","logo":"https://aibenar.dev/favicon.svg","foundingDate":"2026-11","foundingLocation":{"@type":"Place","name":"London, United Kingdom"},"founder":{"@id":"https://aibenar.dev/#person"},"sameAs":["https://github.com/suhaimizainalshah"]},{"@type":"Person","@id":"https://aibenar.dev/#person","name":"Suhaimi Bin Zainal Shah","url":"https://aibenar.dev/#portfolio","jobTitle":"AI governance specialist","worksFor":{"@id":"https://aibenar.dev/#org"},"alumniOf":{"@type":"CollegeOrUniversity","name":"London School of Economics and Political Science"},"sameAs":["https://github.com/suhaimizainalshah"]}]}</script>
 <style>
 /* Fraunces, self-hosted: the font files live in /assets/fonts/ (latin subset, variable weight 400-700). */
 @font-face{
@@ -348,10 +352,62 @@ html.still .headword .syl,html.still main section.lit>h2::after,html.still main 
 .sky-row label{display:inline-flex;align-items:center;gap:.45rem;color:var(--muted)}
 .sky-row input[type=range]{accent-color:var(--gold-bright);width:7rem}
 .sky-row input[type=checkbox]{accent-color:var(--ledger);width:1rem;height:1rem}
+
+/* ===== Portfolio improvement (20 Dec 2026): icon grid, wordmark chips, role tabs, provenance, circuit hero, ripples ===== */
+.position-line{font:600 1.2rem/1.4 var(--serif);margin:1.1rem 0 0;max-width:34ch}
+.position-line .place{color:var(--ledger)}
+/* Circuit traces behind the hero: static SVG, one slow dash drift, off under reduced motion or html.still */
+.f-circuit{opacity:.32}
+.f-circuit path{stroke:var(--field-major);stroke-width:1.2;fill:none}
+.f-circuit circle{fill:var(--ledger);opacity:.3}
+.f-circuit .flow{stroke-dasharray:6 14;animation:circuit-flow 14s linear infinite}
+@keyframes circuit-flow{to{stroke-dashoffset:-400}}
+html.still .f-circuit .flow{animation:none}
+@media (prefers-reduced-motion:reduce){.f-circuit .flow{animation:none}}
+/* Wordmark chips: text-only employer marks, deliberately not official logos */
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;margin:1rem 0 0;padding:0}
+.chip{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;padding:.5rem .9rem;border:1px solid var(--rule);border-radius:999px;background:var(--surface);font-weight:700;font-size:.93rem;color:var(--ink);text-decoration:none}
+.chip:hover{border-color:color-mix(in srgb,var(--ledger) 50%,var(--rule));text-decoration:none}
+.chip svg{width:1.15rem;height:1.15rem;color:var(--ledger);flex:none}
+.chip small{font-weight:600;color:var(--muted)}
+.chips-note{margin:.6rem 0 0;font-size:.86rem;color:var(--muted)}
+/* Icon grid */
+.icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.8rem;list-style:none;margin:1.1rem 0 0;padding:0}
+.icon-tile{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;min-height:44px;padding:.9rem;border:1px solid var(--rule);border-radius:12px;background:var(--surface);text-decoration:none;color:var(--ink);font-weight:700;font-size:.92rem;line-height:1.3}
+.icon-tile:hover{border-color:color-mix(in srgb,var(--ledger) 50%,var(--rule))}
+.icon-tile svg{width:2.6rem;height:2.6rem;color:var(--ledger);flex:none}
+.icon-tile small{font-weight:600;color:var(--muted);font-size:.8rem}
+/* Role tabs */
+.role-card{border:1px solid var(--rule);border-radius:12px;background:var(--surface);padding:1.2rem;margin-top:1rem}
+.role-head{display:flex;flex-wrap:wrap;gap:.4rem .9rem;align-items:baseline;justify-content:space-between;padding-bottom:.7rem;border-bottom:1px solid var(--rule)}
+.role-head h3{font-size:1.3rem}
+.role-dates{color:var(--muted);font-weight:600;font-size:.9rem}
+.tablist{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 0}
+.tab-btn{position:relative;overflow:hidden;min-height:44px;padding:.55rem .95rem;border:1px solid var(--rule);border-radius:999px;background:var(--paper);color:var(--muted);font:700 .9rem var(--sans);cursor:pointer}
+.tab-btn[aria-selected="true"]{background:color-mix(in srgb,var(--ledger) 13%,var(--surface));color:var(--ink);border-color:var(--ledger);box-shadow:inset 0 -2px 0 var(--ledger)}
+.tab-panel{margin-top:1rem}
+.tab-panel p{margin:.4rem 0;max-width:42rem}
+.tab-panel ul{margin:.4rem 0;padding-left:1.2rem;max-width:42rem}
+.impact-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1rem;margin:.6rem 0 0}
+.impact-nums strong{font:600 1.7rem/1.1 var(--serif);display:block;color:var(--ink)}
+.impact-nums span{font-size:.85rem;color:var(--muted)}
+.provenance{margin:.35rem 0 0;font-size:.82rem;color:var(--muted);font-style:italic}
+/* Ripples: click feedback and one soft ring as a section arrives; both off under reduced motion / html.still */
+.ripple-ink{position:absolute;border-radius:50%;background:color-mix(in srgb,var(--ledger) 20%,transparent);transform:scale(0);pointer-events:none;animation:ripple .55s var(--ease-out) forwards}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+main section{position:relative}
+.section-ring{position:absolute;left:1.2rem;top:2.2rem;width:.6rem;height:.6rem;border-radius:50%;border:2px solid var(--ledger);opacity:0;pointer-events:none}
+main section.ringed .section-ring{animation:section-ring 1.4s var(--ease-out) 1}
+@keyframes section-ring{0%{opacity:.7;transform:scale(.4)}100%{opacity:0;transform:scale(14)}}
+html.still .ripple-ink,html.still .section-ring{display:none}
+@media (prefers-reduced-motion:reduce){.ripple-ink,.section-ring{display:none}}
+.motion-row{display:flex;align-items:center;gap:.5rem;margin-top:.8rem;font-size:.9rem;color:var(--muted)}
+.motion-row input{accent-color:var(--ledger);width:1rem;height:1rem}
+@media (max-width:600px){.icon-grid{grid-template-columns:repeat(2,1fr)}.role-card{padding:1rem}.head-row{flex-wrap:nowrap;align-items:flex-start;padding-block:.4rem}.top-nav{flex-wrap:wrap;row-gap:.25rem}}
 </style>
 </head>
 <body id="top">
-<div class="field" aria-hidden="true"><svg class="f-sky" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMin slice"></svg></div>
+<div class="field" aria-hidden="true"><svg class="f-sky" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMin slice"></svg><svg class="f-circuit" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M-20 120h300l40 40h220"/><path class="flow" d="M-20 120h300l40 40h220"/><path d="M1620 80H1240l-50 50H980"/><path class="flow" d="M1620 80H1240l-50 50H980"/><path d="M60 900V560l60-60h180"/><path d="M1500 900V600l-70-70h-160"/><circle cx="280" cy="120" r="5"/><circle cx="560" cy="160" r="5"/><circle cx="1240" cy="80" r="5"/><circle cx="1190" cy="130" r="5"/><circle cx="300" cy="500" r="5"/><circle cx="1270" cy="530" r="5"/></svg></div>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-head">
@@ -369,6 +425,7 @@ html.still .headword .syl,html.still main section.lit>h2::after,html.still main 
     </a>
     <nav class="top-nav" aria-label="Page sections">
       <a href="#advisory">Advisory</a>
+      <a href="#portfolio">Portfolio</a>
       <a href="#trackers">Trackers</a>
       <a href="#tools">Tools</a>
       <a href="#contact">Contact</a>
@@ -385,6 +442,7 @@ html.still .headword .syl,html.still main section.lit>h2::after,html.still main 
   <h1 class="headword" lang="ms"><span class="sr">AI Benar Advisory: </span><span>be</span><span class="syl">·</span><span>nar</span></h1>
   <p class="gram">Malay, adjective</p>
   <p class="sense">True; correct; right.</p>
+  <p class="position-line">Singaporean public-sector practitioner turned AI governance specialist, <span class="place">London</span>.</p>
   <p class="lede">Independent research, practical compliance guidance and on-device tools for AI governance and safety, based in London. Every claim is sourced so it can be checked, and every tool runs locally in your browser.</p>
   <p class="hero-actions">
     <a class="cta" href="/AI-Benar-Advisory/#contact">Book a free 20-minute call</a>
@@ -401,6 +459,141 @@ html.still .headword .syl,html.still main section.lit>h2::after,html.still main 
       <li><span class="n" aria-hidden="true">2</span><h3>Map them</h3><p>The crosswalk lines rules up side by side, starting with the EU AI Act and the US NIST AI Risk Management Framework, so one programme can meet several.</p><a href="/AI-Benar-Advisory/crosswalk.html">Open the crosswalk</a></li>
       <li><span class="n" aria-hidden="true">3</span><h3>Build privacy-first tools</h3><p>Free browser tools that put the rules into practice, and work on your device without accounts or tracking.</p><a href="#tools">See the tools</a></li>
     </ol>
+  </section>
+
+
+  <section id="portfolio" aria-labelledby="h-portfolio">
+    <h2 id="h-portfolio">Portfolio: where I have worked, what I have built</h2>
+    <p class="intro">A decade in Singapore public service, then AI governance research and tools from London. Tap an employer to jump to the role, or a product to open it.</p>
+    <h3 class="group-label">Employers and affiliations</h3>
+    <ul class="chips">
+      <li><a class="chip" href="#role-moe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>Ministry of Education, Singapore <small>2016 to 2025</small></a></li>
+      <li><a class="chip" href="#role-tasek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="M16 5.4a3.2 3.2 0 0 1 0 5.9M18.5 15.4c1.7.7 2.5 2.2 2.5 4.6"/></svg>Tasek <small>2023 to 2024, secondment</small></a></li>
+      <li><a class="chip" href="#role-ideas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 21h16M6 21V9m4 12V9m4 12V9m4 12V9M3 9l9-5 9 5z"/></svg>LSE IDEAS <small>Pakistan 2047</small></a></li>
+      <li><a class="chip" href="#role-advisory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>QS Responsible AI Consortium <small>SHEworks</small></a></li>
+      <li><a class="chip" href="#role-advisory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M19 10v8M9 18v-5m6 5v-5M3 21h18"/></svg>Civitas Schools <small>on a break, restarting January 2027 if all goes to plan</small></a></li>
+    </ul>
+    <p class="chips-note">Names are shown as text to identify where I worked. They are not endorsements, and no official logos are used.</p>
+
+    <h3 class="group-label">Products and trackers</h3>
+    <ul class="icon-grid">
+      <li><a class="icon-tile" href="/ASEAN-AI-Governance-Tracker/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="4"/><path d="M14 32h36M32 6c8 8 8 44 0 52M32 6c-8 8-8 44 0 52" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="32" r="4" fill="currentColor" fill-opacity=".55"/>
+</svg>ASEAN Tracker<small>Incidents, responses, instruments</small></a></li>
+      <li><a class="icon-tile" href="/EU-AI-Governance-Tracker/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="50.0" cy="32.0" r="2.6" fill="currentColor" fill-opacity=".55"/><circle cx="47.6" cy="41.0" r="2.6" fill="currentColor" fill-opacity=".55"/><circle cx="41.0" cy="47.6" r="2.6" fill="currentColor" fill-opacity=".55"/><circle cx="32.0" cy="50.0" r="2.6" fill="currentColor" fill-opacity=".55"/><circle cx="23.0" cy="47.6" r="2.6" fill="currentColor" fill-opacity=".55"/><circle cx="16.4" cy="41.0" r="2.6" fill="currentColor" fill-opacity=".55"/><circle cx="14.0" cy="32.0" r="2.6" fill="currentColor" fill-opacity=".55"/><circle cx="16.4" cy="23.0" r="2.6" fill="currentColor" fill-opacity=".55"/><circle cx="23.0" cy="16.4" r="2.6" fill="currentColor" fill-opacity=".55"/><circle cx="32.0" cy="14.0" r="2.6" fill="currentColor" fill-opacity=".55"/><circle cx="41.0" cy="16.4" r="2.6" fill="currentColor" fill-opacity=".55"/><circle cx="47.6" cy="23.0" r="2.6" fill="currentColor" fill-opacity=".55"/><circle cx="32" cy="32" r="4" fill="currentColor"/>
+</svg>EU Tracker<small>Incidents and implementation</small></a></li>
+      <li><a class="icon-tile" href="/MENAT-AI-Governance-Tracker/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<path d="M32 6l7 18 19 1-15 12 5 19-16-11-16 11 5-19-15-12 19-1z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="30" r="4" fill="currentColor" fill-opacity=".55"/>
+</svg>MENAT Tracker<small>20 jurisdictions</small></a></li>
+      <li><a class="icon-tile" href="#tools"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<path d="M10 12h44v30H28l-12 10v-10h-6z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M20 24h24M20 32h16" stroke="currentColor" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
+</svg>Benar Tanya<small>Cite-or-stay-silent MCP server</small></a></li>
+      <li><a class="icon-tile" href="https://naik.aibenar.dev"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<path d="M10 50c12-2 14-10 22-14 8-4 12-10 22-12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="14" r="5" fill="currentColor" fill-opacity=".55"/><path d="M14 56h36" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+</svg>Naik<small>Youth pathways coach</small></a></li>
+      <li><a class="icon-tile" href="/AI-Benar-Advisory/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="4"/><path d="M32 12v6M32 46v6M12 32h6M46 32h6" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="32" r="5" fill="currentColor" fill-opacity=".55"/>
+</svg>AI Benar Advisory<small>Compliance guidance</small></a></li>
+      <li><a class="icon-tile" href="#tools"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<path d="M8 18h48M8 32h48M8 46h48" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="22" cy="18" r="4" fill="currentColor" fill-opacity=".55"/><circle cx="42" cy="32" r="4" fill="currentColor" fill-opacity=".55"/><circle cx="28" cy="46" r="4" fill="currentColor" fill-opacity=".55"/>
+</svg>Tapis<small>Privacy filter</small></a></li>
+      <li><a class="icon-tile" href="#tools"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<path d="M32 8l18 6v14c0 12-8 21-18 26C22 49 14 40 14 28V14z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M24 32l6 6 10-12" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>Selut<small>Consent sludge checker</small></a></li>
+      <li><a class="icon-tile" href="#tools"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<path d="M32 8l6 16 17 1-13 11 4 17-14-10-14 10 4-17-13-11 17-1z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="30" r="4" fill="currentColor" fill-opacity=".55"/>
+</svg>AI Asli<small>AI content checker</small></a></li>
+      <li><a class="icon-tile" href="#tools"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<rect x="10" y="10" width="44" height="44" rx="8" fill="none" stroke="currentColor" stroke-width="4"/><path d="M20 24h24M20 34h16M20 44h20" stroke="currentColor" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
+</svg>AI Jawab<small>Questionnaire answers</small></a></li>
+      <li><a class="icon-tile" href="/little-light-lit/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<path d="M32 10v6M18 16l4 4M46 16l-4 4" stroke="currentColor" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/><path d="M24 34a8 8 0 1 1 16 0c0 4-2 5-2 9H26c0-4-2-5-2-9z" fill="none" stroke="currentColor" stroke-width="4"/><path d="M27 50h10" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+</svg>Little Light Lit<small>Creative studios</small></a></li>
+      <li><a class="icon-tile" href="#role-moe"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<circle cx="32" cy="34" r="20" fill="none" stroke="currentColor" stroke-width="4"/><path d="M32 24v10l7 5" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/><path d="M24 8h16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+</svg>Brain Boost Time<small>Classroom breaks, MOE</small></a></li>
+      <li><a class="icon-tile" href="#tools"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<path d="M8 48a24 24 0 0 1 48 0z" fill="none" stroke="currentColor" stroke-width="4"/><path d="M32 48L46 30M32 48V26M32 48L18 30" stroke="currentColor" stroke-opacity=".55" stroke-width="3"/><circle cx="32" cy="48" r="3" fill="currentColor"/>
+</svg>Protractor Protector<small>On-screen protractor</small></a></li>
+    </ul>
+
+    <article class="role-card" id="role-moe">
+      <div class="role-head"><h3>Ministry of Education, Singapore</h3><span class="role-dates">2016 to 2025</span></div>
+      <div class="tablist" role="tablist" aria-label="Ministry of Education role detail">
+        <button class="tab-btn" role="tab" aria-selected="true" data-panel="moe-overview">Overview</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-panel="moe-role">Role</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-panel="moe-duties">Duties</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-panel="moe-projects">Projects</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-panel="moe-impact">Impact</button>
+      </div>
+      <div class="tab-panel" id="moe-overview"><p>Teacher, assistant year head and educational technology officer across a decade in Singapore schools and the ministry. Education as an escalator to social mobility is the thread through all of it.</p></div>
+      <div class="tab-panel" id="moe-role" hidden><p>Assistant Year Head (January to September 2025), leading 14 teachers and 300 students; Educational Technology Officer (2020 to 2022) in the Educational Technology Division; classroom teacher before that. Google for Education Innovator and Champion.</p></div>
+      <div class="tab-panel" id="moe-duties" hidden><ul><li>Year-head leadership: pastoral care, discipline systems and teacher coaching for a 300-student cohort.</li><li>Blended Learning Policy workgroup secretariat.</li><li>Designing and evaluating classroom technology at national scale.</li></ul></div>
+      <div class="tab-panel" id="moe-projects" hidden><p><strong>Brain Boost Time</strong>, an in-class break tool for primary teachers: design and build led by me within Classroom of the Future. No ads, no logins, about five minutes a break. Live at go.gov.sg/etdbbt, with the Brain Boost Timer extension in the Chrome Web Store.</p></div>
+      <div class="tab-panel" id="moe-impact" hidden>
+        <div class="impact-nums"><div><strong>~2,000</strong><span>returning users at peak</span></div><div><strong>Gold</strong><span>MOE Innergy Award 2022</span></div><div><strong>14 / 300</strong><span>teachers led / students in cohort</span></div></div>
+        <p class="provenance">Numbers come from ministry usage records and the Innergy award citation; the peak figure is from my project records.</p>
+      </div>
+    </article>
+
+    <article class="role-card" id="role-tasek">
+      <div class="role-head"><h3>Tasek</h3><span class="role-dates">2023 to 2024, secondment</span></div>
+      <div class="tablist" role="tablist" aria-label="Tasek role detail">
+        <button class="tab-btn" role="tab" aria-selected="true" data-panel="tasek-overview">Overview</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-panel="tasek-role">Role</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-panel="tasek-duties">Duties</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-panel="tasek-projects">Projects</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-panel="tasek-impact">Impact</button>
+      </div>
+      <div class="tab-panel" id="tasek-overview"><p>Seconded to lead youth programmes at Tasek, a Singapore charity whose board is chaired by Jane Ittogi, with President Tharman as Patron.</p></div>
+      <div class="tab-panel" id="tasek-role" hidden><p>Management lead for youth programmes, running a ten-person department and governing programme budgets of up to S$100,000 a year.</p></div>
+      <div class="tab-panel" id="tasek-duties" hidden><ul><li>Programme design, fundraising and evaluation for youth pathways work.</li><li>Convening stakeholders across government, funders and community partners.</li><li>Inclusion by design: assistant-facilitator roles for older youth, and accommodations for hard-of-hearing staff and neurodivergent children.</li></ul></div>
+      <div class="tab-panel" id="tasek-projects" hidden><p><strong>Tasek Rising</strong>: I built the business case for a S$500,000 programme, including a S$200,000 Quantedge Foundation initiative whose evaluation plan I negotiated. The 2024 anniversary convened the President of Singapore, an MP and senior stakeholders, and produced a book of youth voices and poetry.</p></div>
+      <div class="tab-panel" id="tasek-impact" hidden>
+        <div class="impact-nums"><div><strong>S$500,000</strong><span>programme raised</span></div><div><strong>S$200,000</strong><span>Quantedge initiative within it</span></div><div><strong>2.5 : 1</strong><span>social return on investment</span></div></div>
+        <p class="provenance">Numbers come from the Tasek Rising business case and programme evaluation records.</p>
+      </div>
+    </article>
+
+    <article class="role-card" id="role-ideas">
+      <div class="role-head"><h3>LSE IDEAS, Pakistan 2047</h3><span class="role-dates">2025 to May 2027</span></div>
+      <div class="tablist" role="tablist" aria-label="LSE IDEAS role detail">
+        <button class="tab-btn" role="tab" aria-selected="true" data-panel="ideas-overview">Overview</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-panel="ideas-role">Role</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-panel="ideas-duties">Duties</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-panel="ideas-projects">Projects</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-panel="ideas-impact">Impact</button>
+      </div>
+      <div class="tab-panel" id="ideas-overview"><p>Coordinating Pakistan 2047 at LSE IDEAS, a foresight project bringing together up to 20 expert thought leaders, alongside my MSc in International Social and Public Policy, awarded with Distinction.</p></div>
+      <div class="tab-panel" id="ideas-role" hidden><p>Project coordinator: expert liaison, scheduling across time zones, and keeping a multi-country contributor group moving to publication.</p></div>
+      <div class="tab-panel" id="ideas-duties" hidden><ul><li>Coordinating up to 20 expert contributors and their chapters.</li><li>Research support and synthesis for the foresight volume.</li><li>My dissertation, awarded Distinction (73), analysed educational stratification in Qatar and the UAE using TIMSS microdata on 44,300 students.</li></ul></div>
+      <div class="tab-panel" id="ideas-projects" hidden><p>Pakistan 2047 foresight volume; dissertation flipbook published on this site; co-authorship of an ASEAN AI governance report, and a Tech for Good Institute op-ed on its CDSI index (submitted, not published).</p></div>
+      <div class="tab-panel" id="ideas-impact" hidden>
+        <div class="impact-nums"><div><strong>20</strong><span>expert contributors coordinated</span></div><div><strong>Distinction</strong><span>MSc and dissertation (73)</span></div><div><strong>44,300</strong><span>students in dissertation microdata</span></div></div>
+        <p class="provenance">Numbers come from the LSE IDEAS project brief, my LSE award letter, and the TIMSS 2015 and 2019 Grade 8 datasets.</p>
+      </div>
+    </article>
+
+    <article class="role-card" id="role-advisory">
+      <div class="role-head"><h3>AI Benar Advisory and independent work</h3><span class="role-dates">2025 to now, London</span></div>
+      <div class="tablist" role="tablist" aria-label="Advisory role detail">
+        <button class="tab-btn" role="tab" aria-selected="true" data-panel="adv-overview">Overview</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-panel="adv-role">Role</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-panel="adv-duties">Duties</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-panel="adv-projects">Projects</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-panel="adv-impact">Impact</button>
+      </div>
+      <div class="tab-panel" id="adv-overview"><p>Independent AI compliance and governance practice: "True to the rules. Right for your users." Three public trackers, a cite-or-stay-silent MCP server, and free on-device tools, all verifiable-only.</p></div>
+      <div class="tab-panel" id="adv-role" hidden><p>Founder and practitioner: research, compliance guidance for the EU, Vietnam, South Korea and ASEAN, and product building. Also SHEworks development lead in the QS Responsible AI Consortium with Lenovo and Orange, and teaching at Civitas Schools in Somers Town (on a break, restarting January 2027 if all goes to plan).</p></div>
+      <div class="tab-panel" id="adv-duties" hidden><ul><li>EU AI Act transparency duties in practice: chatbot disclosure and AI-generated content labelling, mapped to statutory sections.</li><li>Weekly tracker maintenance with primary sources for every record.</li><li>Browser tools that run on-device, with no accounts and no tracking.</li></ul></div>
+      <div class="tab-panel" id="adv-projects" hidden><p>ASEAN, EU and MENAT trackers; Benar Tanya; Naik, a youth pathways coach answering only from verified sources; Tapis, Selut, AI Asli, AI Jawab; Little Light Lit studios; Protractor Protector.</p></div>
+      <div class="tab-panel" id="adv-impact" hidden>
+        <div class="impact-nums"><div><strong>312</strong><span>tracker records across three trackers</span></div><div><strong>3,000+</strong><span>Protractor Protector users</span></div><div><strong>84</strong><span>verified documents in Naik's library</span></div></div>
+        <p class="provenance">Numbers come from the tracker databases (19 December 2026), the Chrome Web Store listing, and the Naik library count.</p>
+      </div>
+    </article>
+    <p class="motion-row"><input type="checkbox" id="motion-toggle" checked><label for="motion-toggle">Page animation (circuit drift and ripples)</label></p>
   </section>
 
   <section id="advisory" aria-labelledby="h-advice">
@@ -423,6 +616,7 @@ html.still .headword .syl,html.still main section.lit>h2::after,html.still main 
           <li><strong>107</strong><span>official responses</span></li>
           <li><strong>127</strong><span>instruments</span></li>
         </ul>
+        <p class="provenance">Numbers come from the tracker database, counted 19 December 2026; every record carries its primary source.</p>
         <div class="item-links">
           <a href="/ASEAN-AI-Governance-Tracker/">Open tracker</a>
           <a href="https://github.com/suhaimizainalshah/ASEAN-AI-Governance-Tracker" target="_blank" rel="noopener noreferrer">Source code (GitHub)<span class="ext" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>
@@ -436,6 +630,7 @@ html.still .headword .syl,html.still main section.lit>h2::after,html.still main 
           <li><strong>33</strong><span>official responses</span></li>
           <li><strong>72</strong><span>instruments</span></li>
         </ul>
+        <p class="provenance">Numbers come from the tracker database, counted 19 December 2026; every record carries its primary source.</p>
         <div class="item-links">
           <a href="/EU-AI-Governance-Tracker/">Open tracker</a>
           <a href="https://github.com/suhaimizainalshah/EU-AI-Governance-Tracker" target="_blank" rel="noopener noreferrer">Source code (GitHub)<span class="ext" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>
@@ -448,6 +643,7 @@ html.still .headword .syl,html.still main section.lit>h2::after,html.still main 
           <li><strong>86</strong><span>records</span></li>
           <li><strong>20</strong><span>jurisdictions</span></li>
         </ul>
+        <p class="provenance">Numbers come from the tracker database, counted 19 December 2026; every record carries its primary source.</p>
         <div class="item-links">
           <a href="/MENAT-AI-Governance-Tracker/">Open tracker</a>
           <a href="https://github.com/suhaimizainalshah/MENAT-AI-Governance-Tracker" target="_blank" rel="noopener noreferrer">Source code (GitHub)<span class="ext" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>
@@ -766,6 +962,52 @@ html.still .headword .syl,html.still main section.lit>h2::after,html.still main 
 </script>
 <script src="/assets/sky-data.js" defer></script>
 <script src="/assets/sky.js" defer></script>
+
+<script id="portfolio-js">
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var stored = null; try{ stored = localStorage.getItem('aibenar-motion'); }catch(e){}
+  var toggle = document.getElementById('motion-toggle');
+  function applyMotion(on){ document.documentElement.classList.toggle('still', !on); if(toggle) toggle.checked = on; }
+  applyMotion(stored === null ? !reduce.matches : stored === 'on');
+  if(toggle) toggle.addEventListener('change', function(){ applyMotion(toggle.checked); try{ localStorage.setItem('aibenar-motion', toggle.checked ? 'on' : 'off'); }catch(e){} });
+  function motionOn(){ return !document.documentElement.classList.contains('still') && !reduce.matches; }
+  /* Tabs */
+  document.querySelectorAll('.role-card').forEach(function(card){
+    var btns = card.querySelectorAll('.tab-btn');
+    btns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        btns.forEach(function(b){ b.setAttribute('aria-selected','false'); document.getElementById(b.dataset.panel).hidden = true; });
+        btn.setAttribute('aria-selected','true');
+        document.getElementById(btn.dataset.panel).hidden = false;
+      });
+    });
+  });
+  /* Click ripple on interactive tiles, tabs and calls to action */
+  document.addEventListener('click', function(e){
+    if(!motionOn()) return;
+    var t = e.target.closest('.icon-tile,.tab-btn,.cta,.chip');
+    if(!t) return;
+    var r = t.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2;
+    var s = document.createElement('span'); s.className = 'ripple-ink';
+    s.style.width = s.style.height = d + 'px';
+    s.style.left = (e.clientX - r.left - d/2) + 'px'; s.style.top = (e.clientY - r.top - d/2) + 'px';
+    t.appendChild(s); setTimeout(function(){ s.remove(); }, 600);
+  });
+  /* One soft ring as each section first arrives */
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          if(motionOn()){ var ring = document.createElement('span'); ring.className='section-ring'; ring.setAttribute('aria-hidden','true'); en.target.appendChild(ring); en.target.classList.add('ringed'); }
+          io.unobserve(en.target);
+        }
+      });
+    },{threshold:.12});
+    document.querySelectorAll('main section').forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
 <script>/* Dark/light toggle: the system theme applies until the visitor chooses; the choice is remembered on this device only. */
 (function(){var b=document.getElementById("theme-toggle");if(!b)return;var root=document.documentElement;var mq=window.matchMedia("(prefers-color-scheme: dark)");function effective(){return root.dataset.theme||(mq.matches?"dark":"light");}function paint(){var d=effective()==="dark";b.setAttribute("aria-pressed",d?"true":"false");b.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",d?"#0f1714":"#1b5e4f");}b.addEventListener("click",function(){var next=effective()==="dark"?"light":"dark";root.dataset.theme=next;try{localStorage.setItem("aibenar-theme",next);}catch(e){}paint();});if(mq.addEventListener)mq.addEventListener("change",paint);paint();})();</script>
 </body>

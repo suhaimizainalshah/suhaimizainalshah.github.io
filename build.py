@@ -15,6 +15,7 @@ A post starts with a few lines of details between --- lines, then the text in Ma
     Paragraphs, ## headings, - lists, > quotes, **bold**, *italic*, [links](https://example.org) and `code`.
 """
 import html
+import json
 import re
 import sys
 from pathlib import Path
@@ -57,11 +58,11 @@ TEMPLATE = (ROOT / "templates" / "page.html").read_text(encoding="utf-8")
 HEADER = (ROOT / "templates" / "header.html").read_text(encoding="utf-8")
 
 
-def page(path, title, description, body, og_type="website", og_title=None, blog=False):
+def page(path, title, description, body, og_type="website", og_title=None, blog=False, extra_head=""):
     head = HEADER.replace("{blog_current}", ' aria-current="page"' if blog else "")
     out = TEMPLATE
     for k, v in {"{title}": html.escape(title), "{description}": html.escape(description), "{path}": path, "{og_type}": og_type,
-                 "{og_title}": html.escape(og_title or title), "{header}": head, "{body}": body, "{extra_head}": ""}.items():
+                 "{og_title}": html.escape(og_title or title), "{header}": head, "{body}": body, "{extra_head}": extra_head}.items():
         out = out.replace(k, v)
     return out
 
@@ -200,7 +201,15 @@ def build():
                 f'<p class="meta"><a href="/blog/">More posts</a></p></article>')
         d = ROOT / "blog" / p["slug"]
         d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(page(p["path"], p["title"] + " | AI Benar", p["summary"], body, "article", p["title"], blog=True), encoding="utf-8")
+        ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"],
+              "description": p["summary"], "datePublished": p["date"], "inLanguage": "en-GB",
+              "url": SITE + p["path"], "mainEntityOfPage": SITE + p["path"],
+              "image": SITE + "/share.png",
+              "author": {"@type": "Person", "name": "Suhaimi Bin Zainal Shah", "url": SITE + "/#portfolio"},
+              "publisher": {"@type": "Organization", "name": "AI Benar Advisory", "url": SITE + "/",
+                            "logo": {"@type": "ImageObject", "url": SITE + "/favicon.svg"}}}
+        extra = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>"
+        (d / "index.html").write_text(page(p["path"], p["title"] + " | AI Benar", p["summary"], body, "article", p["title"], blog=True, extra_head=extra), encoding="utf-8")
     # the blog's front page
     items = "".join(f'<li><a class="title-link" href="{p["path"]}">{html.escape(p["title"])}</a>'
                     f'<p class="meta"><time datetime="{p["date"]}">{long_date(p["date"])}</time></p><p>{html.escape(p["summary"])}</p></li>' for p in posts)
@@ -253,6 +262,10 @@ def build():
     # the site map for search engines: only pages on aibenar.dev
     urls = [SITE + where for _, _, where, _, inxml in PAGES if inxml] + [SITE + p["path"] for p in posts]
     lastmod = {SITE + p["path"]: p["date"] for p in posts}
+    lastmod[SITE + "/"] = "2026-12-20"
+    lastmod[SITE + "/portfolio/"] = "2026-12-20"
+    if posts:
+        lastmod[SITE + "/blog/"] = max(p["date"] for p in posts)
     xml = "".join(f"<url><loc>{html.escape(u)}</loc>" + (f"<lastmod>{lastmod[u]}</lastmod>" if u in lastmod else "") + "</url>" for u in urls)
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                       + xml + "</urlset>\n", encoding="utf-8")
