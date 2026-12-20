@@ -24,6 +24,8 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="AI Benar blog" href="/blog/feed.xml">
 <meta name="color-scheme" content="light dark">
+<script>/* Apply a saved theme choice before first paint; otherwise the system setting decides. */
+try{var t=localStorage.getItem("aibenar-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Phygital Wellness: movement, not another screen", "description": "Seven sensor-based activities as a web app that works offline. Why wellness should ask you to move, not to sit still and look at a screen.", "datePublished": "2026-12-17", "inLanguage": "en-GB", "url": "https://aibenar.dev/blog/2026-12-17-phygital-wellness/", "mainEntityOfPage": "https://aibenar.dev/blog/2026-12-17-phygital-wellness/", "image": "https://aibenar.dev/share.png", "author": {"@type": "Person", "name": "Suhaimi Bin Zainal Shah", "url": "https://aibenar.dev/#portfolio"}, "publisher": {"@type": "Organization", "name": "AI Benar Advisory", "url": "https://aibenar.dev/", "logo": {"@type": "ImageObject", "url": "https://aibenar.dev/favicon.svg"}}}</script>
 </head>
@@ -49,6 +51,10 @@
       <a href="/#contact">Contact</a>
       <a href="/blog/" aria-current="page">Blog</a>
     </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.4 10.4 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8Z" fill="currentColor"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2.5v2.2m0 14.6v2.2M2.5 12h2.2m14.6 0h2.2M5 5l1.6 1.6m10.8 10.8L19 19M19 5l-1.6 1.6M6.6 17.4 5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+    </button>
   </div>
 </header>
 <main id="main" class="wrap">
@@ -75,5 +81,7 @@
 <script>/* Anonymous visit counting with GoatCounter: no cookies, no personal data, and nothing at all if the browser sends Do Not Track or Global Privacy Control. */
 (function () { if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl || !/^https?:$/.test(location.protocol)) return;
   var s = document.createElement('script'); s.async = true; s.src = 'https://gc.zgo.at/count.js'; s.setAttribute('data-goatcounter', 'https://suhaimizs.goatcounter.com/count'); document.head.appendChild(s); })();</script>
+<script>/* Dark/light toggle: the system theme applies until the visitor chooses; the choice is remembered on this device only. */
+(function(){var b=document.getElementById("theme-toggle");if(!b)return;var root=document.documentElement;var mq=window.matchMedia("(prefers-color-scheme: dark)");function effective(){return root.dataset.theme||(mq.matches?"dark":"light");}function paint(){var d=effective()==="dark";b.setAttribute("aria-pressed",d?"true":"false");b.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",d?"#0f1714":"#1b5e4f");}b.addEventListener("click",function(){var next=effective()==="dark"?"light":"dark";root.dataset.theme=next;try{localStorage.setItem("aibenar-theme",next);}catch(e){}paint();});if(mq.addEventListener)mq.addEventListener("change",paint);paint();})();</script>
 </body>
 </html>
