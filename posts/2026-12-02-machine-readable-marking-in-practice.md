@@ -2,6 +2,8 @@
 title: Machine-readable marking, in practice: how SHEworks flags AI-generated answers
 date: 2026-12-02
 summary: The 2 December deadline is here. This is how one real prototype, SHEworks, marks its AI-generated answers in a machine-readable format: the exact flag, where it lives, and what it does not do.
+seo_title: Article 50 Machine-Readable Marking in Practice | AI Benar
+seo_description: How SHEworks marks AI-generated answers with a machine-readable flag under EU AI Act Article 50(2), beside the visible chatbot label. Code and limits.
 ---
 The 2 December deadline has arrived. My past post explained the duty: generative AI already on the EU market before 2 August 2026 must mark its outputs in a machine-readable format by 2 December 2026, under Article 50(2) of the AI Act. This post shows the work, not the theory. It’s how one real prototype does it, and what the flag does and does not do.
 

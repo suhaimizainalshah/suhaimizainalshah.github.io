@@ -2,6 +2,8 @@
 title: "Benar Tanya: ask an AI about the trackers"
 date: 2026-12-10
 summary: "Benar Tanya is a public MCP server over the ASEAN, EU and MENAT AI governance trackers. It answers questions from verified records, with the source attached, or it stays silent. It costs nothing to run."
+seo_title: Benar Tanya: Grounded AI Answers from Trackers | AI Benar
+seo_description: Benar Tanya is a free MCP server over the ASEAN, EU and MENAT trackers. It answers from verified records with sources, or stays silent. No guessing.
 ---
 
 I keep three AI governance trackers. The ASEAN one lists 74 incidents, 100 responses and 112 instruments. The EU one has 18, 33 and 68. The MENAT one has 86 records across 20 jurisdictions. They are public, they are verified, and almost nobody reads them. A JSON file is not something a person opens to answer a question. People ask in plain language: what happened with deepfake scams in Singapore? Ask a chatbot and the usual result is confident, fluent and half invented.

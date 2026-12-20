@@ -209,7 +209,9 @@ def build():
               "publisher": {"@type": "Organization", "name": "AI Benar Advisory", "url": SITE + "/",
                             "logo": {"@type": "ImageObject", "url": SITE + "/favicon.svg"}}}
         extra = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>"
-        (d / "index.html").write_text(page(p["path"], p["title"] + " | AI Benar", p["summary"], body, "article", p["title"], blog=True, extra_head=extra), encoding="utf-8")
+        seo_title = p.get("seo_title") or (p["title"] + " | AI Benar")
+        seo_description = p.get("seo_description") or p["summary"]
+        (d / "index.html").write_text(page(p["path"], seo_title, seo_description, body, "article", p.get("seo_title") or p["title"], blog=True, extra_head=extra), encoding="utf-8")
     # the blog's front page
     items = "".join(f'<li><a class="title-link" href="{p["path"]}">{html.escape(p["title"])}</a>'
                     f'<p class="meta"><time datetime="{p["date"]}">{long_date(p["date"])}</time></p><p>{html.escape(p["summary"])}</p></li>' for p in posts)
@@ -217,7 +219,7 @@ def build():
             'are finding, and the tools. <a href="/blog/subscribe/">Follow new posts</a> in a feed reader.</p></div>'
             + (f'<ul class="post-list">{items}</ul>' if posts else '<p>The first post is coming soon.</p>'))
     (ROOT / "blog").mkdir(exist_ok=True)
-    (ROOT / "blog" / "index.html").write_text(page("/blog/", "Blog | AI Benar", "Notes on AI governance and safety, the trackers and the tools.", body, blog=True), encoding="utf-8")
+    (ROOT / "blog" / "index.html").write_text(page("/blog/", "AI Governance Blog | EU AI Act and ASEAN Notes", "Plain-English notes on the EU AI Act, ASEAN AI governance and AI tools, with sources you can check: Article 50 labelling, chatbot disclosure, tracker findings.", body, blog=True), encoding="utf-8")
     # a page for people: what a feed is and how to follow it. Browsers show the feed file itself as raw code, so visible links come here.
     feed = SITE + "/blog/feed.xml"
     sub = ('<div class="page-head"><p class="eyebrow">Blog</p><h1>Follow new posts</h1><p class="intro">Get each new post as soon as it is '
@@ -231,7 +233,7 @@ def build():
            'New posts appear from time to time, and nothing else is ever sent.</p>'
            '<p class="meta"><a href="/blog/">Back to the blog</a></p></div>')
     (ROOT / "blog" / "subscribe").mkdir(parents=True, exist_ok=True)
-    (ROOT / "blog" / "subscribe" / "index.html").write_text(page("/blog/subscribe/", "Follow new posts | AI Benar", "Follow the AI Benar blog in a feed reader: the address to copy, and how it works.", sub, blog=True), encoding="utf-8")
+    (ROOT / "blog" / "subscribe" / "index.html").write_text(page("/blog/subscribe/", "Follow New AI Benar Posts by RSS Feed | AI Benar", "Follow new AI Benar posts on AI governance, the EU AI Act and the trackers in any feed reader. One address to copy, and no email sign-up needed.", sub, blog=True), encoding="utf-8")
     # RSS (for feed readers; people are sent to /blog/subscribe/ instead)
     rss_items = "".join(f"<item><title>{html.escape(p['title'])}</title><link>{SITE}{p['path']}</link><guid isPermaLink=\"true\">{SITE}{p['path']}</guid>"
                         f"<pubDate>{rfc822(p['date'])}</pubDate><description>{html.escape(p['summary'])}</description></item>" for p in posts)
@@ -258,7 +260,7 @@ def build():
     body = ('<div class="page-head"><p class="eyebrow">Find your way</p><h1>Site map</h1><p class="intro">Every page on aibenar.dev, and what each one is for.</p></div>'
             + "".join(parts))
     (ROOT / "sitemap").mkdir(exist_ok=True)
-    (ROOT / "sitemap" / "index.html").write_text(page("/sitemap/", "Site map | AI Benar", "Every page on aibenar.dev, and what each one is for.", body), encoding="utf-8")
+    (ROOT / "sitemap" / "index.html").write_text(page("/sitemap/", "Site map | AI Benar", "Every page on aibenar.dev, and what each one is for.", body, extra_head='<meta name="robots" content="noindex, follow">'), encoding="utf-8")
     # the site map for search engines: only pages on aibenar.dev
     urls = [SITE + where for _, _, where, _, inxml in PAGES if inxml] + [SITE + p["path"] for p in posts]
     lastmod = {SITE + p["path"]: p["date"] for p in posts}

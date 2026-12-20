@@ -2,6 +2,8 @@
 title: The 2 December deadline: machine-readable marking for AI-generated content
 date: 2026-11-28
 summary: Generative AI already on the EU market before 2 August 2026 must mark its outputs in a machine-readable format by 2 December 2026. What that means, who it catches, and a three-question check.
+seo_title: EU AI Act Marking Deadline: 2 December 2026 | AI Benar
+seo_description: Generative AI on the EU market before 2 August 2026 had to mark outputs in machine-readable form by 2 December 2026. Who Article 50(2) catches, plainly.
 ---
 Here’s a deadline that has been sitting in plain sight since July, and plenty of the teams it catches still haven’t done the work: **2 December 2026**.
 

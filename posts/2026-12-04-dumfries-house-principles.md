@@ -2,6 +2,8 @@
 title: "Ten principles are not assurance: what the Dumfries House Principles get right, and what they still need"
 date: 2026-12-04
 summary: "The Dumfries House Principles, published 4 December 2026, are welcome and well worded. They are also voluntary, with no signatories and no enforcement. Principles become assurance only when someone independent can test them, a human can say no, and a company can show the control."
+seo_title: Dumfries House AI Principles: The Assurance Test | AI Benar
+seo_description: The Dumfries House Principles are welcome but voluntary. What would turn ten AI principles into assurance an independent tester could actually verify?
 ---
 
 On 4 December 2026, King Charles III hosted a reception at Buckingham Palace to mark the publication of the Dumfries House Principles on Artificial Intelligence. The principles were drawn up after a meeting he convened on 17 September at Dumfries House, facilitated by the Ditchley Foundation, with leaders from Nvidia, Google DeepMind, OpenAI, Anthropic, Microsoft and Amazon.
