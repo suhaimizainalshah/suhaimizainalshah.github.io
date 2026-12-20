@@ -386,6 +386,7 @@ html.still .f-circuit .flow{animation:none}
 .chips-note{margin:.6rem 0 0;font-size:.86rem;color:var(--muted)}
 /* Icon grid */
 .icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.8rem;list-style:none;margin:1.1rem 0 0;padding:0}
+.icon-grid li{display:flex}.icon-tile{flex:1}
 .icon-tile{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;min-height:44px;padding:.9rem;border:1px solid var(--rule);border-radius:12px;background:var(--surface);text-decoration:none;color:var(--ink);font-weight:700;font-size:.92rem;line-height:1.3}
 .icon-tile:hover{border-color:color-mix(in srgb,var(--ledger) 50%,var(--rule))}
 .icon-tile svg{width:2.6rem;height:2.6rem;color:var(--ledger);flex:none}
@@ -532,9 +533,6 @@ html.still .ripple-ink,html.still .section-ring{display:none}
       <li><a class="icon-tile" href="#role-moe"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
 <circle cx="32" cy="34" r="20" fill="none" stroke="currentColor" stroke-width="4"/><path d="M32 24v10l7 5" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/><path d="M24 8h16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
 </svg>Brain Boost Time<small>Classroom breaks, MOE</small></a></li>
-      <li><a class="icon-tile" href="#tools"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-<path d="M8 48a24 24 0 0 1 48 0z" fill="none" stroke="currentColor" stroke-width="4"/><path d="M32 48L46 30M32 48V26M32 48L18 30" stroke="currentColor" stroke-opacity=".55" stroke-width="3"/><circle cx="32" cy="48" r="3" fill="currentColor"/>
-</svg>Protractor Protector<small>On-screen protractor</small></a></li>
     </ul>
 
     <article class="role-card" id="role-moe">
@@ -606,10 +604,10 @@ html.still .ripple-ink,html.still .section-ring{display:none}
       <div class="tab-panel" id="adv-overview"><p>Independent AI compliance and governance practice: "True to the rules. Right for your users." Three public trackers, a cite-or-stay-silent MCP server, and free on-device tools, all verifiable-only.</p></div>
       <div class="tab-panel" id="adv-role" hidden><p>Founder and practitioner: research, compliance guidance for the EU, Vietnam, South Korea and ASEAN, and product building. Also SHEworks development lead in the QS Responsible AI Consortium with Lenovo and Orange, and teaching at Civitas Schools in Somers Town (on a break, restarting January 2027 if all goes to plan).</p></div>
       <div class="tab-panel" id="adv-duties" hidden><ul><li>EU AI Act transparency duties in practice: chatbot disclosure and AI-generated content labelling, mapped to statutory sections.</li><li>Weekly tracker maintenance with primary sources for every record.</li><li>Browser tools that run on-device, with no accounts and no tracking.</li></ul></div>
-      <div class="tab-panel" id="adv-projects" hidden><p>ASEAN, EU and MENAT trackers; Benar Tanya; Naik, a youth pathways coach answering only from verified sources; Tapis, Selut, AI Asli, AI Jawab; Little Light Lit studios; Protractor Protector.</p></div>
+      <div class="tab-panel" id="adv-projects" hidden><p>ASEAN, EU and MENAT trackers; Benar Tanya; Naik, a youth pathways coach answering only from verified sources; Tapis, Selut, AI Asli, AI Jawab; Little Light Lit studios.</p></div>
       <div class="tab-panel" id="adv-impact" hidden>
-        <div class="impact-nums"><div><strong>312</strong><span>tracker records across three trackers</span></div><div><strong>3,000+</strong><span>Protractor Protector users</span></div><div><strong>84</strong><span>verified documents in Naik's library</span></div></div>
-        <p class="provenance">Numbers come from the tracker databases (19 December 2026), the Chrome Web Store listing, and the Naik library count.</p>
+        <div class="impact-nums"><div><strong>312</strong><span>tracker records across three trackers</span></div><div><strong>84</strong><span>verified documents in Naik's library</span></div></div>
+        <p class="provenance">Numbers come from the tracker databases (19 December 2026) and the Naik library count.</p>
       </div>
     </article>
     <p class="motion-row"><input type="checkbox" id="motion-toggle" checked><label for="motion-toggle">Page animation (circuit drift and ripples)</label></p>
