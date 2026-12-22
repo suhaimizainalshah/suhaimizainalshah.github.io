@@ -49,7 +49,7 @@ PAGES = [
     ("Chrome extensions", "AI Asli: AI text, image and video checker", "https://chromewebstore.google.com/detail/ai-asli-ai-text-image-and/gomiedpedkekedjfefelaonelhodflhl?hl=en-GB", "In the Chrome Web Store.", False),
     ("Chrome extensions", "Brain Boost Timer (BBT)", "https://chromewebstore.google.com/detail/brain-boost-timer-break-r/dlhhpenmepcfolhnelppelopdfkiahfk?hl=en-GB", "In the Chrome Web Store.", False),
     ("Chrome extensions", "Lassolve: screenshots, screen recording, design inspector and media finder", "https://chromewebstore.google.com/detail/lassolve-screenshot-scree/fkaeegkkefahjmlfgcfgdifefamheaoc?hl=en-GB", "In the Chrome Web Store.", False),
-    ("Chrome extensions", "AI Jawab: questionnaire answers", "/AI-Jawab/", "Answer security, privacy and AI questionnaires from your own approved answers, on your device. Coming soon to the Chrome Web Store.", True),
+    ("Chrome extensions", "AI Jawab: questionnaire answers", "/ai-jawab/", "Answer security, privacy and AI questionnaires from your own approved answers, on your device. Coming soon to the Chrome Web Store.", True),
     ("Chrome extensions", "Kutipat: private web data scraper", "https://chromewebstore.google.com/detail/kutipat-private-web-data/ffoaajjgmcmbacddabcfkfdmoaadlkhb?hl=en-GB", "In the Chrome Web Store.", False),
     ("Source code", "All projects on GitHub", "https://github.com/suhaimizainalshah", "Every site and tool is open source.", False),
 ]
