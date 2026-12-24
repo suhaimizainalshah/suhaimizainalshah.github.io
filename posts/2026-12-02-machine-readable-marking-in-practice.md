@@ -64,6 +64,6 @@ If you provide a generative AI system, here is the short version to copy:
 4. Test it. SHEworks has tests that check the flag is present on answers. A flag you never test is a flag you cannot prove.
 5. Keep a dated record of what was marked, how, and when. An audit trail beats a memory.
 
-If you want to test a single piece of content against the duties, the free tool [AI Hakikat, the EU AI Act Article 50 label maker](/AI-Benar-Advisory/tools/article-50-labelling-helper.html) answers it in five questions and gives you the disclosure wording, the machine-readable marking to embed, and a dated audit record to file.
+If you want to test a single piece of content against the duties, the free tool [AI Hak, the EU AI Act Article 50 label maker](/AI-Benar-Advisory/tools/article-50-labelling-helper.html) answers it in five questions and gives you the disclosure wording, the machine-readable marking to embed, and a dated audit record to file.
 
 *Written by Suhaimi, with drafting assistance from an AI model, reviewed and edited by him before publication. [AI Benar Advisory](/AI-Benar-Advisory/) offers independent, practical compliance guidance on AI across Europe, Asia and the Arab Gulf. This post is general information about the EU AI Act, not legal advice for a specific system. If you are unsure whether a duty applies to you, that is what the [free 20-minute call](/AI-Benar-Advisory/#contact) is for.*
