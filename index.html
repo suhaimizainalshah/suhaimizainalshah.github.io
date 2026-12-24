@@ -142,15 +142,7 @@ footer{padding:2.2rem 0 4rem;color:var(--muted);font-size:.92rem}
 @media(max-width:600px){.wrap{padding:0 1rem}}
 /* Real header, sky field and panel (kept from the live homepage) */
 .field{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.f-sky,.f-circuit{position:absolute;inset:0;width:100%;height:100%}
-.f-sky{opacity:.55}
-.f-circuit{opacity:.32}
-.f-circuit path{stroke:var(--rule);stroke-width:1.2;fill:none}
-.f-circuit circle{fill:var(--ledger);opacity:.3}
-.f-circuit .flow{stroke-dasharray:6 14;animation:circuit-flow 14s linear infinite}
-@keyframes circuit-flow{to{stroke-dashoffset:-400}}
-html.still .f-circuit .flow{animation:none}
-@media(prefers-reduced-motion:reduce){.f-circuit .flow{animation:none}}
+.f-sky{position:absolute;inset:0;width:100%;height:100%}
 .brand{display:inline-flex;align-items:center;gap:.65rem;white-space:nowrap}
 .brand svg{width:2rem;height:2rem;flex:none;border-radius:8px}
 .head-row{flex-wrap:wrap}
@@ -208,10 +200,19 @@ html.js .top-nav.open a{display:flex;align-items:center;min-height:44px;padding:
 html.js .top-nav.open a:first-child{border-top:0}
 .head-row{flex-wrap:wrap}
 }
-.f-sky{opacity:.44}
-.f-sky line{stroke:var(--gold-bright);stroke-width:1;opacity:.16}
-.f-sky circle.n{fill:var(--muted);opacity:.55}
-.f-sky circle.g{fill:var(--gold-bright);opacity:.95}
+/* Constellation only: brighter in the hero, subtle below it (html.sky-below, set by sky.js on scroll).
+   Light mode needs more opacity and weight to read on paper; dark mode glows sooner. */
+.f-sky{opacity:.85;transition:opacity .6s ease}
+.f-sky line{stroke:var(--gold);stroke-width:1.2;opacity:.30}
+.f-sky circle.n{fill:var(--ledger);opacity:.65}
+.f-sky circle.g{fill:var(--gold-bright);opacity:1}
+:root[data-theme="dark"] .f-sky{opacity:.8}
+:root[data-theme="dark"] .f-sky line{stroke:var(--gold-bright);opacity:.32}
+:root[data-theme="dark"] .f-sky circle.n{fill:var(--muted);opacity:.8}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .f-sky{opacity:.8}:root:not([data-theme="light"]) .f-sky line{stroke:var(--gold-bright);opacity:.32}:root:not([data-theme="light"]) .f-sky circle.n{fill:var(--muted);opacity:.8}}
+html.sky-below .f-sky{opacity:.44}
+html.sky-below .f-sky line{opacity:.16}
+html.sky-below .f-sky circle.n{opacity:.55}
 .f-sky circle.tw{animation:twinkle 4s ease-in-out infinite;animation-delay:var(--d,0s)}
 @keyframes twinkle{0%,100%{opacity:.95}50%{opacity:.35}}
 html.still .f-sky circle.tw,.f-sky.paused circle.tw{animation:none}
@@ -229,7 +230,7 @@ html.still .f-sky circle.tw,.f-sky.paused circle.tw{animation:none}
 </style>
 </head>
 <body id="top">
-<div class="field" aria-hidden="true"><svg class="f-sky" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMin slice"></svg><svg class="f-circuit" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M-20 120h300l40 40h220"/><path class="flow" d="M-20 120h300l40 40h220"/><path d="M1620 80H1240l-50 50H980"/><path class="flow" d="M1620 80H1240l-50 50H980"/><path d="M60 900V560l60-60h180"/><path d="M1500 900V600l-70-70h-160"/><circle cx="280" cy="120" r="5"/><circle cx="560" cy="160" r="5"/><circle cx="1240" cy="80" r="5"/><circle cx="1190" cy="130" r="5"/><circle cx="300" cy="500" r="5"/><circle cx="1270" cy="530" r="5"/></svg></div>
+<div class="field" aria-hidden="true"><svg class="f-sky" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMin slice"></svg></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-row">
@@ -508,7 +509,6 @@ html.still .f-sky circle.tw,.f-sky.paused circle.tw{animation:none}
 <div class="impact"><div><strong>522</strong><span>tracker records across three trackers</span></div><div><strong>84</strong><span>verified documents in Naik's library</span></div></div>
 </div>
 </details>
-<p class="intro" style="margin-top:1rem"><label><input type="checkbox" id="motion-toggle"> Page animation (circuit drift and ripples)</label></p>
 </section>
 
 <section id="contact" aria-labelledby="h-contact">
@@ -554,8 +554,6 @@ html.still .f-sky circle.tw,.f-sky.paused circle.tw{animation:none}
 <script defer src="/assets/star-line.js"></script>
 <script>
 (function(){var b=document.getElementById("theme-toggle");if(!b)return;var root=document.documentElement;var mq=window.matchMedia("(prefers-color-scheme: dark)");function eff(){return root.dataset.theme||(mq.matches?"dark":"light");}function paint(){var d=eff()==="dark";b.setAttribute("aria-pressed",d?"true":"false");b.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode");}b.addEventListener("click",function(){var n=eff()==="dark"?"light":"dark";root.dataset.theme=n;try{localStorage.setItem("aibenar-theme",n);}catch(e){}paint();});paint();})();
-/* Circuit drift and ripples are off by default; the toggle in Experience turns them on. */
-(function(){var t=document.getElementById("motion-toggle");if(!t)return;var stored=null;try{stored=localStorage.getItem("aibenar-motion");}catch(e){}t.checked=(stored==="on");document.documentElement.classList.toggle("still",!t.checked);t.addEventListener("change",function(){document.documentElement.classList.toggle("still",!t.checked);try{localStorage.setItem("aibenar-motion",t.checked?"on":"off");}catch(e){}});})();
 /* GoatCounter: no cookies, no personal data, nothing if Do Not Track or Global Privacy Control. */
 (function(){if(navigator.doNotTrack==="1"||window.doNotTrack==="1"||navigator.globalPrivacyControl||!/^https?:$/.test(location.protocol))return;var s=document.createElement("script");s.async=true;s.src="https://gc.zgo.at/count.js";s.setAttribute("data-goatcounter","https://suhaimizs.goatcounter.com/count");document.head.appendChild(s);})();
 
