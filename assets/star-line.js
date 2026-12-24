@@ -12,11 +12,15 @@ var heads = Array.prototype.slice.call(document.querySelectorAll("main h2")).fil
   return !h.classList.contains("sr-only") && !h.closest("form") && !h.closest("[role='dialog']");
 });
 var lines = heads.map(function(h){
+  var wrap = document.createElement("div");
+  wrap.className = "star-head";
+  h.parentNode.insertBefore(wrap, h);
+  wrap.appendChild(h);
   var line = document.createElement("div");
   line.className = "star-line";
   line.setAttribute("aria-hidden","true");
   line.innerHTML = '<span class="trail"></span><span class="head"></span>';
-  h.insertAdjacentElement("afterend", line);
+  wrap.appendChild(line);
   return line;
 });
 function setProgress(line,p){

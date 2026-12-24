@@ -2,12 +2,16 @@
    Simple subheadings unchanged; under each, a subtle gold line travels
    once on first scroll into view, brighter head with a fading tail,
    then rests faint. No loop, no toggle, decorative only.
+   Line length is proportional to the heading (variant C, 24 Dec 2026):
+   60% of the heading's longest line, capped, so the star travels
+   further under bigger claims without becoming an underline.
    Uses the page gold token where present (--gold-bright on aibenar.dev,
    --brass on the advisory site). */
+.star-head{width:fit-content;max-width:100%}
 .star-line{
   --p:0; --head:0; --trail:1;
   --star:var(--gold-bright,var(--brass,#c9a227));
-  position:relative;height:2px;width:min(22rem,82%);
+  position:relative;height:2px;width:clamp(7rem,60%,22rem);max-width:82%;
   margin:.15rem 0 1.1rem var(--star-indent,0);
   background:linear-gradient(90deg,color-mix(in srgb,var(--star) 28%,transparent),color-mix(in srgb,var(--star) 8%,transparent));
 }
