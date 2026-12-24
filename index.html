@@ -188,6 +188,41 @@ html.js .top-nav.open a:first-child{border-top:0}
 .sky-row input[type=range]{accent-color:var(--gold-bright);width:7rem}
 .sky-row input[type=checkbox]{accent-color:var(--ledger);width:1rem;height:1rem}
 
+
+/* Feedback fixes 24 Dec: one-line header, visible stars from the top, one-line contact, proof strip */
+.site-head .wrap{max-width:72rem}
+.head-row{flex-wrap:nowrap;gap:.9rem}
+.brand{font-size:1.05rem;flex:none}
+.brand svg{width:1.8rem;height:1.8rem}
+.top-nav{flex-wrap:nowrap;gap:.95rem;font-size:.9rem;margin-left:auto}
+.top-nav a{white-space:nowrap}
+.theme-toggle,.nav-toggle{flex:none}
+@media(max-width:960px){
+html.js .nav-toggle{display:grid;margin-left:auto}
+html.js .top-nav{display:none;order:3;flex-basis:100%;margin-left:0}
+html.js .top-nav.open{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:.4rem 0 .7rem}
+html.js .top-nav.open a{display:flex;align-items:center;min-height:44px;padding:.55rem .2rem;border-top:1px solid var(--rule);font-size:1rem}
+html.js .top-nav.open a:first-child{border-top:0}
+.head-row{flex-wrap:wrap}
+}
+.f-sky{opacity:calc(.55*var(--glow,.8))}
+.f-sky line{stroke:var(--gold-bright);stroke-width:1;opacity:.16}
+.f-sky circle.n{fill:var(--muted);opacity:.55}
+.f-sky circle.g{fill:var(--gold-bright);opacity:.95}
+.f-sky circle.tw{animation:twinkle 4s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes twinkle{0%,100%{opacity:.95}50%{opacity:.35}}
+html.still .f-sky circle.tw,.f-sky.paused circle.tw{animation:none}
+@media(prefers-reduced-motion:reduce){.f-sky circle.tw{animation:none}}
+.proof{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:.4rem 2.6rem}
+.proof strong{font-size:1.3rem;white-space:nowrap}
+.proof span{display:block}
+@media(max-width:640px){.proof{grid-template-columns:1fr 1fr}.proof strong{font-size:1.12rem;white-space:normal}}
+.contact-links{flex-wrap:nowrap;gap:.7rem 1.1rem}
+.contact-links .btn{white-space:nowrap}
+.contact-icon{display:inline-flex;align-items:center;gap:.45rem;text-decoration:none;white-space:nowrap;min-height:44px}
+.contact-icon svg{width:1.3rem;height:1.3rem;flex:none}
+.contact-icon:hover{text-decoration:underline}
+@media(max-width:640px){.contact-links{flex-wrap:wrap}}
 </style>
 </head>
 <body id="top">
@@ -239,8 +274,8 @@ html.js .top-nav.open a:first-child{border-top:0}
 <ul class="proof">
 <li><strong>522</strong><span>tracker records</span></li>
 <li><strong>3</strong><span>regions tracked</span></li>
-<li><strong>Weekly</strong><span>ASEAN tracker updates</span></li>
-<li><strong>Free</strong><span>privacy-first tools</span></li>
+<li><strong>Regularly updated</strong><span>ASEAN, EU and MENAT trackers</span></li>
+<li><strong>&gt;12</strong><span>free privacy-first tools</span></li>
 </ul>
 </div>
 
@@ -476,9 +511,9 @@ html.js .top-nav.open a:first-child{border-top:0}
 <p class="intro">Suhaimi Zainal Shah, London.</p>
 <p class="contact-links">
 <a class="btn primary" href="/AI-Benar-Advisory/#contact">Book a free 20-minute call</a>
-<a href="mailto:hello@aibenar.dev">Email hello@aibenar.dev</a>
-<a href="https://www.linkedin.com/in/suhaimizs/" rel="me">Suhaimi on LinkedIn</a>
-<a href="https://github.com/suhaimizainalshah" rel="me">Suhaimi on GitHub</a>
+<a class="contact-icon" href="mailto:hello@aibenar.dev" aria-label="Email hello@aibenar.dev"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email</span></a>
+<a class="contact-icon" href="https://www.linkedin.com/in/suhaimizs/" rel="me" aria-label="Suhaimi on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM.22 8.09h4.56V23H.22V8.09ZM8.34 8.09h4.37v2.04h.06c.61-1.15 2.1-2.37 4.32-2.37 4.62 0 5.47 3.04 5.47 7v8.24h-4.55v-7.3c0-1.74-.03-3.99-2.43-3.99-2.44 0-2.81 1.9-2.81 3.86V23H8.34V8.09Z"/></svg><span>LinkedIn</span></a>
+<a class="contact-icon" href="https://github.com/suhaimizainalshah" rel="me" aria-label="Suhaimi on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 9.5 6.5 12 9 14.5M15 9.5 17.5 12 15 14.5"/></svg><span>GitHub</span></a>
 </p>
 </section>
 </main>
@@ -494,7 +529,7 @@ html.js .top-nav.open a:first-child{border-top:0}
       <figcaption>Martin Luther King Jr., “I’ve Been to the Mountaintop”, Memphis, 3 April 1968</figcaption>
     </figure>
     <p class="sky-source">The words are King’s; the idea is older. In a 1963 book of sermons, <cite>Strength to Love</cite>, King credited it to the historian Charles A. Beard, who in 1909 credited Thomas Carlyle: “The eternal stars shine out again, so soon as it is dark enough” (<cite>Past and Present</cite>, 1843). It is often attributed to Ralph Waldo Emerson, but there is no evidence he said it.</p>
-    <p class="sky-story">It is one of my favourite lines, and this page takes it at its word. The stars behind the title are a real night sky: over London, where I’m based, or Singapore, where I’m originally from, whichever is dark when you visit.</p>
+    <p class="sky-story">It is one of my favourite lines, and this page takes it at its word. The stars you have been seeing from the top of this page, behind the title and faintly throughout, are a real night sky: over London, where I’m based, or Singapore, where I’m originally from, whichever is dark when you visit.</p>
     <p id="sky-note" class="sky-note">Right now: the sky is drawn as you visit.</p>
     <p class="sky-ask">Curious about the other location?</p>
     <div class="sky-row sky-cities">
