@@ -1,3 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="benar-tanya">
-<path d="M10 12h44v30H28l-12 10v-10h-6z" fill="none" stroke="#1b5e4f" stroke-width="4" stroke-linejoin="round"/><path d="M20 24h24M20 32h16" stroke="#1b5e4f" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0e565a"/><g fill="#f5efe0"><rect x="150" y="118" width="212" height="276"/><polygon points="118,84 394,84 414,104 394,124 118,124 98,104"/><polygon points="118,388 394,388 414,408 394,428 118,428 98,408"/></g><rect x="150" y="124" width="212" height="14" fill="#0e565a"/><rect x="150" y="374" width="212" height="14" fill="#0e565a"/><text x="256" y="340" font-family="DejaVu Sans, Arial, sans-serif" font-size="230" font-weight="bold" fill="#d9a441" text-anchor="middle">?</text></svg>
