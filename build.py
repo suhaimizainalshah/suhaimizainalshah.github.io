@@ -33,7 +33,7 @@ PAGES = [
     ("AI Benar", "Site map", "/sitemap/", "Every page on aibenar.dev, and what each one is for.", True),
     ("AI Benar", "Benar Tanya: how it works", "/benar-tanya/architecture.html", "How a question travels from an app, through the server, to the trackers' verified records, and what happens when there is no answer.", True),
     ("Advisory", "AI Benar Advisory", "/AI-Benar-Advisory/", "Practical AI, data protection and security compliance across Europe, Asia and the Arab Gulf, in English, Malay and Bahasa Indonesia.", True),
-    ("Advisory", "Article 50 labelling helper", "/AI-Benar-Advisory/tools/article-50-labelling-helper.html", "A free helper for the EU AI Act's transparency labels for AI-generated content.", True),
+    ("Advisory", "AI Hakikat: Article 50 label maker", "/AI-Benar-Advisory/tools/article-50-labelling-helper.html", "A free helper for the EU AI Act's transparency labels for AI-generated content.", True),
     ("Advisory", "Privacy notice", "/AI-Benar-Advisory/privacy.html", "How the advisory site handles information.", True),
     ("Advisory", "Trust and security", "/AI-Benar-Advisory/trust.html", "How client information is protected, how AI is used, and which certifications are held.", True),
     ("Advisory", "AI Benar crosswalk (beta)", "/AI-Benar-Advisory/crosswalk.html", "The EU AI Act’s high-risk obligations mapped to the NIST AI Risk Management Framework. Dated, and not legal advice.", True),

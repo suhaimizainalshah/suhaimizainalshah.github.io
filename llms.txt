@@ -11,7 +11,7 @@ Counts as of 24 December 2026.
 ## Tools
 - AI Benar: privacy, AI law and security checker extension for Chrome and Firefox.
 - AI Sah: deterministic claim-grading extension (Verified, Supported, Weak, Silent).
-- AI Hakikat: EU AI Act Article 50 labelling assistant.
+- AI Hakikat: EU AI Act Article 50 label maker.
 - Selut: consent sludge checker for Firefox.
 - Tapis: privacy filter for AI agents.
 - Benar Tanya: cite-or-stay-silent MCP server over the three trackers.
