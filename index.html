@@ -62,7 +62,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .entry{padding:3rem 0 2.5rem;border-bottom:1px solid var(--rule)}
 .headword{font:400 clamp(3.2rem,12vw,5.6rem)/.95 var(--serif);margin:0;width:max-content;max-width:100%}
 .headword::after{content:"";display:block;height:3px;background:var(--gold-bright);margin-top:1rem}
-.headword .syl{color:var(--gold-bright)}
+.headword .syl{color:var(--gold-bright);text-shadow:0 0 .18em color-mix(in srgb,var(--gold-bright) 55%,transparent)}
 .gram{font-family:var(--serif);font-style:italic;color:var(--muted);margin:.8rem 0 0}
 .sense{font:1.5rem/1.35 var(--serif);margin:.4rem 0 0}
 h1{font:700 clamp(1.9rem,5vw,2.6rem)/1.15 var(--sans);color:var(--ink);margin:1.6rem 0 0;max-width:22ch;letter-spacing:-.01em}
@@ -185,7 +185,6 @@ html.js .top-nav.open a:first-child{border-top:0}
 .sky-btn svg{width:1rem;height:1rem;color:var(--gold-bright)}
 .sky-link{background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;text-underline-offset:.2em;cursor:pointer;min-height:44px}
 .sky-row label{display:inline-flex;align-items:center;gap:.45rem;color:var(--muted)}
-.sky-row input[type=range]{accent-color:var(--gold-bright);width:7rem}
 .sky-row input[type=checkbox]{accent-color:var(--ledger);width:1rem;height:1rem}
 
 
@@ -205,7 +204,7 @@ html.js .top-nav.open a{display:flex;align-items:center;min-height:44px;padding:
 html.js .top-nav.open a:first-child{border-top:0}
 .head-row{flex-wrap:wrap}
 }
-.f-sky{opacity:calc(.55*var(--glow,.8))}
+.f-sky{opacity:.44}
 .f-sky line{stroke:var(--gold-bright);stroke-width:1;opacity:.16}
 .f-sky circle.n{fill:var(--muted);opacity:.55}
 .f-sky circle.g{fill:var(--gold-bright);opacity:.95}
@@ -538,7 +537,6 @@ html.still .f-sky circle.tw,.f-sky.paused circle.tw{animation:none}
       <button class="sky-link" id="sky-auto" type="button" hidden>Back to automatic</button>
     </div>
     <div class="sky-row sky-settings">
-      <label for="sky-glow">Glow</label><input id="sky-glow" type="range" min="0" max="100" step="5" value="80">
       <label><input id="sky-motion" type="checkbox" checked> Animation</label>
     </div>
   </div>
