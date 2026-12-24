@@ -1,12 +1,12 @@
 # AI Benar
 
-> Independent AI governance research, public trackers and free privacy-first tools by Suhaimi Zainal Shah, London. Benar is Malay for true, correct, right. Every tracker record carries a primary source; every tool runs locally in the browser with no accounts and no tracking.
+> Independent AI governance research, public trackers and free privacy-first tools by Suhaimi Zainal Shah, London. Benar is Malay for true, correct, right. Every tracker record links to its source; every tool runs locally in the browser with no accounts and no tracking.
 
 ## Trackers
-- [ASEAN AI Governance and Safety Tracker](https://aibenar.dev/ASEAN-AI-Governance-Tracker/): 79 incidents, 107 official responses, 127 instruments across eleven ASEAN members. Updated weekly.
-- [EU AI Governance and Safety Tracker](https://aibenar.dev/EU-AI-Governance-Tracker/): 18 incidents, 33 official responses, 72 instruments; EU AI Act implementation and market surveillance. Updated fortnightly.
-- [MENAT AI Governance and Safety Tracker](https://aibenar.dev/MENAT-AI-Governance-Tracker/): 86 records across 20 jurisdictions in the Middle East, North Africa and Türkiye. Updated monthly.
-Counts as of 19 December 2026.
+- [ASEAN AI Governance and Safety Tracker](https://aibenar.dev/ASEAN-AI-Governance-Tracker/): 81 incidents, 110 official responses, 127 instruments across eleven ASEAN members. Updated weekly.
+- [EU AI Governance and Safety Tracker](https://aibenar.dev/EU-AI-Governance-Tracker/): 18 incidents, 34 official responses, 73 instruments; EU AI Act implementation and market surveillance. Updated fortnightly.
+- [MENAT AI Governance and Safety Tracker](https://aibenar.dev/MENAT-AI-Governance-Tracker/): 91 records across 20 jurisdictions in the Middle East, North Africa and Türkiye. Updated monthly.
+Counts as of 24 December 2026.
 
 ## Tools
 - AI Benar: privacy, AI law and security checker extension for Chrome and Firefox.
