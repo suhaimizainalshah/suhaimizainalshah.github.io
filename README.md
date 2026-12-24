@@ -19,6 +19,7 @@ This repository is named **`suhaimizainalshah.github.io`**. When configured with
 - `templates/`: the page and header shared by the blog and the site map.
 - `assets/site.css`: the home page's styles, shared by the blog and the site map.
 - `build.py`: builds the blog, the RSS feed and both site maps. Run `python3 build.py` after adding a post or a page.
+- `check_counts.py`: checks every live number on the site against the tracker data and Naik's library. Run `python3 check_counts.py --write` after a tracker or library update to correct them.
 
 ## Writing a blog post
 1. Copy `posts/_TEMPLATE.md.txt` to `posts/YYYY-MM-DD-short-name.md`.
