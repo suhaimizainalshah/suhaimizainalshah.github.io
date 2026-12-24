@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI governance tracker methodology | AI Benar</title>
+<meta name="description" content="How the ASEAN, EU and MENAT AI governance trackers choose records, check sources, fix errors and update, and how to cite them under CC BY 4.0.">
+<meta name="theme-color" content="#1b5e4f">
+<link rel="canonical" href="https://aibenar.dev/methodology/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Benar Advisory">
+<meta property="og:title" content="AI governance tracker methodology | AI Benar">
+<meta property="og:description" content="How the ASEAN, EU and MENAT AI governance trackers choose records, check sources, fix errors and update, and how to cite them under CC BY 4.0.">
+<meta property="og:url" content="https://aibenar.dev/methodology/">
+<meta property="og:image" content="https://aibenar.dev/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Benar Advisory. Benar: Malay for true, correct, right.">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI governance tracker methodology | AI Benar">
+<meta name="twitter:description" content="How the ASEAN, EU and MENAT AI governance trackers choose records, check sources, fix errors and update, and how to cite them under CC BY 4.0.">
+<meta name="twitter:image" content="https://aibenar.dev/share.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="AI Benar blog" href="/blog/feed.xml">
+<meta name="color-scheme" content="light dark">
+<script>/* Apply a saved theme choice before first paint; otherwise the system setting decides. */
+document.documentElement.classList.add("js");try{var t=localStorage.getItem("aibenar-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/star-line.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/" aria-label="AI Benar Advisory, home">
+      <svg viewBox="0 0 128 128" aria-hidden="true">
+        <rect width="128" height="128" rx="30" fill="#1B5E4F"/>
+        <circle cx="64" cy="64" r="35" fill="none" stroke="#F7F8F6" stroke-width="7"/>
+        <g stroke="#F7F8F6" stroke-width="7" stroke-linecap="round">
+          <path d="M64 15v12M64 101v12M15 64h12M101 64h12"/>
+        </g>
+        <path transform="translate(0 -4)" fill="#C9A227" d="M70.6 47.6c-1.6-3-4.2-4.6-7.3-4.6-3.9 0-6.5 2.3-6.5 5.4 0 3.3 2.7 4.9 7.6 6.8 6.6 2.6 10.6 5.4 10.6 10.9 0 3.2-1.6 5.9-4.4 7.6 2 1.6 3.1 3.7 3.1 6.4 0 6.1-5.2 10.1-12.1 10.1-5.9 0-10.3-2.8-12.2-7.4l6.1-2.6c1 2.6 3.2 4.1 6 4.1 3.2 0 5.3-1.6 5.3-4.2 0-2.9-2.4-4.3-7.4-6.3-6.8-2.7-10.8-5.6-10.8-11.2 0-3.3 1.6-5.9 4.5-7.5-2-1.6-3.1-3.8-3.1-6.6 0-5.8 4.9-9.9 11.5-9.9 5.5 0 9.4 2.4 11.4 6.6zM58.3 60.9c-1.7.9-2.6 2.2-2.6 3.8 0 2.4 1.8 3.7 6 5.4 2.5 1 4.5 1.9 6 2.8 1.6-.9 2.5-2.2 2.5-3.8 0-2.5-2-3.8-6.1-5.5-2.3-.9-4.3-1.8-5.8-2.7z"/>
+      </svg>
+      <span>AI Benar <em>Advisory</em></span>
+    </a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <nav class="top-nav" id="site-nav" aria-label="Page sections">
+      <a href="/#trackers">Trackers</a>
+      <a href="/#research">Research</a>
+      <a href="/#tools">Tools</a>
+      <a href="/#advisory">Advisory</a>
+      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <a href="/portfolio/">Portfolio</a>
+      <a href="/blog/">Blog</a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.4 10.4 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8Z" fill="currentColor"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2.5v2.2m0 14.6v2.2M2.5 12h2.2m14.6 0h2.2M5 5l1.6 1.6m10.8 10.8L19 19M19 5l-1.6 1.6M6.6 17.4 5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main" class="wrap">
+<article class="post">
+<div class="page-head"><p class="eyebrow">Governance trackers</p><h1>How the AI governance trackers are made</h1><p class="intro">What the ASEAN, EU and MENAT trackers include, which sources they accept, how often they are checked, how to report an error and how to cite them.</p></div>
+
+<p>The three trackers record AI laws, policies, incidents and official responses. ASEAN is the Association of Southeast Asian Nations. MENAT means the Middle East, North Africa and Türkiye. Every record links to a source you can open. None of the trackers claims to be complete.</p>
+
+<h2>What each tracker covers</h2>
+<table>
+<thead><tr><th scope="col">Tracker</th><th scope="col">Places</th><th scope="col">Checked</th></tr></thead>
+<tbody>
+<tr><td><a href="/ASEAN-AI-Governance-Tracker/">ASEAN</a></td><td>All eleven member states, plus regional action by ASEAN.</td><td>Weekly</td></tr>
+<tr><td><a href="/EU-AI-Governance-Tracker/">EU</a></td><td>All 27 member states, plus EU-wide action. A separate tab covers 13 European countries outside the EU. Those records are never added to the EU totals.</td><td>Every two weeks</td></tr>
+<tr><td><a href="/MENAT-AI-Governance-Tracker/">MENAT</a></td><td>Twenty jurisdictions. Syria and Yemen are listed, but no AI policy there has been confirmed from a source yet.</td><td>Monthly</td></tr>
+</tbody>
+</table>
+<p>Coverage is uneven. An empty entry means that nothing was found and checked. It does not mean that nothing happened.</p>
+
+<h2>What gets included</h2>
+<ul>
+<li><strong>Incidents.</strong> A documented harm, breach or misuse involving AI. In the ASEAN and EU trackers it is dated to the earliest public record found.</li>
+<li><strong>Official responses.</strong> An action by a government body, or by a person with official authority. This includes statements, advisories, investigations, orders, fines and new laws. Statements by companies, political parties, researchers and news outlets do not count.</li>
+<li><strong>Laws and policies.</strong> Laws, regulations, strategies, guidance and new institutions. Binding rules are marked apart from guidance and strategies.</li>
+<li><strong>Compute.</strong> Published facts about the chips and data centres that AI depends on, and the rules that apply to them.</li>
+</ul>
+<p>An item that cannot be confirmed from its source is not added. In the ASEAN and EU trackers it waits in a public backlog, which makes no claim that it is true.</p>
+
+<h2>Source standards</h2>
+<p>A primary source is best. That means the body that issued the rule, an official gazette, a court or a regulator. A secondary source, such as a news report or a law firm note, is accepted when no primary source has been found, and the record is marked.</p>
+<ul>
+<li><strong>ASEAN and EU</strong> use a confidence level. High means an official or primary source, or several independent sources that agree. Medium means one secondary source, or sources that disagree. The disagreement is explained in the notes. A few ASEAN compute records are marked low.</li>
+<li><strong>MENAT</strong> labels each source as primary or secondary. Most MENAT records still rest on a secondary source and are being upgraded. The current count is on the tracker’s Method tab. The MENAT tracker counts a state news agency as primary.</li>
+</ul>
+<p>Summaries are written in plain English and are not copied from the source. An investigation is not a finding, and a charge is an allegation until a court decides.</p>
+
+<h2>How updates are checked</h2>
+<p>Updates are drafted with help from AI assistants. They are proposed on GitHub, where each change can be seen before it is published. A person reviews every update and decides whether to publish it. Automatic checks look for missing sources, impossible dates and broken links.</p>
+<p>The ASEAN tracker is checked weekly, the EU tracker every two weeks and the MENAT tracker monthly. Each tracker shows the date of its last check. If a check runs late, a notice appears on the page. It appears after 4 extra days for ASEAN, 7 for the EU and 15 for MENAT.</p>
+
+<h2>How to report an error</h2>
+<ol>
+<li>Find the record. Note its ID if it shows one, such as MY-R-08.</li>
+<li>Say what is wrong or missing, and include a link to a source.</li>
+<li>Email <a href="mailto:suhaimizainalshah@gmail.com">suhaimizainalshah@gmail.com</a>, or open an issue on GitHub for <a href="https://github.com/suhaimizainalshah/ASEAN-AI-Governance-Tracker/issues">ASEAN</a>, the <a href="https://github.com/suhaimizainalshah/EU-AI-Governance-Tracker/issues">EU</a> or <a href="https://github.com/suhaimizainalshah/MENAT-AI-Governance-Tracker/issues">MENAT</a>. GitHub issues are public, so leave out personal data.</li>
+</ol>
+<p>The source is opened and checked before a record changes. Past versions stay visible in each tracker’s public history on GitHub.</p>
+
+<h2>How to cite the trackers</h2>
+<p>The data in all three trackers is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. You may share and adapt it, including for commercial use. You must give credit, link to the licence and say if you made changes. The sources that the records link to keep their own copyright.</p>
+<p>Copy the line you need. Then add the version and the last checked date shown on the tracker.</p>
+<ul>
+<li><strong>ASEAN.</strong> ASEAN AI Governance and Safety Tracker, version [number], AI Benar Advisory, checked [date]. Licensed under CC BY 4.0. https://aibenar.dev/ASEAN-AI-Governance-Tracker/</li>
+<li><strong>EU.</strong> EU AI Governance and Safety Tracker, version [number], AI Benar Advisory, checked [date]. Licensed under CC BY 4.0. https://aibenar.dev/EU-AI-Governance-Tracker/</li>
+<li><strong>MENAT.</strong> MENAT AI Governance and Safety Tracker, version [number], AI Benar Advisory, checked [date]. Licensed under CC BY 4.0. https://aibenar.dev/MENAT-AI-Governance-Tracker/</li>
+</ul>
+<p>To cite one record in the ASEAN or EU tracker, add its ID and use its own link.</p>
+
+<h2>Independence and limits</h2>
+<p>The trackers are an independent project by Suhaimi Bin Zainal Shah, through AI Benar Advisory. They are not affiliated with ASEAN, the European Union or any government. They are information and not legal advice, so check the source before you rely on a record.</p>
+<p>Need help applying these rules to your own work? <a href="/AI-Benar-Advisory/#contact">Book a free 20-minute call</a>.</p>
+</article>
+</main>
+<footer id="bottom" class="wrap">
+  <nav class="foot-nav" aria-label="Site"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/portfolio/">Portfolio</a><a href="/sitemap/">Site map</a><a href="/blog/subscribe/">Follow new posts</a><a href="/AI-Benar-Advisory/privacy.html">Privacy</a></nav>
+  <p>AI Benar Advisory is an independent practice, founded in London in 2026. It is not affiliated with ASEAN, the European Union or any government.</p>
+  <p>This page sets no cookies. Visits are counted anonymously with GoatCounter, which records no personal data, and not at all if your browser sends Do Not Track or Global Privacy Control.</p>
+  <p>Set in Fraunces and system sans. Built by hand.</p>
+</footer>
+<script>/* Anonymous visit counting with GoatCounter: no cookies, no personal data, and nothing at all if the browser sends Do Not Track or Global Privacy Control. */
+(function () { if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl || !/^https?:$/.test(location.protocol)) return;
+  var s = document.createElement('script'); s.async = true; s.src = 'https://gc.zgo.at/count.js'; s.setAttribute('data-goatcounter', 'https://suhaimizs.goatcounter.com/count'); document.head.appendChild(s); })();</script>
+<script>/* Dark/light toggle: the system theme applies until the visitor chooses; the choice is remembered on this device only. */
+(function(){var b=document.getElementById("theme-toggle");if(!b)return;var root=document.documentElement;var mq=window.matchMedia("(prefers-color-scheme: dark)");function effective(){return root.dataset.theme||(mq.matches?"dark":"light");}function paint(){var d=effective()==="dark";b.setAttribute("aria-pressed",d?"true":"false");b.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",d?"#0f1714":"#1b5e4f");}b.addEventListener("click",function(){var next=effective()==="dark"?"light":"dark";root.dataset.theme=next;try{localStorage.setItem("aibenar-theme",next);}catch(e){}paint();});if(mq.addEventListener)mq.addEventListener("change",paint);paint();})();</script>
+<script>/* Mobile menu: hamburger below 960px; without JavaScript the nav links stay visible. */
+(function(){var b=document.getElementById("nav-toggle"),n=document.getElementById("site-nav");if(!b||!n)return;function isOpen(){return n.classList.contains("open");}function set(open){n.classList.toggle("open",open);b.setAttribute("aria-expanded",open?"true":"false");b.setAttribute("aria-label",open?"Close menu":"Menu");if(open){var f=n.querySelector("a");if(f)f.focus();}}b.addEventListener("click",function(){set(!isOpen());});n.addEventListener("click",function(e){if(e.target.closest("a"))set(false);});document.addEventListener("click",function(e){if(isOpen()&&!e.target.closest(".site-head"))set(false);});document.addEventListener("keydown",function(e){if(!isOpen())return;if(e.key==="Escape"){set(false);b.focus();}if(e.key==="Tab"){var items=[b].concat([].slice.call(n.querySelectorAll("a")));var first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});window.addEventListener("resize",function(){if(window.innerWidth>960&&isOpen())set(false);});})();</script>
+<script defer src="/assets/star-line.js"></script>
+</body>
+</html>
