@@ -1,6 +1,6 @@
 # AI Benar
 
-> AI governance and safety research in the open, public trackers and free privacy-first tools by Suhaimi Zainal Shah, London. Benar is Malay for true, correct, right. Every tracker record links to its source; every tool runs locally in the browser with no accounts and no tracking.
+> AI governance and safety research in the open, public trackers and free privacy-first tools by Suhaimi Zainal Shah, London. Benar is Malay for true, correct, right. Every tracker record links to its source; every tool runs locally, in the browser or on your computer, with no accounts and no tracking.
 
 ## Trackers
 - [ASEAN AI Governance and Safety Tracker](https://aibenar.dev/ASEAN-AI-Governance-Tracker/): 81 incidents, 110 official responses, 127 instruments across eleven ASEAN members. Updated weekly.
