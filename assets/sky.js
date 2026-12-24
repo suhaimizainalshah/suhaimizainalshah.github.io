@@ -108,6 +108,14 @@
   apply();
   if (motion$) motion$.addEventListener('change', function () { prefs.motion = motion$.checked; save(prefs); apply(); });
 
+  // Brighter constellation in the hero, subtle below it: dim once the hero has mostly scrolled away.
+  var entry = document.querySelector('.entry');
+  if (entry && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) {
+      document.documentElement.classList.toggle('sky-below', !e[0].isIntersecting);
+    }, { rootMargin: '-55% 0px 0px 0px' }).observe(entry);
+  }
+
   draw();
   var timer = setInterval(draw, 60000);
   // twinkling pauses when the sky is off screen or the tab is hidden
