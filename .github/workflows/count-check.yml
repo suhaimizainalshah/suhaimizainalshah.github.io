@@ -1,0 +1,24 @@
+# Compares the numbers on aibenar.dev with the tracker data and Naik's library.
+# Runs on pull requests and every morning. The morning run also checks the
+# advisory page and the tracker READMEs. A failed run means a number is out
+# of date: run `python3 check_counts.py --write` and open a pull request.
+name: Counts match the data
+
+on:
+  pull_request:
+  schedule:
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  counts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 check_counts.py ${{ github.event_name != 'pull_request' && '--sites' || '' }}
