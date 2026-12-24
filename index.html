@@ -200,20 +200,25 @@ html.js .top-nav.open a{display:flex;align-items:center;min-height:44px;padding:
 html.js .top-nav.open a:first-child{border-top:0}
 .head-row{flex-wrap:wrap}
 }
-/* Constellation only: brighter in the hero, subtle below it (html.sky-below, set by sky.js on scroll).
-   Light mode needs more opacity and weight to read on paper; dark mode glows sooner. */
-.f-sky{opacity:.85;transition:opacity .6s ease}
-.f-sky line{stroke:var(--gold);stroke-width:1.2;opacity:.30}
-.f-sky circle.n{fill:var(--ledger);opacity:.65}
-.f-sky circle.g{fill:var(--gold-bright);opacity:1}
-:root[data-theme="dark"] .f-sky{opacity:.8}
-:root[data-theme="dark"] .f-sky line{stroke:var(--gold-bright);opacity:.32}
-:root[data-theme="dark"] .f-sky circle.n{fill:var(--muted);opacity:.8}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .f-sky{opacity:.8}:root:not([data-theme="light"]) .f-sky line{stroke:var(--gold-bright);opacity:.32}:root:not([data-theme="light"]) .f-sky circle.n{fill:var(--muted);opacity:.8}}
-html.sky-below .f-sky{opacity:.30}
-html.sky-below .f-sky line{opacity:.10}
-html.sky-below .f-sky circle.n{opacity:.40}
-html.sky-below .f-sky circle.g{opacity:.65}
+/* Constellation only, kept faint enough to read over: present in the hero, very faint below it
+   (html.sky-below, set by sky.js on scroll). Readability check 24 Dec 2026: at the old values
+   muted text over a line fell to about 4.4:1 in the light hero, and the below-hero dimming never
+   applied in dark mode because the dark rules outranked it. Below-hero selectors therefore carry
+   the theme attribute too, and twinkling stops below the hero so stars cannot brighten back up. */
+.f-sky{opacity:.55;transition:opacity .6s ease}
+.f-sky line{stroke:var(--gold);stroke-width:1.2;opacity:.16}
+.f-sky circle.n{fill:var(--ledger);opacity:.35}
+.f-sky circle.g{fill:var(--gold-bright);opacity:.8}
+:root[data-theme="dark"] .f-sky{opacity:.5}
+:root[data-theme="dark"] .f-sky line{stroke:var(--gold-bright);opacity:.18}
+:root[data-theme="dark"] .f-sky circle.n{fill:var(--muted);opacity:.45}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .f-sky{opacity:.5}:root:not([data-theme="light"]) .f-sky line{stroke:var(--gold-bright);opacity:.18}:root:not([data-theme="light"]) .f-sky circle.n{fill:var(--muted);opacity:.45}}
+html.sky-below .f-sky,:root[data-theme="dark"].sky-below .f-sky{opacity:.18}
+html.sky-below .f-sky line,:root[data-theme="dark"].sky-below .f-sky line{opacity:.06}
+html.sky-below .f-sky circle.n,:root[data-theme="dark"].sky-below .f-sky circle.n{opacity:.25}
+html.sky-below .f-sky circle.g,:root[data-theme="dark"].sky-below .f-sky circle.g{opacity:.4}
+html.sky-below .f-sky circle.tw{animation:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]).sky-below .f-sky{opacity:.18}:root:not([data-theme="light"]).sky-below .f-sky line{opacity:.06}:root:not([data-theme="light"]).sky-below .f-sky circle.n{opacity:.25}:root:not([data-theme="light"]).sky-below .f-sky circle.g{opacity:.4}}
 .f-sky circle.tw{animation:twinkle 4s ease-in-out infinite;animation-delay:var(--d,0s)}
 @keyframes twinkle{0%,100%{opacity:.95}50%{opacity:.35}}
 html.still .f-sky circle.tw,.f-sky.paused circle.tw{animation:none}
