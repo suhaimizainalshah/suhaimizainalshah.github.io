@@ -19,7 +19,7 @@ Second, the duty sits with the **provider** of the generative AI system (the par
 - **Do we publish AI-generated content in the EU?** If yes, is the disclosure visible where a person will actually see it?
 - **Can we prove it?** Keep a dated record of what was marked, how, and when: an audit trail beats a memory.
 
-If you want to test a single piece of content against the duties, the free tool [AI Hakikat, the EU AI Act Article 50 Auditor](/AI-Benar-Advisory/tools/article-50-labelling-helper.html), answers it in five questions and gives you the disclosure wording, the machine-readable marking to embed, and a dated audit record to file.
+If you want to test a single piece of content against the duties, the free tool [AI Hakikat, the EU AI Act Article 50 label maker](/AI-Benar-Advisory/tools/article-50-labelling-helper.html), answers it in five questions and gives you the disclosure wording, the machine-readable marking to embed, and a dated audit record to file.
 
 This is a deadline, not a cliff edge you discover afterwards. The systems caught by it have been on the market for months, the grace period was four months, and the marking is a defined piece of work. The fines for getting transparency wrong run to €15 million or 3% of worldwide annual turnover. It is better done in November than explained in December.
 
