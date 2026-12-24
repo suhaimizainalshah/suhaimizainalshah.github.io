@@ -265,8 +265,8 @@ def build():
     # the site map for search engines: only pages on aibenar.dev
     urls = [SITE + where for _, _, where, _, inxml in PAGES if inxml] + [SITE + p["path"] for p in posts]
     lastmod = {SITE + p["path"]: p["date"] for p in posts}
-    lastmod[SITE + "/"] = "2026-12-20"
-    lastmod[SITE + "/portfolio/"] = "2026-12-20"
+    lastmod[SITE + "/"] = "2026-12-24"
+    lastmod[SITE + "/portfolio/"] = "2026-12-24"
     if posts:
         lastmod[SITE + "/blog/"] = max(p["date"] for p in posts)
     xml = "".join(f"<url><loc>{html.escape(u)}</loc>" + (f"<lastmod>{lastmod[u]}</lastmod>" if u in lastmod else "") + "</url>" for u in urls)
