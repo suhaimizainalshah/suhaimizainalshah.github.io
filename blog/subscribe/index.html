@@ -27,6 +27,7 @@
 <script>/* Apply a saved theme choice before first paint; otherwise the system setting decides. */
 document.documentElement.classList.add("js");try{var t=localStorage.getItem("aibenar-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/star-line.css">
 
 </head>
 <body>
@@ -48,12 +49,14 @@ document.documentElement.classList.add("js");try{var t=localStorage.getItem("aib
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
     </button>
     <nav class="top-nav" id="site-nav" aria-label="Page sections">
-      <a href="/#portfolio">Experience</a>
-      <a href="/portfolio/">Portfolio</a>
       <a href="/#trackers">Trackers</a>
+      <a href="/#research">Research</a>
       <a href="/#tools">Tools</a>
       <a href="/#advisory">Advisory</a>
+      <a href="/#experience">Experience</a>
       <a href="/#contact">Contact</a>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <a href="/portfolio/">Portfolio</a>
       <a href="/blog/" aria-current="page">Blog</a>
     </nav>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
@@ -76,7 +79,8 @@ document.documentElement.classList.add("js");try{var t=localStorage.getItem("aib
   var s = document.createElement('script'); s.async = true; s.src = 'https://gc.zgo.at/count.js'; s.setAttribute('data-goatcounter', 'https://suhaimizs.goatcounter.com/count'); document.head.appendChild(s); })();</script>
 <script>/* Dark/light toggle: the system theme applies until the visitor chooses; the choice is remembered on this device only. */
 (function(){var b=document.getElementById("theme-toggle");if(!b)return;var root=document.documentElement;var mq=window.matchMedia("(prefers-color-scheme: dark)");function effective(){return root.dataset.theme||(mq.matches?"dark":"light");}function paint(){var d=effective()==="dark";b.setAttribute("aria-pressed",d?"true":"false");b.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",d?"#0f1714":"#1b5e4f");}b.addEventListener("click",function(){var next=effective()==="dark"?"light":"dark";root.dataset.theme=next;try{localStorage.setItem("aibenar-theme",next);}catch(e){}paint();});if(mq.addEventListener)mq.addEventListener("change",paint);paint();})();</script>
-<script>/* Mobile menu: hamburger below 820px; without JavaScript the nav links stay visible. */
-(function(){var b=document.getElementById("nav-toggle"),n=document.getElementById("site-nav");if(!b||!n)return;function isOpen(){return n.classList.contains("open");}function set(open){n.classList.toggle("open",open);b.setAttribute("aria-expanded",open?"true":"false");b.setAttribute("aria-label",open?"Close menu":"Menu");if(open){var f=n.querySelector("a");if(f)f.focus();}}b.addEventListener("click",function(){set(!isOpen());});n.addEventListener("click",function(e){if(e.target.closest("a"))set(false);});document.addEventListener("click",function(e){if(isOpen()&&!e.target.closest(".site-head"))set(false);});document.addEventListener("keydown",function(e){if(!isOpen())return;if(e.key==="Escape"){set(false);b.focus();}if(e.key==="Tab"){var items=[b].concat([].slice.call(n.querySelectorAll("a")));var first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});window.addEventListener("resize",function(){if(window.innerWidth>820&&isOpen())set(false);});})();</script>
+<script>/* Mobile menu: hamburger below 960px; without JavaScript the nav links stay visible. */
+(function(){var b=document.getElementById("nav-toggle"),n=document.getElementById("site-nav");if(!b||!n)return;function isOpen(){return n.classList.contains("open");}function set(open){n.classList.toggle("open",open);b.setAttribute("aria-expanded",open?"true":"false");b.setAttribute("aria-label",open?"Close menu":"Menu");if(open){var f=n.querySelector("a");if(f)f.focus();}}b.addEventListener("click",function(){set(!isOpen());});n.addEventListener("click",function(e){if(e.target.closest("a"))set(false);});document.addEventListener("click",function(e){if(isOpen()&&!e.target.closest(".site-head"))set(false);});document.addEventListener("keydown",function(e){if(!isOpen())return;if(e.key==="Escape"){set(false);b.focus();}if(e.key==="Tab"){var items=[b].concat([].slice.call(n.querySelectorAll("a")));var first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});window.addEventListener("resize",function(){if(window.innerWidth>960&&isOpen())set(false);});})();</script>
+<script defer src="/assets/star-line.js"></script>
 </body>
 </html>

@@ -1,0 +1,33 @@
+/* Shooting-star subheading line (approved sample v2, 24 Dec 2026).
+   Simple subheadings unchanged; under each, a subtle gold line travels
+   once on first scroll into view, brighter head with a fading tail,
+   then rests faint. No loop, no toggle, decorative only.
+   Uses the page gold token where present (--gold-bright on aibenar.dev,
+   --brass on the advisory site). */
+.star-line{
+  --p:0; --head:0; --trail:1;
+  --star:var(--gold-bright,var(--brass,#c9a227));
+  position:relative;height:2px;width:min(22rem,82%);
+  margin:.15rem 0 1.1rem var(--star-indent,0);
+  background:linear-gradient(90deg,color-mix(in srgb,var(--star) 28%,transparent),color-mix(in srgb,var(--star) 8%,transparent));
+}
+.star-line .trail{
+  position:absolute;left:0;top:0;height:100%;
+  width:calc(var(--p) * 100%);
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--star) 45%,transparent) 70%,var(--star));
+  opacity:var(--trail);transition:opacity .9s ease;
+}
+.star-line .head{
+  position:absolute;top:50%;left:calc(var(--p) * 100%);
+  width:5px;height:5px;border-radius:50%;
+  background:var(--star);opacity:var(--head);
+  transform:translate(-50%,-50%);
+  box-shadow:0 0 7px 2px color-mix(in srgb,var(--star) 55%,transparent);
+}
+/* Thin divider in the top nav, before links that leave the page. */
+.nav-divider{flex:none;width:1px;height:1.05rem;background:var(--rule,var(--line,#dbe2dd));align-self:center}
+@media(max-width:960px){.top-nav.open .nav-divider,nav ul.open .nav-divider{display:none}}
+@media(prefers-reduced-motion:reduce){
+  .star-line{--p:0;--head:0}
+  .star-line .trail{transition:none}
+}
