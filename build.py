@@ -206,7 +206,7 @@ def build():
               "description": p["summary"], "datePublished": p["date"], "inLanguage": "en-GB",
               "url": SITE + p["path"], "mainEntityOfPage": SITE + p["path"],
               "image": SITE + "/share.png",
-              "author": {"@type": "Person", "name": "Suhaimi Bin Zainal Shah", "url": SITE + "/#portfolio"},
+              "author": {"@type": "Person", "name": "Suhaimi Bin Zainal Shah", "url": SITE + "/#person"},
               "publisher": {"@type": "Organization", "name": "AI Benar Advisory", "url": SITE + "/",
                             "logo": {"@type": "ImageObject", "url": SITE + "/favicon.svg"}}}
         extra = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>"

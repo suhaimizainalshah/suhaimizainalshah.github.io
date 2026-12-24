@@ -23,6 +23,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" type="application/rss+xml" title="AI Benar blog" href="/blog/feed.xml">
+<link rel="stylesheet" href="/assets/star-line.css">
 <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("aibenar-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -193,7 +194,8 @@ html.js .top-nav.open a:first-child{border-top:0}
 .head-row{flex-wrap:nowrap;gap:.9rem}
 .brand{font-size:1.05rem;flex:none}
 .brand svg{width:1.8rem;height:1.8rem}
-.top-nav{flex-wrap:nowrap;gap:.95rem;font-size:.9rem;margin-left:auto}
+.top-nav{flex-wrap:nowrap;gap:.8rem;font-size:.9rem;margin-left:auto}
+.star-line{--star-indent:1.57rem;margin-top:.1rem}
 .top-nav a{white-space:nowrap}
 .theme-toggle,.nav-toggle{flex:none}
 @media(max-width:960px){
@@ -244,12 +246,14 @@ html.still .f-sky circle.tw,.f-sky.paused circle.tw{animation:none}
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
     </button>
     <nav class="top-nav" id="site-nav" aria-label="Page sections">
-      <a href="/#experience">Experience</a>
-      <a href="/portfolio/">Portfolio</a>
       <a href="/#trackers">Trackers</a>
+      <a href="/#research">Research</a>
       <a href="/#tools">Tools</a>
       <a href="/#advisory">Advisory</a>
+      <a href="/#experience">Experience</a>
       <a href="/#contact">Contact</a>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <a href="/portfolio/">Portfolio</a>
       <a href="/blog/">Blog</a>
     </nav>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
@@ -545,6 +549,7 @@ html.still .f-sky circle.tw,.f-sky.paused circle.tw{animation:none}
 
 <script defer src="/assets/sky-data.js"></script>
 <script defer src="/assets/sky.js"></script>
+<script defer src="/assets/star-line.js"></script>
 <script>
 (function(){var b=document.getElementById("theme-toggle");if(!b)return;var root=document.documentElement;var mq=window.matchMedia("(prefers-color-scheme: dark)");function eff(){return root.dataset.theme||(mq.matches?"dark":"light");}function paint(){var d=eff()==="dark";b.setAttribute("aria-pressed",d?"true":"false");b.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode");}b.addEventListener("click",function(){var n=eff()==="dark"?"light":"dark";root.dataset.theme=n;try{localStorage.setItem("aibenar-theme",n);}catch(e){}paint();});paint();})();
 /* Circuit drift and ripples are off by default; the toggle in Experience turns them on. */
