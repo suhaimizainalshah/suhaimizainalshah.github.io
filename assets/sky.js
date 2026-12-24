@@ -84,9 +84,9 @@
     }
     panel(pick);
   }
-  // The sky panel: which city is showing, a button for the other, and the visitor's glow and animation settings (kept on this device)
+  // The sky panel: which city is showing, a button for the other, and the visitor's animation setting (kept on this device). Star glow is fixed in CSS.
   var now$ = document.getElementById('sky-now'), swap$ = document.getElementById('sky-swap'), auto$ = document.getElementById('sky-auto');
-  var glow$ = document.getElementById('sky-glow'), motion$ = document.getElementById('sky-motion'), KEY = 'benar-sky';
+  var motion$ = document.getElementById('sky-motion'), KEY = 'benar-sky';
   function panel(pick) {
     if (now$) now$.textContent = 'Showing ' + pick.city.name + (pick.chosen ? ', as you chose' : '');
     if (swap$) swap$.querySelector('span').textContent = 'See ' + pick.other.name + '’s sky' ;
@@ -101,14 +101,11 @@
   function save(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* settings simply are not remembered */ } }
   var prefs = load();
   function apply() {
-    var g = typeof prefs.glow === 'number' ? prefs.glow : 80, still = typeof prefs.motion === 'boolean' ? !prefs.motion : REDUCED;
-    document.documentElement.style.setProperty('--glow', (g / 100).toFixed(2));
+    var still = typeof prefs.motion === 'boolean' ? !prefs.motion : REDUCED;
     document.documentElement.classList.toggle('still', still);
-    if (glow$) { glow$.value = g; glow$.setAttribute('aria-valuetext', g + '%'); }
     if (motion$) motion$.checked = !still;
   }
   apply();
-  if (glow$) glow$.addEventListener('input', function () { prefs.glow = +glow$.value; save(prefs); apply(); });
   if (motion$) motion$.addEventListener('change', function () { prefs.motion = motion$.checked; save(prefs); apply(); });
 
   draw();
